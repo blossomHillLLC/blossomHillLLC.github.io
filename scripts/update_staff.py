@@ -6,7 +6,8 @@ one GitHub secret named STAFF_CALENDAR_ICS, one address per line
 (Google Calendar > Settings > the person's calendar > Integrate calendar >
 "Secret address in iCal format"). The person's name comes from the calendar's name;
 a leading "z" used for sorting (like "zAhmed") is dropped.
-Uses only the Python standard library. Handles repeating shifts (daily/weekly/monthly).
+Uses only the Python standard library. Handles repeating shifts (daily/weekly/monthly)
+and all-day entries whose title holds the hours ("Barbara 8AM - 8PM").
 """
 import json
 import os
@@ -104,6 +105,36 @@ def calendar_name(text):
     return re.sub(r"^z(?=[A-Z])", "", name)
 
 
+TIME_RANGE = re.compile(r"(\d{1,2})(?::(\d{2}))?\s*([AaPp])?\.?\s*[Mm]?\.?\s*(?:-|–|—|to)\s*(\d{1,2})(?::(\d{2}))?\s*([AaPp])?\.?\s*[Mm]?\b")
+
+
+def times_from_title(summary):
+    """For all-day shift entries like "Barbara 8AM - 8PM" or "Ahmed 7:45PM - 8:00":
+    returns (start minutes, end minutes) after midnight, or None. The end can be the next morning."""
+    m = TIME_RANGE.search(summary or "")
+    if not m:
+        return None
+    h1, m1, a1, h2, m2, a2 = m.groups()
+    h1, h2, m1, m2 = int(h1), int(h2), int(m1 or 0), int(m2 or 0)
+    if h1 > 23 or h2 > 23 or m1 > 59 or m2 > 59:
+        return None
+    def opts(h, mm, ap):
+        if h > 12:
+            return [h * 60 + mm]
+        base = (h % 12) * 60 + mm
+        if ap:
+            return [base + (720 if ap.lower() == "p" else 0)]
+        return [base, base + 720]          # unknown: try morning and evening
+    best = None
+    for st in opts(h1, m1, a1):
+        for en in opts(h2, m2, a2):
+            length = (en - st) % 1440 or 1440
+            score = (abs(length - 720), 0 if st < 720 else 1)   # shifts are usually about 12 hours; prefer morning starts
+            if best is None or score < best[0]:
+                best = (score, st, length)
+    return (best[1], best[1] + best[2]) if best else None
+
+
 def staff_name(summary):
     # "Barbara 8AM - 8PM 🌞" -> "Barbara"
     name = re.split(r"\s+\d{1,2}(:\d\d)?\s*[AaPp]?[Mm]?\b", summary or "", maxsplit=1)[0]
@@ -127,10 +158,16 @@ def main():
             print(f"Could not read one calendar: {exc}", file=sys.stderr)
             continue
         who = calendar_name(text)
-        for ev in read_events(text):
+        mine = read_events(text)
+        for ev in mine:
             ev["WHO"] = who
             events.append(ev)
-        print(f"{who or 'calendar'}: read")
+        timed = [e for e in mine if "DTSTART" in e and not e.get("DTSTART_ALLDAY")]
+        allday = [e for e in mine if e.get("DTSTART_ALLDAY")]
+        repeat = [e for e in mine if e.get("RRULE")]
+        dates = sorted(e["DTSTART"].date() for e in mine if "DTSTART" in e)
+        span = f", {dates[0]} to {dates[-1]}" if dates else ""
+        print(f"{who or 'calendar'}: read {len(mine)} entries ({len(timed)} with times, {len(allday)} all-day, {len(repeat)} repeating{span})")
     if failed:
         print("A calendar could not be read; keeping the previous file so no one disappears.", file=sys.stderr)
         return
@@ -142,35 +179,4 @@ def main():
     moved = {(e.get("WHO"), e.get("UID"), e["RECURRENCE-ID"]) for e in events if "RECURRENCE-ID" in e}
     shifts = []
     for ev in events:
-        if "DTSTART" not in ev or ev.get("STATUS") == "CANCELLED" or ev.get("DTSTART_ALLDAY"):
-            continue
-        length = (ev.get("DTEND") or ev["DTSTART"] + timedelta(hours=12)) - ev["DTSTART"]
-        starts = [ev["DTSTART"]] if "RECURRENCE-ID" in ev else occurrences(ev, first, last)
-        for s in starts:
-            if "RECURRENCE-ID" not in ev and (ev.get("WHO"), ev.get("UID"), s) in moved:
-                continue
-            if not (first <= s.date() <= last):
-                continue
-            shifts.append({"name": ev.get("WHO") or staff_name(ev.get("SUMMARY")),
-                           "start": s.strftime("%Y-%m-%dT%H:%M"),
-                           "end": (s + length).strftime("%Y-%m-%dT%H:%M")})
-
-    if not shifts:
-        print("No shifts found; keeping the previous file.", file=sys.stderr)
-        return
-    shifts.sort(key=lambda x: (x["start"], x["name"]))
-    try:
-        with open(OUT, encoding="utf-8") as f:
-            if json.load(f).get("shifts") == shifts:
-                print("Schedule unchanged.")
-                return
-    except (OSError, ValueError):
-        pass
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump({"updated": datetime.now(TZ).isoformat(timespec="minutes"), "shifts": shifts}, f, indent=1)
-    print(f"Saved {len(shifts)} shifts to data/staff.json")
-
-
-if __name__ == "__main__":
-    main()
+        if "D
