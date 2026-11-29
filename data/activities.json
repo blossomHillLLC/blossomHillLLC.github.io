@@ -1,33 +1,7 @@
 {
- "updated": "2026-11-28T11:30-06:00",
+ "updated": "2026-11-29T00:43-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "Indoor Market",
-   "date": "2026-11-28",
-   "start": "9:00 AM",
-   "end": "1:00 PM",
-   "allDay": false,
-   "place": "Discovery Center",
-   "town": "Oakdale",
-   "category": "Community",
-   "desc": "",
-   "source": "Oakdale",
-   "cost": ""
-  },
-  {
-   "title": "500 Cards",
-   "date": "2026-11-28",
-   "start": "10:30 AM",
-   "end": "1:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Games and Gaming",
-   "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "Meditation Monday",
    "date": "2026-11-30",
