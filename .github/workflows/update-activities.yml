@@ -1,8 +1,9 @@
-name: Update activities for the TV page
+name: Update the TV pages
 
 on:
   schedule:
-    - cron: "17 9 * * *"   # every day around 3-4 AM Minnesota time
+    - cron: "17 9 * * *"   # activities: once a day, around 3-4 AM Minnesota time
+    - cron: "41 * * * *"   # staff schedule: every hour
   workflow_dispatch:        # adds a "Run workflow" button on GitHub
 
 permissions:
@@ -19,16 +20,23 @@ jobs:
           python-version: "3.12"
 
       - name: Collect upcoming activities
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 9 * * *'
         run: python scripts/update_activities.py
 
-      - name: Save the new list to the website
+      - name: Read the staff schedule from Google Calendar
+        env:
+          STAFF_CALENDAR_ICS: ${{ secrets.STAFF_CALENDAR_ICS }}
+        run: python scripts/update_staff.py
+
+      - name: Save the updates to the website
         run: |
-          git config user.name "Blossom Hill activities bot"
+          git config user.name "Blossom Hill TV bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/activities.json
+          git add data/
           if git diff --cached --quiet; then
-            echo "No changes today."
+            echo "No changes."
           else
-            git commit -m "Update activities list"
+            git commit -m "Update TV page data"
+            git pull --rebase
             git push
           fi
