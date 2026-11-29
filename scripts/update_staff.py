@@ -179,4 +179,53 @@ def main():
     moved = {(e.get("WHO"), e.get("UID"), e["RECURRENCE-ID"]) for e in events if "RECURRENCE-ID" in e}
     shifts = []
     for ev in events:
-        if "D
+        if "DTSTART" not in ev or ev.get("STATUS") == "CANCELLED":
+            continue
+        name = ev.get("WHO") or staff_name(ev.get("SUMMARY"))
+        if ev.get("DTSTART_ALLDAY"):
+            # All-day entry: the shift hours come from the title ("8AM - 8PM"); no hours means 8 AM - 8 PM.
+            hrs = times_from_title(ev.get("SUMMARY")) or (480, 1200)
+            days = max(1, ((ev.get("DTEND") or ev["DTSTART"] + timedelta(days=1)).date() - ev["DTSTART"].date()).days)
+            starts = [ev["DTSTART"]] if "RECURRENCE-ID" in ev else occurrences(ev, first - timedelta(days=days), last)
+            for s in starts:
+                if "RECURRENCE-ID" not in ev and (ev.get("WHO"), ev.get("UID"), s) in moved:
+                    continue
+                for k in range(days):
+                    d = s.date() + timedelta(days=k)
+                    if not (first <= d <= last):
+                        continue
+                    st = datetime.combine(d, time(0, 0)) + timedelta(minutes=hrs[0])
+                    en = datetime.combine(d, time(0, 0)) + timedelta(minutes=hrs[1])
+                    shifts.append({"name": name, "start": st.strftime("%Y-%m-%dT%H:%M"), "end": en.strftime("%Y-%m-%dT%H:%M")})
+            continue
+        length = (ev.get("DTEND") or ev["DTSTART"] + timedelta(hours=12)) - ev["DTSTART"]
+        starts = [ev["DTSTART"]] if "RECURRENCE-ID" in ev else occurrences(ev, first, last)
+        for s in starts:
+            if "RECURRENCE-ID" not in ev and (ev.get("WHO"), ev.get("UID"), s) in moved:
+                continue
+            if not (first <= s.date() <= last):
+                continue
+            shifts.append({"name": name,
+                           "start": s.strftime("%Y-%m-%dT%H:%M"),
+                           "end": (s + length).strftime("%Y-%m-%dT%H:%M")})
+
+    if not shifts:
+        print(f"No shifts found between {first} and {last}; keeping the previous file.", file=sys.stderr)
+        return
+    shifts = [dict(t) for t in {tuple(sorted(x.items())) for x in shifts}]
+    shifts.sort(key=lambda x: (x["start"], x["name"]))
+    try:
+        with open(OUT, encoding="utf-8") as f:
+            if json.load(f).get("shifts") == shifts:
+                print("Schedule unchanged.")
+                return
+    except (OSError, ValueError):
+        pass
+    os.makedirs(os.path.dirname(OUT), exist_ok=True)
+    with open(OUT, "w", encoding="utf-8") as f:
+        json.dump({"updated": datetime.now(TZ).isoformat(timespec="minutes"), "shifts": shifts}, f, indent=1)
+    print(f"Saved {len(shifts)} shifts to data/staff.json")
+
+
+if __name__ == "__main__":
+    main()
