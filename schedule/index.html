@@ -148,7 +148,13 @@
     animation: shine 7s ease-in-out infinite; animation-delay: var(--dl, 0s); pointer-events: none; }
   @keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
   .pill .av { font-family: var(--fun); }
-  .pill .av.emo { font-size: 1.2em; line-height: 1; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+  /* Flower instead of an initial: no white circle, a little smaller, and the name bigger */
+  .pill .av.emo, .day .slot .pill .av.emo, body.strip .day .slot .pill .av.emo { background: none; box-shadow: none !important; animation: none;
+    width: auto; height: auto; font-size: .95em; line-height: 1; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+  .day .slot .pill .av.emo { font-size: 1.45em; }
+  .pill .nm { font-size: 1.3em; line-height: 1.05; }
+  .day .slot .pill .nm { font-size: 1.55em; }
+  body.strip .day .slot .pill .nm { font-size: 1.3em; }
   .pill .ic { display: inline-block; }
   .pill .ic.sun { animation: spin 9s linear infinite; }
   .pill .ic.moon { animation: rock 3s ease-in-out infinite; transform-origin: 50% 60%; }
@@ -248,13 +254,16 @@
     var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12;
     return h + (m ? ':' + pad(m) : '') + ' ' + ap;
   }
-  // A cute emoji next to each name instead of an initial. Each person gets a different one every day,
-  // and keeps it all day (the same emoji on every card of theirs).
-  var CUTE = ['🌸', '🌻', '🌷', '🌼', '💐', '🦋', '🐝', '🐞', '🌈', '⭐', '✨', '💜', '💖', '🍀', '🍓', '🧁', '🎈', '🐱', '🐰', '🦊', '🐼', '🐨', '🦄', '🐢', '🐬', '🌟', '☕', '🎀', '🍉', '🌺', '🐥', '🍒'];
+  // A flower next to each name (this is Blossom Hill!). Each person gets a different flower every day,
+  // keeps it all day, and no two people share a flower on the same day.
+  var FLOWERS = ['🌸', '🌺', '🌻', '🌷', '🌼', '💐', '🌹', '🏵️'];
   function cute(name) {
-    var n = nowMN(), k = String(name || '').toLowerCase() + n.getFullYear() + '-' + n.getMonth() + '-' + n.getDate(), h = 7;
-    for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 1000003;
-    return CUTE[h % CUTE.length];
+    var n = nowMN(), dayNo = Math.floor(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate()) / 864e5);
+    var names = [];
+    ((data && data.shifts) || []).forEach(function (s) { var k = String(s.name || '').toLowerCase(); if (names.indexOf(k) < 0) names.push(k); });
+    names.sort();
+    var i = names.indexOf(String(name || '').toLowerCase()); if (i < 0) i = names.length;
+    return FLOWERS[(i + dayNo) % FLOWERS.length];
   }
   function isDay(s) { var h = local(s.start).getHours(); return h >= 5 && h < 15; }
   function pill(s) {
