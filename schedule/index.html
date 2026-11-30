@@ -148,6 +148,7 @@
     animation: shine 7s ease-in-out infinite; animation-delay: var(--dl, 0s); pointer-events: none; }
   @keyframes shine { 0%, 70% { left: -60%; } 100% { left: 130%; } }
   .pill .av { font-family: var(--fun); }
+  .pill .av.emo { font-size: 1.2em; line-height: 1; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
   .pill .ic { display: inline-block; }
   .pill .ic.sun { animation: spin 9s linear infinite; }
   .pill .ic.moon { animation: rock 3s ease-in-out infinite; transform-origin: 50% 60%; }
@@ -247,11 +248,19 @@
     var h = d.getHours(), m = d.getMinutes(), ap = h < 12 ? 'AM' : 'PM'; h = h % 12 || 12;
     return h + (m ? ':' + pad(m) : '') + ' ' + ap;
   }
+  // A cute emoji next to each name instead of an initial. Each person gets a different one every day,
+  // and keeps it all day (the same emoji on every card of theirs).
+  var CUTE = ['🌸', '🌻', '🌷', '🌼', '💐', '🦋', '🐝', '🐞', '🌈', '⭐', '✨', '💜', '💖', '🍀', '🍓', '🧁', '🎈', '🐱', '🐰', '🦊', '🐼', '🐨', '🦄', '🐢', '🐬', '🌟', '☕', '🎀', '🍉', '🌺', '🐥', '🍒'];
+  function cute(name) {
+    var n = nowMN(), k = String(name || '').toLowerCase() + n.getFullYear() + '-' + n.getMonth() + '-' + n.getDate(), h = 7;
+    for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 1000003;
+    return CUTE[h % CUTE.length];
+  }
   function isDay(s) { var h = local(s.start).getHours(); return h >= 5 && h < 15; }
   function pill(s) {
     var a = local(s.start), b = local(s.end);
     var day = isDay(s);
-    return '<span class="pill' + (day ? '' : ' night') + '" style="--c:' + color(s.name) + ';--dl:' + (Math.random() * 6).toFixed(1) + 's"><span class="av">' + esc(s.name.charAt(0).toUpperCase()) + '</span>' +
+    return '<span class="pill' + (day ? '' : ' night') + '" style="--c:' + color(s.name) + ';--dl:' + (Math.random() * 6).toFixed(1) + 's"><span class="av emo">' + cute(s.name) + '</span>' +
       '<span class="tx"><span class="nm">' + esc(s.name) + '</span><small><span class="ic ' + (day ? 'sun">☀️' : 'moon">🌙') + '</span> ' + t(a) + ' – ' + t(b) + '</small></span></span>';
   }
 
