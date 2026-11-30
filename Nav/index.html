@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<base href="/">
+<title>Blossom Hill Links</title>
+<meta name="robots" content="noindex, nofollow, noarchive">
+<link rel="icon" href="img/BlossomHill/Top3-260.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --purple:#7b2cbf; --deep:#4a148c; --ink:#2b2340; --muted:#6d6480; --cream:#fffaf3; --fun:"Fredoka","Segoe UI",Arial,sans-serif; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; color:var(--ink);
+    background: radial-gradient(circle at 10% 0%, #f3e8ff 0, transparent 40%), radial-gradient(circle at 100% 30%, #e6f7ee 0, transparent 35%), var(--cream); }
+  header { background:linear-gradient(90deg,#5b1a9e,#9b3fd6); color:#fff; padding:18px 22px; display:flex; align-items:center; gap:16px; }
+  header img { width:58px; height:58px; border-radius:14px; background:#fff; padding:4px; }
+  header h1 { font-family:var(--fun); margin:0; font-size:30px; }
+  header p { margin:2px 0 0; opacity:.9; }
+  main { max-width:1150px; margin:0 auto; padding:18px 16px 40px; }
+  .find { width:100%; font-size:18px; padding:12px 16px; border-radius:14px; border:2px solid #d9c6f0; margin:6px 0 4px; background:#fff; }
+  h2 { font-family:var(--fun); color:var(--deep); font-size:26px; margin:26px 0 10px; display:flex; align-items:center; gap:10px; }
+  h2 small { font-family:"Segoe UI",Arial,sans-serif; font-size:14px; color:var(--muted); font-weight:400; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); gap:12px; }
+  .card { background:#fff; border-radius:16px; padding:12px 14px; box-shadow:0 2px 8px rgba(74,20,140,.08); border-left:7px solid var(--c,#9b3fd6);
+    display:flex; flex-direction:column; gap:4px; }
+  .card a.t { font-family:var(--fun); font-size:19px; font-weight:600; color:var(--ink); text-decoration:none; }
+  .card a.t:hover { color:var(--purple); text-decoration:underline; }
+  .card .d { color:var(--muted); font-size:14px; }
+  .card .u { display:flex; align-items:center; gap:8px; margin-top:4px; }
+  .card code { flex:1; min-width:0; font-size:13px; background:#f6f0fc; padding:4px 8px; border-radius:8px; color:#4a148c; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .card button { border:0; background:#efe3fb; color:var(--deep); font-weight:600; border-radius:8px; padding:5px 10px; cursor:pointer; font-size:13px; }
+  .card button.ok { background:#d6f5e1; color:#1b6b3a; }
+  .hide { display:none !important; }
+  footer { text-align:center; color:var(--muted); font-size:13px; margin-top:30px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="img/BlossomHill/Top3-260.webp" alt="">
+  <div><h1>Blossom Hill Links</h1><p>Every page, TV screen and tool in one place</p></div>
+</header>
+<main>
+  <input class="find" id="find" type="search" placeholder="🔎 Type to find a link (menu, kitchen, strip, careers…)">
+  <div id="out"></div>
+  <footer>This page is hidden from search engines but not locked. Anyone with the address can open it.</footer>
+</main>
+<script>
+var SITE = "https://blossomhill.life/";
+// [title, address (on this site, or a full https link), what it is]
+var SECTIONS = [
+  ["📺 TV: Menu", "#e8892b", [
+    ["Menu", "menu/", "Today's menu and this week, with recipes for the next meal"],
+    ["Menu without recipes", "menu/?recipes=none", "Only today's menu and the week, no recipe screens"],
+    ["Menu with all of today's recipes", "menu/?recipes=day", "Shows every recipe for the day, one after another"],
+    ["Kitchen view", "menu/?view=kitchen", "For the kitchen TV: the recipe for the meal being cooked"],
+    ["Kitchen view, 6 servings", "menu/?view=kitchen&servings=6", "Kitchen view with amounts for 6 servings (change the number)"],
+    ["Menu, 15 seconds per screen", "menu/?seconds=15", "Slower switching between screens (change the number)"]
+  ]],
+  ["📺 TV: Staff schedule", "#2b7bf0", [
+    ["Who's working", "schedule/", "Staff schedule from Google Calendar. Full, half screen or a thin strip (it adjusts to the space AbleSign gives it)"]
+  ]],
+  ["📺 TV: Things to do", "#2e9e5b", [
+    ["Activities", "activities/", "Washington County community events and library activities"],
+    ["Activities for the sign", "activities/?sign=1", "Sign mode for AbleSign: switches pages every 7 seconds"],
+    ["Activities, 10 seconds per page", "activities/?sign=1&seconds=10", "Slower switching (change the number)"],
+    ["Activities, page 1 only", "activities/?screen=1", "Always shows page 1 (use screen=2, 3… for other pages)"]
+  ]],
+  ["🍽️ Kitchen tools", "#9b3fd6", [
+    ["Food Shuffle (menu maker)", "foodshuffle/", "Shuffle the week's menu, drag meals, print, grocery list, send to the TV"],
+    ["Daily Food", "dailyfood/", "Today's meals with ingredients and amounts for the servings"],
+    ["Food list (Google Sheet)", "https://docs.google.com/spreadsheets/d/1DzKVlgEdbtCy7Mrcm4Ry5LBg_DT5xQniauqo6dBkFEM/edit", "The foods Food Shuffle picks from. Edit here"],
+    ["Recipes file", "dailyfood/recipes.csv", "The recipes the Daily Food page and the TV use"]
+  ]],
+  ["⚙️ Behind the scenes", "#16a596", [
+    ["Google Calendar (staff shifts)", "https://calendar.google.com/", "Add or change shifts. The TV updates within an hour"],
+    ["GitHub: update the TV pages", "https://github.com/blossomHillLLC/blossomHillLLC.github.io/actions", "Press Run workflow to update the schedule and activities right away"],
+    ["GitHub: website files", "https://github.com/blossomHillLLC/blossomHillLLC.github.io", "Upload new or changed website files"],
+    ["GitHub key for Food Shuffle", "https://github.com/settings/personal-access-tokens", "Make a new key if the TV button asks for one"]
+  ]],
+  ["🌸 Website pages", "#c2185b", [
+    ["Home", "", "blossomhill.life"],
+    ["About", "about.html", ""],
+    ["Services", "services.html", ""],
+    ["Location", "location.html", "With the map of nearby places"],
+    ["Availability", "availability.html", "Open beds"],
+    ["Brochure", "brochure.html", ""],
+    ["Gallery", "gallery.html", ""],
+    ["FAQ", "faq.html", ""],
+    ["Careers", "careers.html", ""],
+    ["Contact", "contact.html", ""],
+    ["Accessibility", "accessibility.html", ""]
+  ]]
+];
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+function full(u){ return /^https?:/.test(u) ? u : SITE + u; }
+var html = "";
+SECTIONS.forEach(function(s){
+  html += '<section data-sec><h2>' + esc(s[0]) + '</h2><div class="grid">';
+  s[2].forEach(function(l){
+    var url = full(l[1]), ext = /^https?:/.test(l[1]);
+    html += '<div class="card" style="--c:' + s[1] + '" data-text="' + esc((l[0]+" "+l[1]+" "+l[2]+" "+s[0]).toLowerCase()) + '">' +
+      '<a class="t" href="' + esc(ext ? url : (l[1] || "./")) + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + '>' + esc(l[0]) + (ext ? ' ↗' : '') + '</a>' +
+      (l[2] ? '<div class="d">' + esc(l[2]) + '</div>' : '') +
+      '<div class="u"><code>' + esc(url.replace(/^https:\/\//,"")) + '</code><button data-url="' + esc(url) + '">Copy</button></div></div>';
+  });
+  html += '</div></section>';
+});
+document.getElementById("out").innerHTML = html;
+document.getElementById("out").addEventListener("click", function(e){
+  var b = e.target.closest("button[data-url]"); if (!b) return;
+  var done = function(){ b.textContent = "Copied ✓"; b.classList.add("ok"); setTimeout(function(){ b.textContent = "Copy"; b.classList.remove("ok"); }, 1500); };
+  if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.url).then(done, function(){ prompt("Copy this link:", b.dataset.url); });
+  else prompt("Copy this link:", b.dataset.url);
+});
+document.getElementById("find").addEventListener("input", function(){
+  var q = this.value.trim().toLowerCase();
+  document.querySelectorAll(".card").forEach(function(c){ c.classList.toggle("hide", q && c.dataset.text.indexOf(q) < 0); });
+  document.querySelectorAll("section[data-sec]").forEach(function(s){ s.classList.toggle("hide", !s.querySelector(".card:not(.hide)")); });
+});
+</script>
+</body>
+</html>
