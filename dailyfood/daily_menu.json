@@ -2,7 +2,7 @@
  "weeks": {
   "2026-11-30": {
    "id": "1796005905968",
-   "sent": "2026-11-30T04:44:42.686Z",
+   "sent": "2026-11-30T05:04:51.909Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -12,36 +12,36 @@
    "days": [
     [
      [
-      "Waffles, Eggs & Turkey Bacon",
-      "Fresh Berries",
-      "Yogurt"
+      "Veggie Omelet, Hash Browns & Toast",
+      "Pineapple Cup",
+      "Cottage Cheese"
      ],
      [
-      "Chicken Caesar Wrap",
-      "Vegetable Soup",
-      "Peaches"
+      "Chicken Salad Wrap",
+      "Carrot Sticks",
+      "Mandarin Orange Cup"
      ],
      [
-      "Chicken & Rice Casserole",
-      "Green Beans",
-      "Fresh Seasonal Fruit"
+      "Beef & Rice Bowl",
+      "Steamed Broccoli",
+      "Mandarin Orange Cup"
      ]
     ],
     [
      [
-      "Turkey Sausage Scramble & Toast",
-      "Melon",
-      "Yogurt"
+      "Egg, Potato & Turkey Sausage Burrito",
+      "Orange Slices",
+      "Applesauce Cup"
      ],
      [
-      "BBQ Pulled Chicken Sandwich",
-      "Coleslaw",
-      "Melon"
+      "Chicken Caesar Wrap",
+      "Vegetable Soup",
+      "Peach Cup"
      ],
      [
-      "Tuna Mac & Cheese",
-      "Green Peas",
-      "Fresh Seasonal Fruit"
+      "Beef Stew with Potatoes & Roll",
+      "Green Beans",
+      "Mixed Fruit Cup"
      ]
     ],
     [
@@ -56,77 +56,77 @@
       "Orange Slices"
      ],
      [
-      "Chicken & Rice Casserole",
-      "Green Beans",
-      "Fresh Seasonal Fruit"
+      "Beef & Rice Bowl",
+      "Steamed Broccoli",
+      "Mandarin Orange Cup"
      ]
     ],
     [
      [
-      "Eggs in Tomato Sauce & Pita",
-      "Cucumber Slices",
-      "Yogurt"
-     ],
-     [
-      "Chicken Salad Wrap",
-      "Carrot Sticks",
-      "Grapes"
-     ],
-     [
-      "Chicken & Rice Casserole",
-      "Green Beans",
-      "Fresh Seasonal Fruit"
-     ]
-    ],
-    [
-     [
-      "Spinach & Mushroom Omelet with Toast",
-      "Grapes",
+      "Veggie Omelet, Hash Browns & Toast",
+      "Pineapple Cup",
       "Cottage Cheese"
      ],
      [
-      "Turkey Veggie Wrap",
-      "Carrots with Ranch",
-      "Grapes"
-     ],
-     [
-      "Chicken & Noodles",
-      "Peas & Carrots",
-      "Fresh Seasonal Fruit"
-     ]
-    ],
-    [
-     [
-      "Egg Muffin, Turkey Sausage & Hash Browns",
-      "Grapes",
-      "Yogurt"
-     ],
-     [
-      "Fish Tacos with Spanish Rice",
-      "Seasoned Corn",
-      "Pineapple"
-     ],
-     [
-      "Tuna Mac & Cheese",
-      "Green Peas",
-      "Fresh Seasonal Fruit"
-     ]
-    ],
-    [
-     [
-      "Turkey Sausage Scramble & Toast",
-      "Melon",
-      "Yogurt"
-     ],
-     [
-      "Beef Chili with Cornbread",
-      "Garden Salad",
-      "Fresh Seasonal Fruit"
+      "Grilled Chicken & Cheese Sandwich",
+      "Tomato Soup",
+      "Apple Slices"
      ],
      [
       "Beef Hot Dogs & Baked Beans",
       "Seasoned Corn",
-      "Melon"
+      "Mixed Fruit Cup"
+     ]
+    ],
+    [
+     [
+      "Raisin Oatmeal, Eggs & Beef Bacon",
+      "Banana",
+      "Yogurt"
+     ],
+     [
+      "Tuna Melt on Wheat",
+      "Tomato Soup",
+      "Peach Cup"
+     ],
+     [
+      "Turkey Ham & Scalloped Potatoes",
+      "Green Beans",
+      "Applesauce Cup"
+     ]
+    ],
+    [
+     [
+      "French Toast, Eggs & Turkey Sausage",
+      "Peach Cup",
+      "Cottage Cheese"
+     ],
+     [
+      "Chicken Salad Wrap",
+      "Carrot Sticks",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Tuna Mac & Cheese",
+      "Green Peas",
+      "Orange Slices"
+     ]
+    ],
+    [
+     [
+      "Bagle, Egg and Creame Cheese, Eggs & Turkey Sausage",
+      "Mixed Fruit Cup",
+      "Cottage Cheese"
+     ],
+     [
+      "Hamburger with Lettuce & Tomato",
+      "French Fries",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Shepherd's Pie",
+      "Green Beans",
+      "Mandarin Orange Cup"
      ]
     ]
    ]
