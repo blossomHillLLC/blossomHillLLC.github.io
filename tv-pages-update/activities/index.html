@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<title>Things To Do Nearby | Blossom Hill</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/BlossomHill/Top3-260.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* --u is the size unit. It is tuned below for full screen, left/right half, and top/bottom half. */
+  :root { --purple: #9529d1; --deep: #5b1782; --cream: #fffaf3; --ink: #1f1a24; --muted: #5e5866; --u: 1vh; }
+  @media (max-aspect-ratio: 7/5) { :root { --u: min(1vh, 1.25vw); } }     /* left or right half */
+  @media (min-aspect-ratio: 5/2) { :root { --u: 1.6vh; } }               /* top or bottom half */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Open Sans", "Segoe UI", Arial, sans-serif; background: var(--cream); color: var(--ink);
+    display: flex; flex-direction: column; overflow: hidden; cursor: none;
+  }
+  header {
+    display: flex; align-items: center; gap: calc(2.5 * var(--u)); padding: calc(1.6 * var(--u)) calc(4 * var(--u));
+    background: linear-gradient(90deg, var(--deep), var(--purple)); color: #fff;
+  }
+  header img { height: calc(9 * var(--u)); width: auto; background: #fff; border-radius: var(--u); padding: calc(.6 * var(--u)) calc(.8 * var(--u)); }
+  header h1 { font-family: Georgia, "Playfair Display", serif; font-size: calc(4.6 * var(--u)); font-weight: 700; line-height: 1.1; }
+  header p { font-size: calc(2.3 * var(--u)); opacity: .9; }
+  .clock { margin-left: auto; text-align: right; flex: none; }
+  .clock b { display: block; font-size: calc(6 * var(--u)); line-height: 1; font-weight: 700; }
+  .clock span { font-size: calc(2.6 * var(--u)); }
+  main { flex: 1; padding: calc(2.5 * var(--u)) calc(4 * var(--u)) var(--u); display: flex; flex-direction: column; min-height: 0; }
+  .day {
+    font-family: Georgia, "Playfair Display", serif; font-size: calc(5 * var(--u)); color: var(--deep);
+    display: flex; align-items: center; gap: calc(2 * var(--u)); margin-bottom: calc(1.8 * var(--u));
+  }
+  .tag { font-size: calc(2.2 * var(--u)); background: var(--purple); color: #fff; border-radius: 99px; padding: calc(.3 * var(--u)) calc(1.6 * var(--u)); font-family: Arial, sans-serif; white-space: nowrap; }
+  .list { flex: 1; display: flex; flex-direction: column; justify-content: flex-start; gap: calc(1.4 * var(--u)); min-height: 0; overflow: hidden; }
+  .ev {
+    display: grid; grid-template-columns: calc(30 * var(--u)) 1fr; align-items: center; gap: calc(3 * var(--u));
+    background: #fff; border-radius: calc(1.6 * var(--u)); padding: calc(.8 * var(--u)) calc(3 * var(--u));
+    border-left: calc(1.2 * var(--u)) solid var(--c, var(--purple));
+    box-shadow: 0 calc(.4 * var(--u)) calc(1.4 * var(--u)) rgba(60, 20, 90, .08); flex: none; overflow: hidden;
+  }
+  .time { font-size: calc(4.2 * var(--u)); font-weight: 700; color: var(--deep); line-height: 1.1; }
+  .time small { display: block; font-size: calc(2.2 * var(--u)); font-weight: 600; color: var(--muted); }
+  .when { display: block; font-size: calc(2.5 * var(--u)); font-weight: 700; color: var(--ink); text-transform: uppercase; letter-spacing: .05em; margin-bottom: calc(.3 * var(--u)); }
+  .when.now { color: #fff; background: var(--purple); border-radius: 99px; padding: calc(.1 * var(--u)) calc(1.4 * var(--u)); display: inline-block; }
+  .list.fill .ev { flex: 1 1 auto; }
+  .what { min-width: 0; }
+  .what h2 { font-size: calc(3.5 * var(--u)); line-height: 1.15; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .where { font-size: calc(2.6 * var(--u)); color: var(--deep); font-weight: 600; margin-top: calc(.3 * var(--u)); }
+  .desc { font-size: calc(2.2 * var(--u)); color: var(--muted); margin-top: calc(.3 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .empty { margin: auto; text-align: center; font-size: calc(4 * var(--u)); color: var(--muted); max-width: 90%; line-height: 1.4; }
+  footer { display: flex; align-items: center; gap: calc(2 * var(--u)); padding: calc(1.4 * var(--u)) calc(4 * var(--u)) calc(2 * var(--u)); font-size: calc(2.1 * var(--u)); color: var(--muted); }
+  .dots { display: flex; gap: var(--u); }
+  .dots i { width: calc(1.4 * var(--u)); height: calc(1.4 * var(--u)); border-radius: 50%; background: #d9cce3; }
+  .dots i.on { background: var(--purple); }
+  .bar { height: calc(.6 * var(--u)); background: #eadff2; margin: 0 calc(4 * var(--u)); border-radius: 99px; overflow: hidden; }
+  .bar div { height: 100%; width: 0; background: var(--purple); }
+  .fade { animation: fade .8s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(var(--u)); } to { opacity: 1; transform: none; } }
+
+  /* Left or right half: stack the time above the title, shorter header */
+  @media (max-aspect-ratio: 7/5) {
+    header { padding: calc(1.4 * var(--u)) calc(3 * var(--u)); gap: calc(2 * var(--u)); }
+    header img { height: calc(7 * var(--u)); }
+    header h1 { font-size: calc(3.6 * var(--u)); }
+    header p, #note, .clock span { display: none; }
+    .clock b { font-size: calc(4.4 * var(--u)); }
+    main { padding-left: calc(3 * var(--u)); padding-right: calc(3 * var(--u)); }
+    .day { font-size: calc(4.2 * var(--u)); }
+    .ev { grid-template-columns: auto 1fr; column-gap: calc(1.6 * var(--u)); row-gap: calc(.3 * var(--u)); padding: var(--u) calc(2 * var(--u)); align-content: center; }
+    .ev .sticker { grid-row: 1 / span 2; width: calc(8 * var(--u)); height: calc(8 * var(--u)); font-size: calc(4.8 * var(--u)); }
+    .ev .time, .ev .what { grid-column: 2; }
+    .time { display: flex; align-items: baseline; gap: calc(1.4 * var(--u)); flex-wrap: wrap; font-size: calc(3.4 * var(--u)); }
+    .time small { display: inline; }
+    .when { display: inline-block; margin: 0; }
+    .what h2 { font-size: calc(3.6 * var(--u)); }
+  }
+  /* Top or bottom half: three activities per screen, no descriptions */
+  @media (min-aspect-ratio: 5/2) {
+    header { padding: var(--u) calc(4 * var(--u)); }
+    header img { height: calc(7 * var(--u)); }
+    header h1 { font-size: calc(4 * var(--u)); }
+    header p { display: none; }
+    .clock b { font-size: calc(5 * var(--u)); }
+    main { padding-top: calc(1.5 * var(--u)); }
+    .day { font-size: calc(4 * var(--u)); margin-bottom: var(--u); }
+    .desc { display: none; }
+    footer { padding-top: var(--u); padding-bottom: var(--u); }
+  }
+
+  /* ---------- Playful look (same as the menu and schedule) ---------- */
+  :root { --fun: "Fredoka", "Segoe UI Rounded", "Arial Rounded MT Bold", "Open Sans", Arial, sans-serif; }
+  body { background: radial-gradient(circle at 10% 20%, #ffeccf 0, transparent 34%), radial-gradient(circle at 90% 25%, #e2f5ea 0, transparent 34%),
+    radial-gradient(circle at 75% 92%, #e3ebff 0, transparent 40%), radial-gradient(circle at 20% 85%, #f6e6ff 0, transparent 36%), var(--cream); }
+  header, main, footer, .bar { position: relative; z-index: 1; }
+  .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .confetti span { position: absolute; opacity: .15; animation: drift 10s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translateY(calc(-2.5 * var(--u))) rotate(14deg); } }
+  header h1, header p, .day, .what h2, .time, .when { font-family: var(--fun); }
+  header h1 { font-weight: 700; }
+  header p { font-weight: 600; }
+  .day { font-weight: 700; }
+  .day::after { content: "✨"; font-size: .7em; }
+  .tag { font-family: var(--fun); font-weight: 600; }
+  .ev { grid-template-columns: calc(10 * var(--u)) calc(26 * var(--u)) 1fr; gap: calc(2.2 * var(--u)); border-radius: calc(2.4 * var(--u));
+    padding: calc(.8 * var(--u)) calc(2.4 * var(--u)) calc(.8 * var(--u)) calc(1.6 * var(--u)); border-left: 0;
+    border: calc(.4 * var(--u)) solid color-mix(in srgb, var(--c) 40%, #fff);
+    box-shadow: 0 calc(.5 * var(--u)) 0 color-mix(in srgb, var(--c) 30%, #fff), 0 calc(.8 * var(--u)) calc(2 * var(--u)) rgba(60, 20, 90, .1);
+    background-image: radial-gradient(color-mix(in srgb, var(--c) 10%, #fff) 14%, transparent 16%); background-size: calc(2 * var(--u)) calc(2 * var(--u)); background-color: #fff; }
+  body.fx .ev { transform: rotate(-.5deg); }
+  body.fx .ev:nth-child(even) { transform: rotate(.5deg); }
+  .sticker { width: calc(9 * var(--u)); height: calc(9 * var(--u)); border-radius: 50%; display: grid; place-items: center; font-size: calc(5.4 * var(--u)); line-height: 1;
+    background: color-mix(in srgb, var(--c) 16%, #fff); box-shadow: inset 0 0 0 calc(.45 * var(--u)) color-mix(in srgb, var(--c) 45%, #fff);
+    animation: bobble 3.2s ease-in-out infinite; animation-delay: var(--dl, 0s); }
+  @keyframes bobble { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg) translateY(calc(-.4 * var(--u))); } }
+  .time { color: color-mix(in srgb, var(--c) 70%, #000); }
+  .when { font-weight: 700; }
+  .when.now { background: var(--c); animation: bounce 1.4s ease-in-out infinite; }
+  @keyframes bounce { 50% { transform: translateY(calc(-.4 * var(--u))) scale(1.05); } }
+  .what h2 { font-weight: 700; }
+  .price { display: inline-block; font-family: var(--fun); font-weight: 700; font-size: .85em; border-radius: 99px; padding: 0 .7em; margin-right: .6em; vertical-align: .08em; letter-spacing: .03em; }
+  .price.free { background: #2fbf71; color: #fff; box-shadow: 0 0 0 .15em #d6f5e3; }
+  .price.paid { background: #ffcf4a; color: #5a3b00; box-shadow: 0 0 0 .15em #fff0c2; }
+  .where::before { content: none; }
+  .where .pin::before { content: "📍 "; }
+  .dots i.on { background: var(--purple); transform: scale(1.3); }
+  .bar div { background-image: repeating-linear-gradient(45deg, rgba(255, 255, 255, .3) 0 calc(.6 * var(--u)), transparent calc(.6 * var(--u)) calc(1.2 * var(--u))); }
+  @media (max-aspect-ratio: 7/5) {   /* half screen: picture on the left, time and title stacked beside it */
+    .ev { grid-template-columns: auto 1fr; column-gap: calc(1.8 * var(--u)); row-gap: calc(.2 * var(--u)); padding: calc(1 * var(--u)) calc(2 * var(--u)) calc(1 * var(--u)) calc(1.4 * var(--u)); }
+    .ev .sticker { grid-row: 1 / span 2; width: calc(8.5 * var(--u)); height: calc(8.5 * var(--u)); font-size: calc(5 * var(--u)); }
+    .ev .time, .ev .what { grid-column: 2; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+  /* Clock in the same rounded font as the rest of the page */
+  .clock b, .clock span { font-family: var(--fun); }
+  .clock b { font-weight: 700; letter-spacing: .01em; }
+  .clock span { font-weight: 600; }
+  /* Quote of the day, in the open space of the purple bar */
+  .quote { flex: 1 1 0; min-width: 0; text-align: center; padding: 0 calc(2 * var(--u)); font-family: var(--fun); color: #fff; }
+  .quote.off { visibility: hidden; }
+  .quote q { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: calc(2.5 * var(--u)); font-weight: 600; line-height: 1.25; quotes: "\201C" "\201D"; }
+  .quote small { display: block; font-size: calc(1.7 * var(--u)); opacity: .85; margin-top: .25em; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+</style>
+</head>
+<body>
+<header>
+  <img src="img/BlossomHill/Top3-260.webp" alt="Blossom Hill">
+  <div>
+    <h1>Things To Do Around Washington County</h1>
+    <p id="greet">Library programs and community events near Blossom Hill</p>
+  </div>
+  <div class="quote" id="quote" aria-label="Quote of the day"></div>
+  <div class="clock"><b id="time">&nbsp;</b><span id="today">&nbsp;</span></div>
+</header>
+<main id="main"><div class="empty">Loading activities…</div></main>
+<div class="bar"><div id="bar"></div></div>
+<footer>
+  <div class="dots" id="dots"></div>
+  <div id="note" style="margin-left:auto">Updated every morning from the Washington County Library and the Woodbury, Oakdale and Washington County calendars</div>
+</footer>
+
+<script>
+(function () {
+  // Always use Minnesota time, even if the sign player's clock is set to another time zone.
+  function nowMN() {
+    try { return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })); } catch (e) { return new Date(); }
+  }
+  var params = new URLSearchParams(location.search);
+  var SECONDS = Math.max(3, +params.get('seconds') || 7); // time on each screen (seconds)
+  // Sign mode (for AbleSign and other sign players): add ?sign=1 to the address.
+  // The page then has no timer of its own and shows the next screen each time the player opens it.
+  // ?screen=2 always shows screen 2 (use this if you prefer one playlist item per screen).
+  var SIGN = params.has('sign') || params.has('screen');
+  var FIXED = Math.max(0, (+params.get('screen') || 0) - 1);
+  var firstLoad = true;
+  var DAYS_SHOWN = 7;
+  var resizeWait;
+  addEventListener('resize', function () {   // the screen area changed: re-measure and start over
+    clearTimeout(resizeWait);
+    resizeWait = setTimeout(function () { buildSlides(); idx = 0; render(); }, 300);
+  });
+  // A picture for each activity, from words in its name (first match wins), then from its category.
+  var PICS = [
+    [/parade/i, '🎉'], [/santa/i, '🎅'], [/tree lighting|christmas|holiday light/i, '🎄'], [/firework/i, '🎆'], [/festival|fair\b|carnival|woodbury days|lumberjack days|cottage grove strawberry/i, '🎪'],
+    [/market|bazaar|craft sale/i, '🛍️'], [/swap|clothing/i, '👕'], [/full moon|moon/i, '🌕'], [/solstice|stars|astronom/i, '⭐'],
+    [/winter wonderland|snow|sled|skat/i, '⛄'], [/band|concert|performance in the park/i, '🎵'],
+    [/bingo/i, '🎱'], [/mah ?jongg/i, '🀄'], [/bridge|500|cards|euchre|cribbage/i, '🃏'], [/chess/i, '♟️'], [/puzzle/i, '🧩'], [/game/i, '🎲'],
+    [/knit|crochet|needle|stitch|fiber|yarn/i, '🧶'], [/paint|art|draw|craft|make/i, '🎨'], [/bow|gift|wrap/i, '🎁'],
+    [/book|read|author|writ/i, '📚'], [/meditat|yoga|tai chi|stretch/i, '🧘'], [/walk|hike/i, '🚶'], [/exercise|fitness|balance/i, '💪'],
+    [/memory caf|coffee|caf[eé]/i, '☕'], [/genealog|family history/i, '🌳'], [/tech|computer|phone|tablet|ipad/i, '💻'],
+    [/music|sing|concert|choir|band/i, '🎵'], [/movie|film/i, '🎬'], [/garden|plant|flower/i, '🌷'], [/bird|nature/i, '🐦'],
+    [/park|outdoor/i, '🌳'], [/holiday|christmas|winter|snow/i, '❄️'], [/cook|bake|food|tea/i, '🍪'], [/history|lecture|class|lesson|learn/i, '🎓']
+  ];
+  var CAT_PICS = { 'Games and Gaming': '🎲', 'Crafts and Hobbies': '🎨', 'Book Clubs': '📚', 'Books, Authors, and Writing': '📚',
+    'Health and Wellness': '🧘', 'Lifelong Learning': '🎓', 'Entertainment': '🎵', 'Community': '🌳' };
+  function actPic(e) { for (var i = 0; i < PICS.length; i++) if (PICS[i][0].test(e.title || '')) return PICS[i][1]; return CAT_PICS[e.category] || '🌟'; }
+  function greeting() { var h = nowMN().getHours(); return ((h < 5 || h >= 21 ? 'Good night! 💤 Time to rest.' : h < 12 ? 'Good morning! 🌞' : h < 17 ? 'Good afternoon! 🌤️' : 'Good evening! 🌙')) + ' Fun things to do near Blossom Hill'; }   // night 9 PM-5 AM, morning 5-noon, afternoon noon-5, evening 5-9
+  function sprinkle() {   // soft pictures floating in the background
+    var pics = ['🎨', '📚', '🎲', '🧶', '🎵', '🌳', '☕', '✨', '🌸', '🃏'], box = document.createElement('div'), html = '';
+    box.className = 'confetti';
+    for (var i = 0; i < 24; i++) html += '<span style="left:' + (Math.random() * 96).toFixed(1) + '%;top:' + (Math.random() * 94).toFixed(1) +
+      '%;font-size:calc(' + (2.6 + Math.random() * 3.6).toFixed(1) + ' * var(--u));animation-delay:-' + (Math.random() * 10).toFixed(1) + 's">' + pics[i % pics.length] + '</span>';
+    box.innerHTML = html; document.body.insertBefore(box, document.body.firstChild);
+  }
+  var COLORS = {
+    'Games and Gaming': '#f2a541', 'Crafts and Hobbies': '#2e9e5b', 'Book Clubs': '#2b7bb9',
+    'Books, Authors, and Writing': '#2b7bb9', 'Health and Wellness': '#e4572e', 'Lifelong Learning': '#8e44ad',
+    'Entertainment': '#d1495b', 'Community': '#0e9ddf'
+  };
+  var data = null, slides = [], idx = 0, timer = null;
+
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+  function toMinutes(t) {
+    var m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t || ''); if (!m) return null;
+    var h = +m[1] % 12 + (m[3].toUpperCase() === 'PM' ? 12 : 0); return h * 60 + +m[2];
+  }
+
+  function tick() {
+    var now = nowMN();
+    document.getElementById('time').textContent = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    document.getElementById('today').textContent = now.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    document.getElementById('greet').textContent = greeting();
+  }
+
+  // Cost label: FREE (green), a dollar amount or "Fee" (gold). No label when the calendar does not say.
+  function priceTag(c) {
+    if (!c) return '';
+    if (c === 'free') return '<span class="price free">FREE</span>';
+    return '<span class="price paid">' + (c === 'fee' ? '$ Fee' : esc(c)) + '</span>';
+  }
+  function card(r) {
+    var e = r.e;
+    var time = '<span class="when' + (r.today ? ' now' : '') + '">' + esc(r.label) + '</span>' +
+      (e.allDay ? 'All day' : esc(e.start) + (e.end ? '<small>until ' + esc(e.end) + '</small>' : ''));
+    return '<div class="ev" style="--c:' + (COLORS[e.category] || '#9529d1') + ';--dl:-' + (Math.random() * 3).toFixed(1) + 's"><div class="sticker">' + actPic(e) + '</div><div class="time">' + time + '</div>' +
+      '<div class="what"><h2>' + esc(e.title) + '</h2><div class="where">' + priceTag(e.cost) + '<span class="pin"></span>' + esc(e.place) +
+      (e.town && e.place.indexOf(e.town) < 0 ? ' · ' + esc(e.town) : '') + '</div>' +
+      (e.desc ? '<div class="desc">' + esc(e.desc) + '</div>' : '') + '</div></div>';
+  }
+
+  // Works out how many activities fit on one screen at the current size, then splits them into screens.
+  function buildSlides() {
+    slides = [];
+    if (!data) return;
+    var now = nowMN(), nowMin = now.getHours() * 60 + now.getMinutes(), rows = [];
+    for (var i = 0; i < DAYS_SHOWN; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), key = ymd(d);
+      var label = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      data.events.forEach(function (e) {
+        if (e.date !== key) return;
+        if (i === 0 && !e.allDay) { var end = toMinutes(e.end) || toMinutes(e.start); if (end !== null && end <= nowMin) return; }
+        rows.push({ e: e, label: label, today: i === 0 });
+      });
+    }
+    if (!rows.length) return;
+    var main = document.getElementById('main');
+    main.innerHTML = '<div class="day">Coming Up This Week <span class="tag">1 of 9</span></div><div class="list"></div>';
+    var list = main.querySelector('.list'), page = [];
+    rows.forEach(function (r) {
+      list.insertAdjacentHTML('beforeend', card(r));
+      if (page.length && list.scrollHeight > list.clientHeight + 1) {
+        slides.push(page); page = [];
+        list.innerHTML = card(r);
+      }
+      page.push(r);
+    });
+    if (page.length) slides.push(page);
+  }
+
+  function render() {
+    var main = document.getElementById('main');
+    if (!slides.length) {
+      main.innerHTML = '<div class="empty">' + (data ? 'No activities found for the coming week.<br>Check back tomorrow!' :
+        'Activities could not be loaded right now.<br>The screen will try again shortly.') + '</div>';
+      document.getElementById('dots').innerHTML = '';
+      return;
+    }
+    if (idx >= slides.length) { idx = 0; buildSlides(); }
+    var s = slides[idx], html = '<div class="day fade">Coming Up This Week' +
+      (slides.length > 1 ? ' <span class="tag">' + (idx + 1) + ' of ' + slides.length + '</span>' : '') + '</div><div class="list fade' + (s.length === slides[0].length && slides.length > 1 ? ' fill' : '') + '">';
+    s.forEach(function (r) { html += card(r); });
+    main.innerHTML = html + '</div>';
+    var dots = '';
+    for (var i = 0; i < slides.length && i < 40; i++) dots += '<i class="' + (i === idx ? 'on' : '') + '"></i>';
+    document.getElementById('dots').innerHTML = dots;
+    var bar = document.getElementById('bar');
+    if (!timer) { bar.style.width = '0'; return; }
+    bar.style.transition = 'none'; bar.style.width = '0';
+    requestAnimationFrame(function () { requestAnimationFrame(function () {
+      bar.style.transition = 'width ' + SECONDS + 's linear'; bar.style.width = '100%';
+    }); });
+  }
+
+  function next() { idx++; render(); }
+
+  function load() {
+    fetch('data/activities.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) {
+        data = j; buildSlides();
+        if (SIGN && firstLoad && slides.length) {
+          if (params.has('screen')) idx = FIXED % slides.length;
+          else {
+            var last = -1;
+            try { last = parseInt(localStorage.getItem('bhTvScreen'), 10); } catch (e) {}
+            idx = isNaN(last) ? 0 : (last + 1) % slides.length;
+            try { localStorage.setItem('bhTvScreen', idx); } catch (e) {}
+          }
+        }
+        firstLoad = false;
+        if (idx >= slides.length) idx = 0;
+        render();
+      })
+      .catch(function () { if (!data) render(); });
+  }
+
+  sprinkle(); document.body.classList.add('fx');
+  tick(); setInterval(tick, 10000);
+  load(); setInterval(load, 30 * 60 * 1000);           // check for new activities every 30 minutes
+  if (!SIGN) timer = setInterval(next, SECONDS * 1000);
+  else {
+    document.querySelector('.bar').style.visibility = 'hidden';
+    // If the player leaves the page up for a long time (it is the only item), start flipping screens anyway.
+    if (!params.has('screen')) setTimeout(function () {
+      document.querySelector('.bar').style.visibility = '';
+      timer = setInterval(next, SECONDS * 1000); next();
+    }, 5 * 60 * 1000);
+  }
+  setInterval(function () {                              // fresh start each night around 3 AM
+    var n = nowMN(); if (n.getHours() === 3 && n.getMinutes() < 10) location.reload();
+  }, 10 * 60 * 1000);
+  document.addEventListener('keydown', function (e) {    // arrow keys to flip screens by hand
+    if (e.key === 'ArrowRight') { idx++; render(); }
+    if (e.key === 'ArrowLeft') { idx = (idx - 1 + slides.length) % slides.length; render(); }
+  });
+})();
+</script>
+<script>
+/* Quote of the day: data/quote.json is saved every morning by the website's daily update
+   (from ZenQuotes, the free quote service). If that is missing or old, a quote from this list is used. */
+(function () {
+  var LIST = [
+    ["Keep your face always toward the sunshine, and shadows will fall behind you.", "Walt Whitman"],
+    ["Happiness is not something ready made. It comes from your own actions.", "Dalai Lama"],
+    ["Every day may not be good, but there is something good in every day.", "Alice Morse Earle"],
+    ["The best way to cheer yourself is to try to cheer someone else up.", "Mark Twain"],
+    ["A smile is the light in the window of your face.", "Proverb"],
+    ["Wherever you go, no matter what the weather, always bring your own sunshine.", "Anthony J. D'Angelo"],
+    ["It is never too late to be what you might have been.", "George Eliot"],
+    ["Kindness is a language which the deaf can hear and the blind can see.", "Mark Twain"],
+    ["Do what you can, with what you have, where you are.", "Theodore Roosevelt"],
+    ["The secret of getting ahead is getting started.", "Mark Twain"],
+    ["Act as if what you do makes a difference. It does.", "William James"],
+    ["In the middle of every difficulty lies opportunity.", "Albert Einstein"],
+    ["Little by little, one travels far.", "J.R.R. Tolkien"],
+    ["What we do for ourselves dies with us. What we do for others remains.", "Albert Pike"],
+    ["A friend is someone who knows all about you and still loves you.", "Elbert Hubbard"],
+    ["Laughter is the shortest distance between two people.", "Victor Borge"],
+    ["Start where you are. Use what you have. Do what you can.", "Arthur Ashe"],
+    ["The earth has music for those who listen.", "George Santayana"],
+    ["Patience is bitter, but its fruit is sweet.", "Aristotle"],
+    ["Be the reason someone smiles today.", "Proverb"],
+    ["Adopt the pace of nature: her secret is patience.", "Ralph Waldo Emerson"],
+    ["No act of kindness, no matter how small, is ever wasted.", "Aesop"],
+    ["The more you praise and celebrate your life, the more there is to celebrate.", "Oprah Winfrey"],
+    ["One kind word can warm three winter months.", "Japanese proverb"],
+    ["Nothing is impossible. The word itself says I'm possible!", "Audrey Hepburn"],
+    ["Fall seven times, stand up eight.", "Japanese proverb"],
+    ["Each morning we are born again. What we do today matters most.", "Buddha"],
+    ["You are never too old to set another goal or to dream a new dream.", "C.S. Lewis"],
+    ["The best is yet to come.", "Robert Browning"],
+    ["Today is a good day to have a good day.", "Proverb"],
+    ["Good friends, good food and a good laugh make a good day.", "Proverb"],
+    ["Where flowers bloom, so does hope.", "Lady Bird Johnson"],
+    ["It does not matter how slowly you go as long as you do not stop.", "Confucius"],
+    ["The only way to have a friend is to be one.", "Ralph Waldo Emerson"],
+    ["A good laugh and a long sleep are the best cures.", "Irish proverb"],
+    ["We rise by lifting others.", "Robert Ingersoll"],
+    ["Courage doesn't always roar. Sometimes it's the quiet voice saying 'I will try again tomorrow.'", "Mary Anne Radmacher"],
+    ["Life is like riding a bicycle. To keep your balance, you must keep moving.", "Albert Einstein"],
+    ["Small steps every day add up to big results.", "Proverb"],
+    ["Be kind whenever possible. It is always possible.", "Dalai Lama"]
+  ];
+  function mn() { var s = new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }); return new Date(s); }
+  function key(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var box = document.getElementById('quote'); if (!box) return;
+  function show(q, a, src) {
+    box.innerHTML = '';
+    var t = document.createElement('q'); t.textContent = q; box.appendChild(t);
+    var s = document.createElement('small'); s.textContent = '— ' + a + (src ? ' · via ' + src : ''); box.appendChild(s);
+    fit();
+  }
+  /* Shrink the quote until it fits. It must never make the purple bar taller, because the page
+     below (today's menu and the week together) is sized to the space under the bar.
+     With too little room (a narrow or half screen) the space is left empty. */
+  function fit() {
+    var t = box.querySelector('q'), bar = box.parentNode; if (!t) return;
+    box.classList.remove('off');
+    box.style.display = 'none'; var base = bar.offsetHeight; box.style.display = '';
+    if (box.clientWidth < Math.max(200, innerWidth * 0.16)) { box.classList.add('off'); box.style.display = 'none'; return; }
+    var sizes = [2.5, 2.25, 2, 1.8, 1.6];
+    for (var i = 0; i < sizes.length; i++) {
+      t.style.fontSize = 'calc(' + sizes[i] + ' * var(--u))';
+      if (t.scrollHeight <= t.clientHeight + 1 && bar.offsetHeight <= base + 1) return;
+    }
+    box.classList.add('off'); box.style.display = 'none';
+  }
+  function load() {
+    var today = mn(), yest = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    fetch('data/quote.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { if (d && d.q && (d.date === key(today) || d.date === key(yest))) show(d.q, d.a, d.source); else throw 0; })
+      .catch(function () {
+        var start = new Date(today.getFullYear(), 0, 0), n = Math.floor((today - start) / 864e5);
+        var p = LIST[n % LIST.length]; show(p[0], p[1], '');
+      });
+  }
+  load(); setInterval(load, 60 * 60 * 1000);
+  addEventListener('resize', fit);
+})();
+</script>
+</body>
+</html>
