@@ -1,8 +1,8 @@
 {
  "weeks": {
   "2026-11-30": {
-   "id": "1796016549279",
-   "sent": "2026-11-30T05:33:57.587Z",
+   "id": "1796017061946",
+   "sent": "2026-11-30T05:37:41.946Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -12,82 +12,31 @@
    "days": [
     [
      [
-      "Bagel with Cream Cheese, Eggs & Turkey Sausage",
+      "Scrambled Eggs, Turkey Sausage & Toast",
       "Banana",
       "Mixed Fruit Cup"
      ],
      [
-      "Beef & Bean Burrito",
-      "Vegetable Soup",
-      "Mixed Fruit Cup"
-     ],
-     [
-      "Fish & Chips",
-      "Coleslaw",
-      "Peach Cup"
-     ]
-    ],
-    [
-     [
-      "Egg Muffin, Beef Bacon & Hash Browns",
-      "Pineapple Cup",
-      "Sautéed Spinach"
-     ],
-     [
-      "Chicken Caesar Wrap",
-      "Carrots with Ranch",
-      "Pear Cup"
-     ],
-     [
-      "Beef Hot Dogs & Baked Beans",
-      "Green Beans",
-      "Orange Slices"
-     ]
-    ],
-    [
-     [
-      "French Toast, Eggs & Turkey link",
-      "Mixed Berries",
-      "Pear Cup"
-     ],
-     [
-      "Crispy Fish with Mac & Cheese",
-      "Green Peas",
-      "Peach Cup"
-     ],
-     [
-      "Turkey & Gravy with Sweet Potato Mash",
-      "Steamed Broccoli",
-      "Pear Cup"
-     ]
-    ],
-    [
-     [
-      "Scrambled Eggs, Turkey Sausage & Toast",
-      "Mixed Fruit Cup",
-      "Applesauce Cup"
-     ],
-     [
-      "Beef Chili with Cornbread",
+      "Fish Tacos with Spanish Rice",
       "Carrot Sticks",
-      "Orange Slices"
+      "Peach Cup"
      ],
      [
-      "Baked Salmon with Brown Rice",
+      "Chicken & Rice Casserole",
       "Mixed Vegetables",
-      "Mixed Fruit Cup"
+      "Orange Slices"
      ]
     ],
     [
      [
-      "Pancakes, Eggs & Beef Bacon",
-      "Apple Slices",
-      "Cottage Cheese"
+      "Blueberry Pancakes, Eggs & Turkey Sausage",
+      "Orange Slices",
+      "Pineapple Cup"
      ],
      [
-      "Chicken Noodle Soup & Half Sandwich",
-      "Seasoned Corn",
-      "Apple Slices"
+      "Turkey Veggie Wrap",
+      "Green Peas",
+      "Mandarin Orange Cup"
      ],
      [
       "Spaghetti with Meat Sauce",
@@ -97,36 +46,87 @@
     ],
     [
      [
-      "Veggie Omelet, Hash Browns & Toast",
-      "Peach Cup",
-      "Pineapple Cup"
+      "Raisin Oatmeal, Eggs & Beef Bacon",
+      "Mandarin Orange Cup",
+      "Apple Slices"
      ],
      [
-      "Salmon Burger",
-      "Tomato Soup",
-      "Pineapple Cup"
+      "Hamburger with Lettuce & Tomato",
+      "French Fries",
+      "Apple Slices"
      ],
      [
-      "Baked Chicken Drumsticks & Potato Wedges",
-      "Roasted Carrots",
-      "Seasoned Corn"
+      "Fish & Chips",
+      "Coleslaw",
+      "Applesauce Cup"
      ]
     ],
     [
      [
-      "French Toast, Eggs & Turkey link",
-      "Orange Slices",
-      "Apple Slices"
+      "Cheesy Scrambled Eggs, Hash Browns & Turkey Sausage",
+      "Peach Cup",
+      "Cottage Cheese"
+     ],
+     [
+      "Tuna Melt on Wheat",
+      "Carrots with Ranch",
+      "Pineapple Cup"
+     ],
+     [
+      "Baked Chicken with Brown Rice",
+      "Steamed Broccoli",
+      "Pineapple Cup"
+     ]
+    ],
+    [
+     [
+      "Cheese Omelet, Potatoes & Toast",
+      "Mixed Fruit Cup",
+      "Applesauce Cup"
+     ],
+     [
+      "Chicken Rice Bowl",
+      "Steamed Broccoli",
+      "Pear Cup"
+     ],
+     [
+      "Beef Stew with Potatoes & Roll",
+      "Roasted Carrots",
+      "Peach Cup"
+     ]
+    ],
+    [
+     [
+      "Waffles, Eggs & Chicken Sausage",
+      "Pineapple Cup",
+      "Sautéed Spinach"
      ],
      [
       "Vegetable Beef Soup & Grilled Cheese",
-      "Steamed Broccoli",
-      "Mandarin Orange Cup"
+      "Seasoned Corn",
+      "Mixed Fruit Cup"
      ],
      [
-      "Tuna Mac & Cheese",
-      "Carrot Sticks",
-      "Mandarin Orange Cup"
+      "Baked Salmon with Brown Rice",
+      "Green Beans",
+      "Pear Cup"
+     ]
+    ],
+    [
+     [
+      "Egg, Potato & Turkey Sausage Burrito",
+      "Apple Slices",
+      "Pear Cup"
+     ],
+     [
+      "Tuna Pasta Salad with Peas",
+      "Tomato Soup",
+      "Orange Slices"
+     ],
+     [
+      "Chicken Pot Pie",
+      "Peas & Carrots",
+      "Mixed Fruit Cup"
      ]
     ]
    ]
