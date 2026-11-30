@@ -1,8 +1,8 @@
 {
  "weeks": {
   "2026-11-30": {
-   "id": "1796017275306",
-   "sent": "2026-11-30T05:41:15.306Z",
+   "id": "1796017305351",
+   "sent": "2026-11-30T05:41:45.352Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -12,121 +12,121 @@
    "days": [
     [
      [
-      "Egg & Beef Bacon Croissant with Hash Browns",
+      "Eggs in Tomato Sauce with Warm Tortillas",
       "Banana",
+      "Apple Slices"
+     ],
+     [
+      "Hamburger with Lettuce & Tomato",
+      "French Fries",
       "Mixed Fruit Cup"
      ],
      [
-      "Tuna Melt on Wheat",
-      "Steamed Broccoli",
-      "Pear Cup"
-     ],
-     [
-      "Turkey & Gravy with Sweet Potato Mash",
-      "Seasoned Corn",
-      "Pineapple Cup"
-     ]
-    ],
-    [
-     [
-      "Beef Bacon & Potato Hash with Fried Eggs",
-      "Pineapple Cup",
-      "Pear Cup"
-     ],
-     [
-      "Beef Chili with Cornbread",
-      "Seasoned Corn",
-      "Mixed Fruit Cup"
-     ],
-     [
-      "Fish & Chips",
-      "Coleslaw",
-      "Pear Cup"
-     ]
-    ],
-    [
-     [
-      "Egg Muffin, Beef Bacon & Hash Browns",
-      "Peach Cup",
-      "Applesauce Cup"
-     ],
-     [
-      "Chicken Salad Wrap",
-      "Carrots with Ranch",
-      "Mandarin Orange Cup"
-     ],
-     [
-      "Steak with Baked Potato",
+      "Turkey Ham & Scalloped Potatoes",
       "Green Beans",
-      "Applesauce Cup"
-     ]
-    ],
-    [
-     [
-      "Cheese Omelet, Potatoes & Toast",
-      "Mixed Fruit Cup",
-      "Cottage Cheese"
-     ],
-     [
-      "Salmon Burger",
-      "Carrot Sticks",
-      "Apple Slices"
-     ],
-     [
-      "Chicken & Noodles",
-      "Roasted Carrots",
-      "Apple Slices"
-     ]
-    ],
-    [
-     [
-      "Raisin Oatmeal, Eggs & Beef Bacon",
-      "Apple Slices",
-      "Sautéed Spinach"
-     ],
-     [
-      "Beef & Bean Burrito",
-      "Tomato Soup",
-      "Pineapple Cup"
-     ],
-     [
-      "Lemon Baked Fish & Roasted Potatoes",
-      "Green Peas",
-      "Mandarin Orange Cup"
-     ]
-    ],
-    [
-     [
-      "French Toast, Eggs & Turkey link",
-      "Mandarin Orange Cup",
-      "Pineapple Cup"
-     ],
-     [
-      "Loaded Chicken Baked Potato",
-      "Green Peas",
-      "Peach Cup"
-     ],
-     [
-      "Sloppy Joes & Potato Wedges",
-      "Carrot Sticks",
       "Seasoned Corn"
      ]
     ],
     [
      [
-      "Egg, Cheese & Chicken Sausage Bagel",
+      "Beef Bacon & Potato Hash with Fried Eggs",
+      "Mixed Fruit Cup",
+      "Applesauce Cup"
+     ],
+     [
+      "Tuna Salad Sandwich",
+      "Steamed Broccoli",
+      "Pineapple Cup"
+     ],
+     [
+      "Spaghetti with Meat Sauce",
+      "Steamed Broccoli",
+      "Garlic Bread"
+     ]
+    ],
+    [
+     [
+      "Pancakes, Eggs & Beef Bacon",
       "Orange Slices",
-      "Yogurt"
+      "Mixed Fruit Cup"
+     ],
+     [
+      "Chicken Caesar Wrap",
+      "Green Peas",
+      "Pear Cup"
+     ],
+     [
+      "Tuna Mac & Cheese",
+      "Roasted Carrots",
+      "Peach Cup"
+     ]
+    ],
+    [
+     [
+      "Egg, Cheese & Chicken Sausage Bagel",
+      "Mandarin Orange Cup",
+      "Pineapple Cup"
+     ],
+     [
+      "Vegetable Beef Soup & Grilled Cheese",
+      "Carrots with Ranch",
+      "Apple Slices"
+     ],
+     [
+      "Turkey & Gravy with Sweet Potato Mash",
+      "Green Peas",
+      "Apple Slices"
+     ]
+    ],
+    [
+     [
+      "Veggie Omelet, Hash Browns & Toast",
+      "Pineapple Cup",
+      "Pear Cup"
      ],
      [
       "Fish Tacos with Spanish Rice",
-      "Vegetable Soup",
+      "Tomato Soup",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Sloppy Joes & Potato Wedges",
+      "Peas & Carrots",
+      "Pear Cup"
+     ]
+    ],
+    [
+     [
+      "Waffles, Eggs & Chicken Sausage",
+      "Peach Cup",
+      "Yogurt"
+     ],
+     [
+      "Loaded Chicken Baked Potato",
+      "Carrot Sticks",
       "Orange Slices"
      ],
      [
+      "Baked Salmon with Brown Rice",
+      "Mixed Vegetables",
+      "Pineapple Cup"
+     ]
+    ],
+    [
+     [
+      "Egg, Potato & Turkey Sausage Burrito",
+      "Apple Slices",
+      "Sautéed Spinach"
+     ],
+     [
+      "Beef Chili with Cornbread",
+      "Seasoned Corn",
+      "Peach Cup"
+     ],
+     [
       "Baked Chicken Drumsticks & Potato Wedges",
-      "Peas & Carrots",
-      "Mixed Fruit Cup"
+      "Carrot Sticks",
+      "Applesauce Cup"
      ]
     ]
    ]
