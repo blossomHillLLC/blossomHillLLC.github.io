@@ -50,7 +50,7 @@
   .when.now { color: #fff; background: var(--purple); border-radius: 99px; padding: calc(.1 * var(--u)) calc(1.4 * var(--u)); display: inline-block; }
   .list.fill .ev { flex: 1 1 auto; }
   .what { min-width: 0; }
-  .what h2 { font-size: calc(3.5 * var(--u)); line-height: 1.15; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .what h2 { font-size: calc(3.5 * var(--u)); line-height: 1.15; font-weight: 700; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
   .where { font-size: calc(2.6 * var(--u)); color: var(--deep); font-weight: 600; margin-top: calc(.3 * var(--u)); }
   .desc { font-size: calc(2.2 * var(--u)); color: var(--muted); margin-top: calc(.3 * var(--u)); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .empty { margin: auto; text-align: center; font-size: calc(4 * var(--u)); color: var(--muted); max-width: 90%; line-height: 1.4; }
@@ -136,6 +136,17 @@
     .ev .time, .ev .what { grid-column: 2; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+
+  /* Clock in the same rounded font as the rest of the page */
+  .clock b, .clock span { font-family: var(--fun); }
+  .clock b { font-weight: 700; letter-spacing: .01em; }
+  .clock span { font-weight: 600; }
+  /* Quote of the day, in the open space of the purple bar */
+  .quote { flex: 1 1 0; min-width: 0; text-align: center; padding: 0 calc(2 * var(--u)); font-family: var(--fun); color: #fff; }
+  .quote.off { visibility: hidden; }
+  .quote q { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: calc(2.5 * var(--u)); font-weight: 600; line-height: 1.25; quotes: "\201C" "\201D"; }
+  .quote small { display: block; font-size: calc(1.7 * var(--u)); opacity: .85; margin-top: .25em; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
 <body>
@@ -145,6 +156,7 @@
     <h1>Things To Do Around Washington County</h1>
     <p id="greet">Library programs and community events near Blossom Hill</p>
   </div>
+  <div class="quote" id="quote" aria-label="Quote of the day"></div>
   <div class="clock"><b id="time">&nbsp;</b><span id="today">&nbsp;</span></div>
 </header>
 <main id="main"><div class="empty">Loading activities…</div></main>
@@ -161,7 +173,7 @@
     try { return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })); } catch (e) { return new Date(); }
   }
   var params = new URLSearchParams(location.search);
-  var SECONDS = Math.max(5, +params.get('seconds') || 15); // time on each screen
+  var SECONDS = Math.max(3, +params.get('seconds') || 7); // time on each screen (seconds)
   // Sign mode (for AbleSign and other sign players): add ?sign=1 to the address.
   // The page then has no timer of its own and shows the next screen each time the player opens it.
   // ?screen=2 always shows screen 2 (use this if you prefer one playlist item per screen).
@@ -189,7 +201,7 @@
   var CAT_PICS = { 'Games and Gaming': '🎲', 'Crafts and Hobbies': '🎨', 'Book Clubs': '📚', 'Books, Authors, and Writing': '📚',
     'Health and Wellness': '🧘', 'Lifelong Learning': '🎓', 'Entertainment': '🎵', 'Community': '🌳' };
   function actPic(e) { for (var i = 0; i < PICS.length; i++) if (PICS[i][0].test(e.title || '')) return PICS[i][1]; return CAT_PICS[e.category] || '🌟'; }
-  function greeting() { var h = nowMN().getHours(); return (h < 12 ? 'Good morning! 🌞' : h < 17 ? 'Good afternoon! 🌤️' : 'Good evening! 🌙') + ' Fun things to do near Blossom Hill'; }
+  function greeting() { var h = nowMN().getHours(); return ((h < 5 || h >= 21 ? 'Good night! 💤 Time to rest.' : h < 12 ? 'Good morning! 🌞' : h < 17 ? 'Good afternoon! 🌤️' : 'Good evening! 🌙')) + ' Fun things to do near Blossom Hill'; }   // night 9 PM-5 AM, morning 5-noon, afternoon noon-5, evening 5-9
   function sprinkle() {   // soft pictures floating in the background
     var pics = ['🎨', '📚', '🎲', '🧶', '🎵', '🌳', '☕', '✨', '🌸', '🃏'], box = document.createElement('div'), html = '';
     box.className = 'confetti';
@@ -330,6 +342,90 @@
     if (e.key === 'ArrowRight') { idx++; render(); }
     if (e.key === 'ArrowLeft') { idx = (idx - 1 + slides.length) % slides.length; render(); }
   });
+})();
+</script>
+<script>
+/* Quote of the day: data/quote.json is saved every morning by the website's daily update
+   (from ZenQuotes, the free quote service). If that is missing or old, a quote from this list is used. */
+(function () {
+  var LIST = [
+    ["Keep your face always toward the sunshine, and shadows will fall behind you.", "Walt Whitman"],
+    ["Happiness is not something ready made. It comes from your own actions.", "Dalai Lama"],
+    ["Every day may not be good, but there is something good in every day.", "Alice Morse Earle"],
+    ["The best way to cheer yourself is to try to cheer someone else up.", "Mark Twain"],
+    ["A smile is the light in the window of your face.", "Proverb"],
+    ["Wherever you go, no matter what the weather, always bring your own sunshine.", "Anthony J. D'Angelo"],
+    ["It is never too late to be what you might have been.", "George Eliot"],
+    ["Kindness is a language which the deaf can hear and the blind can see.", "Mark Twain"],
+    ["Do what you can, with what you have, where you are.", "Theodore Roosevelt"],
+    ["The secret of getting ahead is getting started.", "Mark Twain"],
+    ["Act as if what you do makes a difference. It does.", "William James"],
+    ["In the middle of every difficulty lies opportunity.", "Albert Einstein"],
+    ["Little by little, one travels far.", "J.R.R. Tolkien"],
+    ["What we do for ourselves dies with us. What we do for others remains.", "Albert Pike"],
+    ["A friend is someone who knows all about you and still loves you.", "Elbert Hubbard"],
+    ["Laughter is the shortest distance between two people.", "Victor Borge"],
+    ["Start where you are. Use what you have. Do what you can.", "Arthur Ashe"],
+    ["The earth has music for those who listen.", "George Santayana"],
+    ["Patience is bitter, but its fruit is sweet.", "Aristotle"],
+    ["Be the reason someone smiles today.", "Proverb"],
+    ["Adopt the pace of nature: her secret is patience.", "Ralph Waldo Emerson"],
+    ["No act of kindness, no matter how small, is ever wasted.", "Aesop"],
+    ["The more you praise and celebrate your life, the more there is to celebrate.", "Oprah Winfrey"],
+    ["One kind word can warm three winter months.", "Japanese proverb"],
+    ["Nothing is impossible. The word itself says I'm possible!", "Audrey Hepburn"],
+    ["Fall seven times, stand up eight.", "Japanese proverb"],
+    ["Each morning we are born again. What we do today matters most.", "Buddha"],
+    ["You are never too old to set another goal or to dream a new dream.", "C.S. Lewis"],
+    ["The best is yet to come.", "Robert Browning"],
+    ["Today is a good day to have a good day.", "Proverb"],
+    ["Good friends, good food and a good laugh make a good day.", "Proverb"],
+    ["Where flowers bloom, so does hope.", "Lady Bird Johnson"],
+    ["It does not matter how slowly you go as long as you do not stop.", "Confucius"],
+    ["The only way to have a friend is to be one.", "Ralph Waldo Emerson"],
+    ["A good laugh and a long sleep are the best cures.", "Irish proverb"],
+    ["We rise by lifting others.", "Robert Ingersoll"],
+    ["Courage doesn't always roar. Sometimes it's the quiet voice saying 'I will try again tomorrow.'", "Mary Anne Radmacher"],
+    ["Life is like riding a bicycle. To keep your balance, you must keep moving.", "Albert Einstein"],
+    ["Small steps every day add up to big results.", "Proverb"],
+    ["Be kind whenever possible. It is always possible.", "Dalai Lama"]
+  ];
+  function mn() { var s = new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }); return new Date(s); }
+  function key(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var box = document.getElementById('quote'); if (!box) return;
+  function show(q, a, src) {
+    box.innerHTML = '';
+    var t = document.createElement('q'); t.textContent = q; box.appendChild(t);
+    var s = document.createElement('small'); s.textContent = '— ' + a + (src ? ' · via ' + src : ''); box.appendChild(s);
+    fit();
+  }
+  /* Shrink the quote until it fits. It must never make the purple bar taller, because the page
+     below (today's menu and the week together) is sized to the space under the bar.
+     With too little room (a narrow or half screen) the space is left empty. */
+  function fit() {
+    var t = box.querySelector('q'), bar = box.parentNode; if (!t) return;
+    box.classList.remove('off');
+    box.style.display = 'none'; var base = bar.offsetHeight; box.style.display = '';
+    if (box.clientWidth < Math.max(200, innerWidth * 0.16)) { box.classList.add('off'); box.style.display = 'none'; return; }
+    var sizes = [2.5, 2.25, 2, 1.8, 1.6];
+    for (var i = 0; i < sizes.length; i++) {
+      t.style.fontSize = 'calc(' + sizes[i] + ' * var(--u))';
+      if (t.scrollHeight <= t.clientHeight + 1 && bar.offsetHeight <= base + 1) return;
+    }
+    box.classList.add('off'); box.style.display = 'none';
+  }
+  function load() {
+    var today = mn(), yest = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    fetch('data/quote.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { if (d && d.q && (d.date === key(today) || d.date === key(yest))) show(d.q, d.a, d.source); else throw 0; })
+      .catch(function () {
+        var start = new Date(today.getFullYear(), 0, 0), n = Math.floor((today - start) / 864e5);
+        var p = LIST[n % LIST.length]; show(p[0], p[1], '');
+      });
+  }
+  load(); setInterval(load, 60 * 60 * 1000);
+  addEventListener('resize', fit);
 })();
 </script>
 </body>

@@ -250,5 +250,41 @@ def main():
     print(f"Saved {len(unique)} events to data/activities.json")
 
 
+
+# ---------- Quote of the day for the TV pages (ZenQuotes, free, no key) ----------
+QUOTE_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "quote.json")
+# Skip quotes that are too long for the screen or not right for residents.
+QUOTE_SKIP = re.compile(r"\b(death|die|dies|dying|dead|kill|suicide|war|wars|hate|sex|sexual|drunk|alcohol|wine|beer|devil|hell|damn|god|lord|church|jesus|prayer|pray|money|rich)\b", re.I)
+
+
+def good_quote(q):
+    text, who = (q.get("q") or "").strip(), (q.get("a") or "").strip()
+    return 15 <= len(text) <= 130 and who and not QUOTE_SKIP.search(text) and "zenquotes" not in text.lower()
+
+
+def save_quote():
+    today = datetime.now(TZ).date().isoformat()
+    pick = None
+    for url in ("https://zenquotes.io/api/today", "https://zenquotes.io/api/quotes"):
+        try:
+            data = json.loads(get(url))
+        except Exception as exc:
+            print(f"Quote: {url} failed: {exc}", file=sys.stderr)
+            continue
+        pick = next((q for q in data if isinstance(q, dict) and good_quote(q)), None)
+        if pick:
+            break
+    if not pick:
+        print("Quote: none found today; the TV pages use their own list.", file=sys.stderr)
+        return
+    with open(QUOTE_OUT, "w", encoding="utf-8") as f:
+        json.dump({"date": today, "q": pick["q"].strip(), "a": pick["a"].strip(), "source": "ZenQuotes"}, f, ensure_ascii=False, indent=1)
+    print(f"Quote: saved \"{pick['q'].strip()}\" - {pick['a'].strip()}")
+
+
 if __name__ == "__main__":
+    try:
+        save_quote()
+    except Exception as exc:  # the quote must never stop the activities update
+        print(f"Quote failed: {exc}", file=sys.stderr)
     main()

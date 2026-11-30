@@ -101,6 +101,13 @@
   .wm b::before { content: attr(data-ic) ' '; }
   .wm i { display: block; font-style: normal; font-size: calc(1.7 * var(--u)); color: var(--muted); line-height: 1.25; }
   .mains .wm i { display: none; }
+  /* Smaller week text, used only when longer meal names would not fit next to today's menu */
+  .week.tight .wm b { font-size: calc(1.8 * var(--u)); } .week.tight .wm i { font-size: calc(1.5 * var(--u)); } .week.tight .wd .dn { font-size: calc(2.1 * var(--u)); }
+  .week.tighter .wm b { font-size: calc(1.6 * var(--u)); line-height: 1.15; } .week.tighter .wm i { font-size: calc(1.35 * var(--u)); line-height: 1.2; } .week.tighter .wd .dn { font-size: calc(1.9 * var(--u)); }
+  .week.tightest .wm b { font-size: calc(1.45 * var(--u)); line-height: 1.12; } .week.tightest .wm i { font-size: calc(1.25 * var(--u)); line-height: 1.15; } .week.tightest .wd .dn { font-size: calc(1.8 * var(--u)); }
+  .week.tightest .wm { margin-bottom: calc(.4 * var(--u)); }
+  .week.tight, .week.tighter, .week.tightest { gap: calc(.9 * var(--u)); } .week.tightest .wd { padding: calc(.7 * var(--u)) calc(.8 * var(--u)); }
+ .week.tight .wd, .week.tighter .wd { padding: calc(.8 * var(--u)) calc(.9 * var(--u)); }
   .soon { margin: auto; text-align: center; font-size: calc(4 * var(--u)); color: var(--muted); line-height: 1.4; }
 
   /* Recipe screens */
@@ -147,7 +154,7 @@
       background: color-mix(in srgb, var(--c) 14%, #fff); display: flex; align-items: center; gap: calc(.6 * var(--u)); }
     .wm::before { content: attr(data-ic); font-size: calc(2.6 * var(--u)); flex: none; }
     .wm b::before { content: none; }
-    .wm b { font-family: var(--fun); font-weight: 600; font-size: calc(2.3 * var(--u)); color: color-mix(in srgb, var(--c) 70%, #000); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .wm b { font-family: var(--fun); font-weight: 600; font-size: calc(2.3 * var(--u)); color: color-mix(in srgb, var(--c) 70%, #000); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
     .wm i { display: none; }
   }
   /* Top or bottom half */
@@ -162,6 +169,17 @@
     .sticker { width: calc(9 * var(--u)); height: calc(9 * var(--u)); font-size: calc(5.6 * var(--u)); }
     .main-dish { font-size: calc(3.2 * var(--u)); }
   }
+
+  /* Clock in the same rounded font as the rest of the page */
+  .clock b, .clock span { font-family: var(--fun); }
+  .clock b { font-weight: 700; letter-spacing: .01em; }
+  .clock span { font-weight: 600; }
+  /* Quote of the day, in the open space of the purple bar */
+  .quote { flex: 1 1 0; min-width: 0; text-align: center; padding: 0 calc(2 * var(--u)); font-family: var(--fun); color: #fff; }
+  .quote.off { visibility: hidden; }
+  .quote q { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+    font-size: calc(2.5 * var(--u)); font-weight: 600; line-height: 1.25; quotes: "\201C" "\201D"; }
+  .quote small { display: block; font-size: calc(1.7 * var(--u)); opacity: .85; margin-top: .25em; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 </style>
 </head>
 <body>
@@ -171,6 +189,7 @@
     <h1>Blossom Hill Menu</h1>
     <p id="greet">Breakfast, lunch and dinner</p>
   </div>
+  <div class="quote" id="quote" aria-label="Quote of the day"></div>
   <div class="clock"><b id="time">&nbsp;</b><span id="today">&nbsp;</span></div>
 </header>
 <main id="main"></main>
@@ -228,7 +247,7 @@
     [/fruit/i, '🍉'], [/milk/i, '🥛'], [/cheese/i, '🧀']
   ];
   function pic(name) { for (var i = 0; i < FOOD_PICS.length; i++) if (FOOD_PICS[i][0].test(name || '')) return FOOD_PICS[i][1]; return '🍽️'; }
-  function greeting() { var h = nowMN().getHours(); return h < 12 ? 'Good morning! 🌞' : h < 17 ? 'Good afternoon! 🌤️' : 'Good evening! 🌙'; }
+  function greeting() { var h = nowMN().getHours(); return (h < 5 || h >= 21 ? 'Good night! 💤 Time to rest' : h < 12 ? 'Good morning! 🌞' : h < 17 ? 'Good afternoon! 🌤️' : 'Good evening! 🌙'); }   // night 9 PM-5 AM, morning 5-noon, afternoon noon-5, evening 5-9
   function sprinkle() {    // faint food pictures floating in the background
     var box = document.createElement('div'), all = FOOD_PICS.map(function (f) { return f[1]; }), html = '';
     box.className = 'confetti';
@@ -474,7 +493,7 @@
     return html + '</div>';
   }
 
-  function weekHtml(now, mainsOnly, rows) {
+  function weekHtml(now, mainsOnly, rows, size) {
     // A rolling week: yesterday first, then today, then the days after.
     // After supper (SHOW_TOMORROW_AFTER) tomorrow is the highlighted day, like the top of the page.
     var nowM = now.getHours() * 60 + now.getMinutes(), base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -487,7 +506,7 @@
     var html = '<h2 class="sec">This Week <small>' + fmt(dayAt(first)) + ' – ' + fmt(dayAt(first + rows - 1)) + '</small></h2>';
     if (!any) return html + '<div class="soon">This week\'s menu is coming soon.</div>';
     var names = { '-1': 'Yesterday', '0': 'Today', '1': 'Tomorrow' };
-    html += '<div class="week' + (mainsOnly ? ' mains' : '') + '" style="--rows:' + rows + '">';
+    html += '<div class="week' + (mainsOnly ? ' mains' : '') + (size ? ' ' + size : '') + '" style="--rows:' + rows + '">';
     for (var n = 0; n < rows; n++) {
       var off = first + n, d = dayAt(off), m = menuFor(d), lab = names[off] || DAYS[(d.getDay() + 6) % 7];
       html += '<div class="wd' + (off === focusOff ? ' is-today' : off < focusOff ? ' past' : '') + '"><div class="dn">' + lab +
@@ -556,13 +575,13 @@
     var main = document.getElementById('main'), now = nowMN(), list = [];
     setKey();   // fill the color key first, so the space is measured correctly
     if (!KITCHEN) {
-      var narrow = innerWidth / innerHeight < 1.4, tries = narrow ? [[false, 7], [false, 6], [false, 5], [false, 4], [false, 3]] : [[false, 7], [true, 7]], fit = null;
-      for (var t = 0; t < tries.length && !fit; t++) { main.innerHTML = todayHtml(now) + weekHtml(now, tries[t][0], tries[t][1]); if (fits(main)) fit = tries[t]; }
+      var narrow = innerWidth / innerHeight < 1.4, tries = narrow ? [[false, 7], [false, 6], [false, 5], [false, 4], [false, 3]] : [[false, 7], [false, 7, 'tight'], [false, 7, 'tighter'], [false, 7, 'tightest'], [true, 7], [true, 7, 'tight'], [true, 7, 'tighter']], fit = null;
+      for (var t = 0; t < tries.length && !fit; t++) { main.innerHTML = todayHtml(now) + weekHtml(now, tries[t][0], tries[t][1], tries[t][2]); if (fits(main)) fit = tries[t]; }
       if (fit) list.push({ type: 'both', opt: fit });
       else {
         list.push({ type: 'today' });
-        var opts = narrow ? [[false, 7], [false, 5], [false, 3]] : [[false, 7], [true, 7]], w = opts[opts.length - 1];
-        for (var o = 0; o < opts.length; o++) { main.innerHTML = weekHtml(now, opts[o][0], opts[o][1]); if (fits(main)) { w = opts[o]; break; } }
+        var opts = narrow ? [[false, 7], [false, 5], [false, 3]] : [[false, 7], [false, 7, 'tight'], [true, 7], [true, 7, 'tight']], w = opts[opts.length - 1];
+        for (var o = 0; o < opts.length; o++) { main.innerHTML = weekHtml(now, opts[o][0], opts[o][1], opts[o][2]); if (fits(main)) { w = opts[o]; break; } }
         list.push({ type: 'week', opt: w });
       }
     }
@@ -584,9 +603,9 @@
   function show() {
     var main = document.getElementById('main'), now = nowMN(), sc = screens[cur];
     if (!data) { main.innerHTML = '<div class="soon">Loading the menu…</div>'; return; }
-    if (sc.type === 'both') main.innerHTML = todayHtml(now) + weekHtml(now, sc.opt[0], sc.opt[1]);
+    if (sc.type === 'both') main.innerHTML = todayHtml(now) + weekHtml(now, sc.opt[0], sc.opt[1], sc.opt[2]);
     else if (sc.type === 'today') main.innerHTML = todayHtml(now);
-    else if (sc.type === 'week') main.innerHTML = weekHtml(now, sc.opt[0], sc.opt[1]);
+    else if (sc.type === 'week') main.innerHTML = weekHtml(now, sc.opt[0], sc.opt[1], sc.opt[2]);
     else { main.innerHTML = recipeHtml(sc); fitRecipe(main); }
     if (screens.length > 1 && main.firstElementChild) main.firstElementChild.classList.add('fade');
     setKey();
@@ -628,6 +647,90 @@
   sprinkle();
   tick(); setInterval(tick, 10000);
   load(); setInterval(load, 2 * 60 * 1000);    // check for a newly sent menu every 2 minutes
+})();
+</script>
+<script>
+/* Quote of the day: data/quote.json is saved every morning by the website's daily update
+   (from ZenQuotes, the free quote service). If that is missing or old, a quote from this list is used. */
+(function () {
+  var LIST = [
+    ["Keep your face always toward the sunshine, and shadows will fall behind you.", "Walt Whitman"],
+    ["Happiness is not something ready made. It comes from your own actions.", "Dalai Lama"],
+    ["Every day may not be good, but there is something good in every day.", "Alice Morse Earle"],
+    ["The best way to cheer yourself is to try to cheer someone else up.", "Mark Twain"],
+    ["A smile is the light in the window of your face.", "Proverb"],
+    ["Wherever you go, no matter what the weather, always bring your own sunshine.", "Anthony J. D'Angelo"],
+    ["It is never too late to be what you might have been.", "George Eliot"],
+    ["Kindness is a language which the deaf can hear and the blind can see.", "Mark Twain"],
+    ["Do what you can, with what you have, where you are.", "Theodore Roosevelt"],
+    ["The secret of getting ahead is getting started.", "Mark Twain"],
+    ["Act as if what you do makes a difference. It does.", "William James"],
+    ["In the middle of every difficulty lies opportunity.", "Albert Einstein"],
+    ["Little by little, one travels far.", "J.R.R. Tolkien"],
+    ["What we do for ourselves dies with us. What we do for others remains.", "Albert Pike"],
+    ["A friend is someone who knows all about you and still loves you.", "Elbert Hubbard"],
+    ["Laughter is the shortest distance between two people.", "Victor Borge"],
+    ["Start where you are. Use what you have. Do what you can.", "Arthur Ashe"],
+    ["The earth has music for those who listen.", "George Santayana"],
+    ["Patience is bitter, but its fruit is sweet.", "Aristotle"],
+    ["Be the reason someone smiles today.", "Proverb"],
+    ["Adopt the pace of nature: her secret is patience.", "Ralph Waldo Emerson"],
+    ["No act of kindness, no matter how small, is ever wasted.", "Aesop"],
+    ["The more you praise and celebrate your life, the more there is to celebrate.", "Oprah Winfrey"],
+    ["One kind word can warm three winter months.", "Japanese proverb"],
+    ["Nothing is impossible. The word itself says I'm possible!", "Audrey Hepburn"],
+    ["Fall seven times, stand up eight.", "Japanese proverb"],
+    ["Each morning we are born again. What we do today matters most.", "Buddha"],
+    ["You are never too old to set another goal or to dream a new dream.", "C.S. Lewis"],
+    ["The best is yet to come.", "Robert Browning"],
+    ["Today is a good day to have a good day.", "Proverb"],
+    ["Good friends, good food and a good laugh make a good day.", "Proverb"],
+    ["Where flowers bloom, so does hope.", "Lady Bird Johnson"],
+    ["It does not matter how slowly you go as long as you do not stop.", "Confucius"],
+    ["The only way to have a friend is to be one.", "Ralph Waldo Emerson"],
+    ["A good laugh and a long sleep are the best cures.", "Irish proverb"],
+    ["We rise by lifting others.", "Robert Ingersoll"],
+    ["Courage doesn't always roar. Sometimes it's the quiet voice saying 'I will try again tomorrow.'", "Mary Anne Radmacher"],
+    ["Life is like riding a bicycle. To keep your balance, you must keep moving.", "Albert Einstein"],
+    ["Small steps every day add up to big results.", "Proverb"],
+    ["Be kind whenever possible. It is always possible.", "Dalai Lama"]
+  ];
+  function mn() { var s = new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }); return new Date(s); }
+  function key(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  var box = document.getElementById('quote'); if (!box) return;
+  function show(q, a, src) {
+    box.innerHTML = '';
+    var t = document.createElement('q'); t.textContent = q; box.appendChild(t);
+    var s = document.createElement('small'); s.textContent = '— ' + a + (src ? ' · via ' + src : ''); box.appendChild(s);
+    fit();
+  }
+  /* Shrink the quote until it fits. It must never make the purple bar taller, because the page
+     below (today's menu and the week together) is sized to the space under the bar.
+     With too little room (a narrow or half screen) the space is left empty. */
+  function fit() {
+    var t = box.querySelector('q'), bar = box.parentNode; if (!t) return;
+    box.classList.remove('off');
+    box.style.display = 'none'; var base = bar.offsetHeight; box.style.display = '';
+    if (box.clientWidth < Math.max(200, innerWidth * 0.16)) { box.classList.add('off'); box.style.display = 'none'; return; }
+    var sizes = [2.5, 2.25, 2, 1.8, 1.6];
+    for (var i = 0; i < sizes.length; i++) {
+      t.style.fontSize = 'calc(' + sizes[i] + ' * var(--u))';
+      if (t.scrollHeight <= t.clientHeight + 1 && bar.offsetHeight <= base + 1) return;
+    }
+    box.classList.add('off'); box.style.display = 'none';
+  }
+  function load() {
+    var today = mn(), yest = new Date(today.getFullYear(), today.getMonth(), today.getDate() - 1);
+    fetch('data/quote.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { if (d && d.q && (d.date === key(today) || d.date === key(yest))) show(d.q, d.a, d.source); else throw 0; })
+      .catch(function () {
+        var start = new Date(today.getFullYear(), 0, 0), n = Math.floor((today - start) / 864e5);
+        var p = LIST[n % LIST.length]; show(p[0], p[1], '');
+      });
+  }
+  load(); setInterval(load, 60 * 60 * 1000);
+  addEventListener('resize', fit);
 })();
 </script>
 </body>
