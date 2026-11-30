@@ -443,7 +443,12 @@
   function style(cat) { var k = cat.toLowerCase(); return MEAL_STYLE[k] || { c: '#9529d1', ic: '🍴' }; }
   function menuFor(d) {           // the week's menu and the day's meals for a date
     var wk = data && data.weeks && data.weeks[key(monday(d))];
-    return wk ? { cats: wk.cats, meals: wk.days[(d.getDay() + 6) % 7], week: wk } : null;
+    if (!wk) return null;
+    // Only real meals: an older menu maker could send "Side", "Note" or "Grocery" rows as if they were meals
+    var keep = (wk.cats || []).map(function (c, i) { return /^(sides?|notes?|grocer(y|ies))$/i.test(String(c).trim()) ? -1 : i; }).filter(function (i) { return i >= 0; });
+    var pickDay = function (day) { return keep.map(function (i) { return (day || [])[i] || []; }); };
+    var clean = keep.length === (wk.cats || []).length ? wk : { cats: keep.map(function (i) { return wk.cats[i]; }), days: (wk.days || []).map(pickDay), servings: wk.servings, id: wk.id };
+    return { cats: clean.cats, meals: clean.days[(d.getDay() + 6) % 7], week: clean };
   }
 
   function tick() {

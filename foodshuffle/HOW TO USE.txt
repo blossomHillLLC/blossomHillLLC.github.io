@@ -3,7 +3,7 @@ BLOSSOM HILL MENU MAKER - HOW TO USE
 
 Keep these files together in one folder (for example, a folder on your Desktop):
   - Blossom Hill Menu Maker.html   (the app)
-  - menu_items.csv                 (your food list - the one you edit)
+  - menu_items.csv                 (backup copy of the food list; the real one is in Google Sheets)
   - menu_items_original.csv        (your old food list, kept as a backup)
 
 No internet and nothing to install. The app runs in your web browser
@@ -85,20 +85,53 @@ READABILITY
     a day runs out of room all the text gets a little smaller
     together, so shorter names keep the text big.
 
-EDIT THE FOOD LIST (in Excel)
-  1. Open "menu_items.csv" in Excel. Each row is one meal:
+EDIT THE FOOD LIST (in Google Sheets)
+  The food list now lives in a Google Sheet called "Blossom Hill Food
+  List" in the Blossom Hill Google Drive. Click "Edit food list (Google
+  Sheets)" in the app to open it, or open it from Google Drive or the
+  Google Sheets app on your phone.
+  Type your changes. Google saves by itself. Then go back to the menu
+  maker: it reads the sheet again each time you open it or switch back
+  to it. This week's menu stays the same. Only a meal you removed from
+  the sheet gets swapped for another one. Press Shuffle when you want a
+  whole new week.
+  The sheet must stay shared as "Anyone with the link: Viewer", or the
+  app cannot read it. If it cannot reach the sheet, it uses the list
+  from last time and says so at the top.
+
+  1. Each row is one meal:
         Category  = Breakfast, Lunch or Dinner
         Item 1    = the main dish
         Item 2, Item 3 = sides (leave blank if not needed)
         Main Protein   = Chicken, Beef, Fish, Turkey or Beans
                          (optional - the app uses it to avoid serving
                          the same protein twice in one day)
-        Ingredients    = everything needed to make that meal, with a
-                         semicolon between items, for example:
-                         Eggs; Whole wheat bread; Oranges
-                         When you add a meal, fill this in, or its
-                         ingredients cannot appear on the grocery list.
-                         (The list warns you about any meal left blank.)
+        Main Dish Ingredients = what the main dish (Item 1) needs,
+                         with a semicolon between items, for example:
+                         Eggs; Turkey sausage; Whole wheat bread
+                         Sides get their ingredients from the "Side"
+                         rows (see below), so do not list them here.
+        Use Early      = type Yes for a meal that needs fresh food that
+                         spoils in a few days (salad greens, bananas,
+                         coleslaw mix, croissants). Shopping is Sunday
+                         night, so Shuffle puts these meals on Monday,
+                         Tuesday or Wednesday. Leave it blank for meals
+                         made from frozen, canned or long-lasting food.
+        Keep Together  = Shuffle mixes the sides: a main dish can get
+                         Item 2 and Item 3 from other rows of the same
+                         meal, so the week has more variety. Type Yes to
+                         keep Item 2 with this main dish (hamburger &
+                         fries), or Both to keep Item 2 and Item 3.
+                         A side that only belongs to "kept" meals (like
+                         French fries) is never mixed into other meals.
+     SIDE ROWS: every side has its own row with the category "Side".
+        Item 1 = the side's name, spelled the same as in Item 2/Item 3
+        Main Dish Ingredients = what the side needs (Peach Cup = Peach
+                 cups; Coleslaw = Coleslaw mix; Mayonnaise)
+        Use Early = Yes if the side spoils fast (Banana, Coleslaw); it
+                 then goes on Monday to Wednesday.
+        When you type a new side in Item 2 or Item 3, add a Side row
+        for it too, or the grocery list will just print its name.
      There is one row with the category "Note". Whatever you type in its
      Item 1 box is printed in small letters at the bottom of the menu
      (milk, snacks, substitutions). Change the wording there any time.
@@ -110,16 +143,14 @@ EDIT THE FOOD LIST (in Excel)
         Item 2 = the store section it prints under (Produce, Frozen...)
         Item 3 = type Always if it should be on every grocery list
      A new ingredient with no Grocery row still prints, under "Other".
-  2. To add a meal: type a new row at the bottom.
+  2. To add a meal: type a new row at the bottom of the Breakfast,
+     Lunch or Dinner rows (the order does not matter).
      To change a meal: type over it.
-     To remove a meal: right-click the row number and choose Delete.
+     To remove a meal: long-press (phone) or right-click (computer) the
+     row number and choose Delete row.
      Keep the top heading row as it is.
-  3. Save. If Excel asks about the format, choose to keep it as CSV.
-  4. In the app, click "Load food list (CSV)" and pick your saved
-     menu_items.csv. The app tells you how many meals it loaded.
-  The app remembers your list the next time you open it. You only need
-  to click "Load food list (CSV)" again after you change the file.
-  "Use starting list" goes back to the list that came with the app.
+  "Load food list (CSV)" still works for trying out a file, but only
+  until the app is opened again. Then it goes back to the Google Sheet.
 
 KEEPING THE MENU IN LINE WITH MYPLATE (144G.41)
   The starting list is built so each day covers all five MyPlate food
@@ -140,15 +171,10 @@ GOOD TO KNOW
     menu (burger, waffle, sandwich and so on).
 
 ON THE WEBSITE (blossomhill.life/foodshuffle)
-  The website copy reads the "menu_items.csv" file that sits in this
-  same "foodshuffle" folder. To change the menu items online:
-  1. Open "menu_items.csv" in this folder in Excel, make your changes,
-     and save (keep it as CSV).
-  2. Publish the website folder the same way you publish any other
-     website change. The online menu maker uses the new list the next
-     time the page is opened.
-  If you double-click the app on your computer instead, it uses the
-  list built into the app, or one you load with "Load food list (CSV)".
+  The website copy and the copy on your computer both read the same
+  Google Sheet, so there is nothing to publish when you change foods.
+  "menu_items.csv" in this folder is only a backup the app uses if
+  Google Sheets cannot be reached.
   Reminder: this page is hidden, not locked. Anyone with the address
   can open these files.
 

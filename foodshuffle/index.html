@@ -1012,6 +1012,7 @@ function tvMerge(mine,srv){
     var old=sw[k]; if (k<oldest||!old||!old.days) return;
     if (!out[k]){ out[k]=old; return; }
     var cur=out[k]; if (cur.id===old.id) return;
+    if (JSON.stringify(cur.cats||[])!==JSON.stringify(old.cats||[])) return;   // different meal sections: keep only the new menu
     var p=k.split("-");
     for (var i=0;i<7;i++){
       var d=new Date(+p[0],+p[1]-1,+p[2]+i), dk=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2);
