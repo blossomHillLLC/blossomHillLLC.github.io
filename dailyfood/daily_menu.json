@@ -1,8 +1,8 @@
 {
  "weeks": {
   "2026-11-30": {
-   "id": "1796016078598",
-   "sent": "2026-11-30T05:21:18.599Z",
+   "id": "1796016549279",
+   "sent": "2026-11-30T05:29:09.279Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -12,65 +12,82 @@
    "days": [
     [
      [
-      "Pancakes, Eggs & Beef Bacon",
+      "Bagel with Cream Cheese, Eggs & Turkey Sausage",
       "Banana",
-      "Applesauce Cup"
-     ],
-     [
-      "Chicken Quesadilla with Spanish Rice",
-      "Black Beans",
-      "Pineapple Cup"
-     ],
-     [
-      "Shepherd's Pie",
-      "Green Peas",
       "Mixed Fruit Cup"
+     ],
+     [
+      "Beef & Bean Burrito",
+      "Vegetable Soup",
+      "Mixed Fruit Cup"
+     ],
+     [
+      "Fish & Chips",
+      "Coleslaw",
+      "Peach Cup"
      ]
     ],
     [
      [
       "Egg Muffin, Turkey Bacon & Hash Browns",
-      "Mandarin Orange Cup",
-      "Cottage Cheese"
-     ],
-     [
-      "Vegetable Beef Soup & Grilled Cheese",
-      "Steamed Broccoli",
-      "Mixed Fruit Cup"
-     ],
-     [
-      "Tuna Mac & Cheese",
-      "Steamed Broccoli",
-      "Pineapple Cup"
-     ]
-    ],
-    [
-     [
-      "Raisin Oatmeal, Eggs & Beef Bacon",
-      "Mixed Fruit Cup",
+      "Pineapple Cup",
       "Sautéed Spinach"
      ],
      [
-      "Tuna Melt on Wheat",
-      "Tomato Soup",
-      "Peach Cup"
+      "Chicken Caesar Wrap",
+      "Carrots with Ranch",
+      "Pear Cup"
      ],
      [
-      "Chicken Fried Rice",
-      "Peas & Carrots",
-      "Apple Slices"
+      "Beef Hot Dogs & Baked Beans",
+      "Green Beans",
+      "Orange Slices"
      ]
     ],
     [
      [
-      "Egg, Cheese & Chicken Sausage Bagel",
-      "Pineapple Cup",
-      "Mixed Fruit Cup"
+      "Turkey Bacon & Potato Hash with Fried Eggs",
+      "Mixed Berries",
+      "Pear Cup"
      ],
      [
-      "Loaded Chicken Baked Potato",
-      "Seasoned Corn",
+      "Crispy Fish with Mac & Cheese",
+      "Green Peas",
+      "Peach Cup"
+     ],
+     [
+      "Turkey & Gravy with Sweet Potato Mash",
+      "Steamed Broccoli",
       "Pear Cup"
+     ]
+    ],
+    [
+     [
+      "Scrambled Eggs, Turkey Sausage & Toast",
+      "Mixed Fruit Cup",
+      "Applesauce Cup"
+     ],
+     [
+      "Beef Chili with Cornbread",
+      "Carrot Sticks",
+      "Orange Slices"
+     ],
+     [
+      "Baked Salmon with Brown Rice",
+      "Mixed Vegetables",
+      "Mixed Fruit Cup"
+     ]
+    ],
+    [
+     [
+      "Pancakes, Eggs & Beef Bacon",
+      "Apple Slices",
+      "Cottage Cheese"
+     ],
+     [
+      "Chicken Noodle Soup & Half Sandwich",
+      "Seasoned Corn",
+      "Apple Slices"
      ],
      [
       "Spaghetti with Meat Sauce",
@@ -81,51 +98,34 @@
     [
      [
       "Veggie Omelet, Hash Browns & Toast",
-      "Orange Slices",
-      "Yogurt"
-     ],
-     [
-      "Beef Chili with Cornbread",
-      "Carrot Sticks",
-      "Apple Slices"
-     ],
-     [
-      "Lemon Baked Fish & Roasted Potatoes",
-      "Green Beans",
-      "Applesauce Cup"
-     ]
-    ],
-    [
-     [
-      "Cheesy Scrambled Eggs, Hash Browns & Turkey Sausage",
-      "Apple Slices",
+      "Peach Cup",
       "Pineapple Cup"
      ],
      [
       "Salmon Burger",
-      "Carrots with Ranch",
-      "Mandarin Orange Cup"
+      "Tomato Soup",
+      "Pineapple Cup"
      ],
      [
-      "Turkey Ham & Scalloped Potatoes",
-      "Seasoned Corn",
-      "Orange Slices"
+      "Baked Chicken Drumsticks & Potato Wedges",
+      "Roasted Carrots",
+      "Seasoned Corn"
      ]
     ],
     [
      [
-      "Egg, Potato & Turkey Sausage Burrito",
-      "Mixed Berries",
-      "Pear Cup"
+      "French Toast, Eggs & Turkey link",
+      "Orange Slices",
+      "Apple Slices"
      ],
      [
-      "Chicken Salad Wrap",
-      "Green Peas",
-      "Orange Slices"
+      "Vegetable Beef Soup & Grilled Cheese",
+      "Steamed Broccoli",
+      "Mandarin Orange Cup"
      ],
      [
-      "Sloppy Joes & Potato Wedges",
-      "Mixed Vegetables",
+      "Tuna Mac & Cheese",
+      "Carrot Sticks",
       "Mandarin Orange Cup"
      ]
     ]
