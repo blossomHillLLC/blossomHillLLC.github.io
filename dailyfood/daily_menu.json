@@ -2,7 +2,7 @@
  "weeks": {
   "2026-11-30": {
    "id": "1796017356722",
-   "sent": "2026-11-30T05:42:52.029Z",
+   "sent": "2026-11-30T05:44:26.905Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -12,14 +12,14 @@
    "days": [
     [
      [
-      "Bagel with Cream Cheese, Eggs & Turkey Sausage",
-      "Mixed Fruit Cup",
-      "Cottage Cheese"
+      "Egg, Potato & Turkey Sausage Burrito",
+      "Mixed Berries",
+      "Apple Slices"
      ],
      [
-      "Beef Chili with Cornbread",
-      "Carrots with Ranch",
-      "Pear Cup"
+      "Beef & Bean Burrito",
+      "Seasoned Corn",
+      "Pineapple Cup"
      ],
      [
       "Fish & Chips",
@@ -29,9 +29,9 @@
     ],
     [
      [
-      "Spinach & Cheese Omelet with English Muffin",
-      "Orange Slices",
-      "Sautéed Spinach"
+      "French Toast, Eggs & Turkey link",
+      "Peach Cup",
+      "Cottage Cheese"
      ],
      [
       "Crispy Fish with Mac & Cheese",
@@ -80,9 +80,9 @@
     ],
     [
      [
-      "Beef Bacon & Potato Hash with Fried Eggs",
-      "Peach Cup",
-      "Applesauce Cup"
+      "Waffles, Eggs & Chicken Sausage",
+      "Pineapple Cup",
+      "Mixed Fruit Cup"
      ],
      [
       "Tuna Melt on Wheat",
@@ -97,9 +97,9 @@
     ],
     [
      [
-      "Egg, Potato & Turkey Sausage Burrito",
-      "Mixed Berries",
-      "Apple Slices"
+      "Bagel with Cream Cheese, Eggs & Turkey Sausage",
+      "Mixed Fruit Cup",
+      "Cottage Cheese"
      ],
      [
       "Chicken Salad Wrap",
@@ -114,9 +114,9 @@
     ],
     [
      [
-      "Waffles, Eggs & Chicken Sausage",
-      "Pineapple Cup",
-      "Mixed Fruit Cup"
+      "Spinach & Cheese Omelet with English Muffin",
+      "Orange Slices",
+      "Sautéed Spinach"
      ],
      [
       "Vegetable Beef Soup & Grilled Cheese",
