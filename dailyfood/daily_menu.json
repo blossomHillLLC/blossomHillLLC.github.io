@@ -1,8 +1,8 @@
 {
  "weeks": {
   "2026-11-30": {
-   "id": "1796015223310",
-   "sent": "2026-11-30T05:07:59.046Z",
+   "id": "1796016078598",
+   "sent": "2026-11-30T05:21:18.599Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -12,48 +12,65 @@
    "days": [
     [
      [
-      "Spinach & Cheese Omelet with English Muffin",
-      "Apple Slices",
+      "Pancakes, Eggs & Beef Bacon",
+      "Banana",
+      "Applesauce Cup"
+     ],
+     [
+      "Chicken Quesadilla with Spanish Rice",
+      "Black Beans",
+      "Pineapple Cup"
+     ],
+     [
+      "Shepherd's Pie",
+      "Green Peas",
+      "Mixed Fruit Cup"
+     ]
+    ],
+    [
+     [
+      "Egg Muffin, Turkey Bacon & Hash Browns",
+      "Mandarin Orange Cup",
       "Cottage Cheese"
      ],
      [
-      "Tuna Pasta Salad with Peas",
-      "Carrot Sticks",
-      "Apple Slices"
-     ],
-     [
-      "Turkey & Gravy with Sweet Potato Mash",
-      "Green Beans",
-      "Seasoned Corn"
-     ]
-    ],
-    [
-     [
-      "Blueberry Pancakes, Eggs & Turkey Sausage",
-      "Orange Slices",
-      "Apple Slices"
-     ],
-     [
-      "Hamburger with Lettuce & Tomato",
-      "French Fries",
-      "Mandarin Orange Cup"
+      "Vegetable Beef Soup & Grilled Cheese",
+      "Steamed Broccoli",
+      "Mixed Fruit Cup"
      ],
      [
       "Tuna Mac & Cheese",
-      "Green Peas",
-      "Orange Slices"
+      "Steamed Broccoli",
+      "Pineapple Cup"
      ]
     ],
     [
      [
-      "Eggs in Tomato Sauce with Warm Tortillas",
-      "Apple Slices",
-      "Pear Cup"
+      "Raisin Oatmeal, Eggs & Beef Bacon",
+      "Mixed Fruit Cup",
+      "Sautéed Spinach"
      ],
      [
-      "BBQ Pulled Chicken Sandwich",
-      "Coleslaw",
-      "Pineapple Cup"
+      "Tuna Melt on Wheat",
+      "Tomato Soup",
+      "Peach Cup"
+     ],
+     [
+      "Chicken Fried Rice",
+      "Peas & Carrots",
+      "Apple Slices"
+     ]
+    ],
+    [
+     [
+      "Egg, Cheese & Chicken Sausage Bagel",
+      "Pineapple Cup",
+      "Mixed Fruit Cup"
+     ],
+     [
+      "Loaded Chicken Baked Potato",
+      "Seasoned Corn",
+      "Pear Cup"
      ],
      [
       "Spaghetti with Meat Sauce",
@@ -63,70 +80,53 @@
     ],
     [
      [
-      "Turkey Sausage & Veggie Scramble with Toast",
-      "Pineapple Cup",
-      "Applesauce Cup"
-     ],
-     [
-      "Crispy Fish with Mac & Cheese",
-      "Green Peas",
-      "Mandarin Orange Cup"
-     ],
-     [
-      "Chicken Fried Rice",
-      "Steamed Broccoli",
-      "Mandarin Orange Cup"
-     ]
-    ],
-    [
-     [
-      "Raisin Oatmeal, Eggs & Beef Bacon",
-      "Banana",
+      "Veggie Omelet, Hash Browns & Toast",
+      "Orange Slices",
       "Yogurt"
      ],
      [
-      "Vegetable Beef Soup & Grilled Cheese",
+      "Beef Chili with Cornbread",
       "Carrot Sticks",
-      "Pear Cup"
-     ],
-     [
-      "Fish & Chips",
-      "Coleslaw",
       "Apple Slices"
+     ],
+     [
+      "Lemon Baked Fish & Roasted Potatoes",
+      "Green Beans",
+      "Applesauce Cup"
      ]
     ],
     [
      [
-      "Egg, Cheese & Chicken Sausage Bagel",
-      "Orange Slices",
+      "Cheesy Scrambled Eggs, Hash Browns & Turkey Sausage",
+      "Apple Slices",
+      "Pineapple Cup"
+     ],
+     [
+      "Salmon Burger",
+      "Carrots with Ranch",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Turkey Ham & Scalloped Potatoes",
+      "Seasoned Corn",
+      "Orange Slices"
+     ]
+    ],
+    [
+     [
+      "Egg, Potato & Turkey Sausage Burrito",
+      "Mixed Berries",
       "Pear Cup"
      ],
      [
-      "Chicken Rice Bowl",
-      "Steamed Broccoli",
-      "Pineapple Cup"
-     ],
-     [
-      "Beef & Rice Bowl",
-      "Steamed Broccoli",
-      "Mandarin Orange Cup"
-     ]
-    ],
-    [
-     [
-      "Egg & Turkey Bacon Croissant with Hash Browns",
-      "Mixed Fruit Cup",
-      "Pineapple Cup"
-     ],
-     [
-      "Fish Tacos with Spanish Rice",
-      "Seasoned Corn",
-      "Pineapple Cup"
-     ],
-     [
-      "Chicken Stir-Fry with Brown Rice",
+      "Chicken Salad Wrap",
       "Green Peas",
-      "Pineapple Cup"
+      "Orange Slices"
+     ],
+     [
+      "Sloppy Joes & Potato Wedges",
+      "Mixed Vegetables",
+      "Mandarin Orange Cup"
      ]
     ]
    ]
