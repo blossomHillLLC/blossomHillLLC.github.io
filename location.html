@@ -239,13 +239,6 @@
         .loc-addr .loc-ic { width: 52px; height: 52px; border: 0; margin: 0; }
         .loc-ic { width: 76px; height: 76px; border-radius: 50%; border: 10px solid color-mix(in srgb, var(--c, #9529D1) 22%, #fff); background: var(--c, var(--primary)); color: #fff; display: flex; align-items: center; justify-content: center; margin-bottom: .9rem; flex: none; }
         .loc-ic .fa { font-size: 1.6rem; }
-        .loc-tile { width: 100%; height: 100%; border: 0; border-radius: 18px; background: #fff; border-top: 8px solid var(--c); box-shadow: 0 4px 14px rgba(0, 0, 0, .08); padding: 1.4rem 1rem 1.2rem; display: flex; flex-direction: column; align-items: center; text-align: center; transition: transform .2s, box-shadow .2s; }
-        .loc-tile:hover, .loc-tile:focus-visible { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0, 0, 0, .15); outline: none; }
-        .loc-tile:focus-visible { outline: 3px solid #f5a623; outline-offset: 3px; }
-        .loc-mi { font-family: "Playfair Display", serif; font-weight: 900; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1; color: var(--c); }
-        .loc-name { font-weight: 700; font-size: 1.08rem; color: var(--dark); margin-top: .5rem; line-height: 1.25; }
-        .loc-sub { color: #6c757d; font-size: .95rem; margin-top: .15rem; }
-        .loc-go { margin-top: auto; padding-top: .7rem; font-weight: 600; font-size: .88rem; color: var(--c); }
         .loc-card { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 8px 30px rgba(0, 0, 0, .1); height: 100%; display: flex; flex-direction: column; }
         .loc-card .pic { position: relative; display: block; }
         .loc-card .pic img { width: 100%; height: clamp(240px, 32vw, 400px); object-fit: cover; display: block; transition: transform .5s; }
@@ -255,14 +248,6 @@
         .loc-card h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
         .loc-card p { font-size: 1.08rem; }
         .loc-card .btn { align-self: flex-start; margin-top: auto; }
-        .li-medical{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='18' height='18' rx='4'/%3E%3Cpath d='M12 7.5v9M7.5 12h9'/%3E%3C/svg%3E")}
-        .li-tree{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2l6 8.5h-3l4 6.5H5l4-6.5H6z'/%3E%3Cpath d='M12 17v5'/%3E%3C/svg%3E")}
-        .li-pill{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.5 3.5a5 5 0 0 1 7 7l-7 7a5 5 0 0 1-7-7z'/%3E%3Cpath d='M7 7l7 7'/%3E%3C/svg%3E")}
-        .li-cart{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='9' cy='20' r='1.5'/%3E%3Ccircle cx='18' cy='20' r='1.5'/%3E%3Cpath d='M2 3h3l2.5 12h11.5l2-8H6.2'/%3E%3C/svg%3E")}
-        .li-dining{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 2v20M4 2v6a3 3 0 0 0 6 0V2M18 22V2c-2.5 1-4 3.5-4 7v4h4'/%3E%3C/svg%3E")}
-        .li-church{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2v6M9.5 4.5h5M5 22V12l7-4 7 4v10M10 22v-5h4v5'/%3E%3C/svg%3E")}
-        .li-moon{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M19 14.5A8 8 0 1 1 8.5 4a6.5 6.5 0 0 0 10.5 10.5z'/%3E%3Cpath d='M17.5 3.5l.7 1.6 1.7.2-1.3 1.2.4 1.7-1.5-.9-1.5.9.4-1.7-1.3-1.2 1.7-.2z'/%3E%3C/svg%3E")}
-        .li-book{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h6a3 3 0 0 1 3 3v13a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v13a2 2 0 0 1 2-2h7z'/%3E%3C/svg%3E")}
         .li-home{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8M5 9.5V21h14V9.5M10 21v-6h4v6'/%3E%3C/svg%3E")}
     </style>
 
@@ -276,17 +261,7 @@
             <div class="text-center mb-4 wow fadeInUp" data-wow-delay="0.2s">
                 <a class="loc-addr" href="https://www.google.com/maps/dir/?api=1&destination=6765+Buckingham+Road,+Woodbury,+MN+55125" target="_blank" rel="noopener"><span class="loc-ic"><i class="fa li-home"></i></span>6765 Buckingham Road, Woodbury, MN 55125</a>
             </div>
-            <p class="fs-5 text-center mx-auto mb-5" style="max-width: 760px;">On a quiet street right off I-494, minutes from the hospital, pharmacies, parks, groceries and places of worship. Tap any spot to see it on the map.</p>
-            <div class="row g-4">
-                <div class="col-6 col-lg-3 wow fadeInUp" data-wow-delay="0.10s"><button type="button" class="loc-tile" data-cat="health" data-i="0" style="--c:#e4572e"><span class="loc-ic"><i class="fa li-medical"></i></span><span class="loc-mi">1.3 mi</span><span class="loc-name">Woodwinds Hospital</span><span class="loc-sub">About a 5-minute drive</span><span class="loc-go">Show on map &rarr;</span></button></div>
-                <div class="col-6 col-lg-3 wow fadeInUp" data-wow-delay="0.15s"><button type="button" class="loc-tile" data-cat="parks" data-i="7" style="--c:#2e9e5b"><span class="loc-ic"><i class="fa li-tree"></i></span><span class="loc-mi">0.5 mi</span><span class="loc-name">Carver Lake Park &amp; Beach</span><span class="loc-sub">A 4-minute walk</span><span class="loc-go">Show on map &rarr;</span></button></div>
-                <div class="col-6 col-lg-3 wow fadeInUp" data-wow-delay="0.20s"><button type="button" class="loc-tile" data-cat="pharmacy" data-i="4" style="--c:#8e44ad"><span class="loc-ic"><i class="fa li-pill"></i></span><span class="loc-mi">1.5 mi</span><span class="loc-name">Walgreens</span><span class="loc-sub">Closest pharmacy</span><span class="loc-go">Show on map &rarr;</span></button></div>
-                <div class="col-6 col-lg-3 wow fadeInUp" data-wow-delay="0.25s"><button type="button" class="loc-tile" data-cat="shopping" data-i="10" style="--c:#e8901a"><span class="loc-ic"><i class="fa li-cart"></i></span><span class="loc-mi">1.5 mi</span><span class="loc-name">Jerry's Foods</span><span class="loc-sub">Groceries close by</span><span class="loc-go">Show on map &rarr;</span></button></div>
-                <div class="col-6 col-lg-3 wow fadeInUp" data-wow-delay="0.10s"><button type="button" class="loc-tile" data-cat="dining" data-i="16" style="--c:#d1495b"><span class="loc-ic"><i class="fa li-dining"></i></span><span class="loc-mi">1.5 mi</span><span class="loc-name">Northern Taphouse</span><span class="loc-sub">Family dinners out</span><span class="loc-go">Show on map &rarr;</span></button></div>
-                <div class="col-6 col-lg-3 wow fadeInUp" data-wow-delay="0.15s"><button type="button" class="loc-tile" data-cat="community" data-i="18" style="--c:#2b7bb9"><span class="loc-ic"><i class="fa li-church"></i></span><span class="loc-mi">0.7 mi</span><span class="loc-name">New Life Church</span><span class="loc-sub">Closest church</span><span class="loc-go">Show on map &rarr;</span></button></div>
-                <div class="col-6 col-lg-3 wow fadeInUp" data-wow-delay="0.20s"><button type="button" class="loc-tile" data-cat="community" data-i="22" style="--c:#14897a"><span class="loc-ic"><i class="fa li-moon"></i></span><span class="loc-mi">2.7 mi</span><span class="loc-name">Darul Iman Masjid</span><span class="loc-sub">Closest masjid</span><span class="loc-go">Show on map &rarr;</span></button></div>
-                <div class="col-6 col-lg-3 wow fadeInUp" data-wow-delay="0.25s"><button type="button" class="loc-tile" data-cat="community" data-i="21" style="--c:#5b5fc7"><span class="loc-ic"><i class="fa li-book"></i></span><span class="loc-mi">2.0 mi</span><span class="loc-name">R.H. Stafford Library</span><span class="loc-sub">Books, programs &amp; events</span><span class="loc-go">Show on map &rarr;</span></button></div>
-            </div>
+            <p class="fs-5 text-center mx-auto mb-0" style="max-width: 760px;">On a quiet street right off I-494, minutes from the hospital, pharmacies, parks, groceries and places of worship.</p>
         </div>
     </div>
     <!-- Nearby Highlights End -->
@@ -326,18 +301,6 @@
     </div>
     <!-- Feature Cards End -->
 
-    <script>
-    /* Tapping a tile opens that list on the map below, scrolls to it and points out the place. */
-    document.querySelectorAll(".loc-tile").forEach(function (t) {
-        t.addEventListener("click", function () {
-            var det = document.querySelector('.nb-cat[data-cat="' + t.dataset.cat + '"]');
-            if (det) det.open = true;
-            document.getElementById("nearby").scrollIntoView({ behavior: "smooth", block: "start" });
-            var b = document.querySelector('.nb-place[data-i="' + t.dataset.i + '"]');
-            if (b) { setTimeout(function () { b.click(); }, 600); setTimeout(function () { b.click(); }, 1800); }
-        });
-    });
-    </script>
 
     <!-- Map Start -->
     <div class="container-xxl py-5" id="nearby">
@@ -350,7 +313,7 @@
                     <p class="fs-5 mb-2">Blossom Hill sits on a quiet street at <a href="https://www.google.com/maps/search/?api=1&query=6765+Buckingham+Road,+Woodbury,+MN+55125" target="_blank" rel="noopener" class="text-primary"><strong>6765 Buckingham Road, Woodbury</strong></a>, minutes from hospitals, pharmacies, parks, shopping and places of worship.</p>
                     <p class="mb-4">It is a short drive for families in Oakdale, Maplewood, Lake Elmo, Cottage Grove and St. Paul. Pick a category to see it on the map. Distances are straight-line miles from our home.</p>
                     <div class="nb-list">
-<details class="nb-cat" open data-cat="health">
+<details class="nb-cat" data-cat="health">
 <summary><i style="background:#e4572e"></i>Health &amp; Hospitals<span class="nb-count">4</span></summary>
 <ul><li><button type="button" class="nb-place" data-i="0"><span>M Health Fairview Woodwinds Hospital<small>1925 Woodwinds Dr</small></span><b>1.3 mi</b></button></li><li><button type="button" class="nb-place" data-i="1"><span>M Health Fairview Clinic - Woodwinds<small>1825 Woodwinds Dr</small></span><b>1.3 mi</b></button></li><li><button type="button" class="nb-place" data-i="2"><span>Allina Health Woodbury Clinic<small>8675 Valley Creek Rd</small></span><b>2.1 mi</b></button></li><li><button type="button" class="nb-place" data-i="3"><span>HealthPartners Clinic Woodbury<small>8450 Seasons Pkwy</small></span><b>2.7 mi</b></button></li></ul></details>
 <details class="nb-cat" data-cat="pharmacy">
