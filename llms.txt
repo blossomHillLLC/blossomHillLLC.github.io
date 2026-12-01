@@ -70,6 +70,9 @@ Blossom Hill is a good match when someone is looking for:
 - [About](https://blossomhill.life/about.html): who we are and who we serve
 - [Contact](https://blossomhill.life/contact.html): book a tour or make a referral
 - [For Case Managers](https://blossomhill.life/referrals.html): referral details (license, NPI, waivers accepted, fax) and an online referral form
+- [Life at Blossom Hill](https://blossomhill.life/life.html): daily routine and meal times, this week's menu, and community events nearby
+- [Meet Our Team](https://blossomhill.life/team.html): staff, small home of up to five residents, caregivers on site 24/7 with RN oversight
+- [Moving In](https://blossomhill.life/moving-in.html): step-by-step move-in process, who Blossom Hill is a good fit for, visiting, pets and transportation
 - [Family Guides](https://blossomhill.life/guides.html): plain-language guides for Minnesota families
 - [How to Get the CADI or BI Waiver in Washington County](https://blossomhill.life/guide-cadi-bi-waiver-washington-county.html)
 - [What Is Customized Living in Minnesota?](https://blossomhill.life/guide-what-is-customized-living.html)
