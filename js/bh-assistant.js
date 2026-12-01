@@ -44,6 +44,10 @@
     ".bhh-send{border:0;border-radius:50%;width:46px;height:46px;background:#9529D1;color:#fff;font-size:20px;cursor:pointer;flex:none}" +
     ".bhh-note{font-size:12px;color:#7a6c80;text-align:center;padding:0 12px 8px;background:#fff}" +
     ".back-to-top{bottom:96px!important}" +
+    "@keyframes bhhIn{0%{transform:translateX(140%);opacity:0}70%{transform:translateX(-8px);opacity:1}100%{transform:none;opacity:1}}" +
+    "@keyframes bhhUp{from{transform:translateY(24px) scale(.96);opacity:0}to{transform:none;opacity:1}}" +
+    ".bhh-launch{animation:bhhIn .7s ease-out both}.bhh-tease:not([hidden]){animation:bhhIn .7s ease-out both}.bhh-panel:not([hidden]){animation:bhhUp .35s ease-out both;transform-origin:bottom right}" +
+    "@media(prefers-reduced-motion:reduce){.bhh-launch,.bhh-tease:not([hidden]),.bhh-panel:not([hidden]){animation:none}}" +
     "@media(max-width:767.98px){.bhh-launch{bottom:86px;right:14px;padding:6px}.bhh-launch span{display:none}.bhh-launch img{width:46px;height:46px}.bhh-tease{right:14px;bottom:150px}.back-to-top{bottom:150px!important}.bhh-panel{right:6px;left:6px;bottom:6px;width:auto;height:calc(100% - 12px);border-radius:18px}}" +
     "@media print{.bhh-launch,.bhh-panel,.bhh-tease{display:none!important}}";
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -80,16 +84,22 @@
         log.appendChild(box); scroll();
     }
 
-    function open() {
+    function open(auto) {
         panel.hidden = false; launch.hidden = true; tease.hidden = true; try { sessionStorage.setItem("bhhSeen", "1"); } catch (e) {}
         if (!started) { started = true; home(true); track("chat_opened"); }
-        setTimeout(function () { input.focus(); }, 50);
+        if (auto !== true) setTimeout(function () { input.focus(); }, 50);
     }
     function close() { panel.hidden = true; launch.hidden = false; launch.focus(); }
-    launch.onclick = open; panel.querySelector(".bhh-x").onclick = close;
-    tease.onclick = function (e) { if (e.target.tagName === "BUTTON") { tease.hidden = true; try { sessionStorage.setItem("bhhSeen", "1"); } catch (x) {} return; } open(); };
+    launch.onclick = function () { open(); }; panel.querySelector(".bhh-x").onclick = close;
+    var dismissed = false;
+    tease.onclick = function (e) { if (e.target.tagName === "BUTTON") { tease.hidden = true; dismissed = true; try { sessionStorage.setItem("bhhSeen", "1"); } catch (x) {} return; } open(); };
     panel.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
-    try { if (!sessionStorage.getItem("bhhSeen")) setTimeout(function () { if (panel.hidden) tease.hidden = false; }, 9000); } catch (e) {}
+    // When the page loads: the bubble slides in from the right, then 5 seconds later the chat opens by itself.
+    // The chat opens by itself only once per visit (on computers and tablets), so it never keeps popping up on every page.
+    var seen = false; try { seen = !!sessionStorage.getItem("bhhSeen"); } catch (e) {}
+    setTimeout(function () { if (panel.hidden) tease.hidden = false; }, 500);
+    if (!seen && !window.matchMedia("(max-width: 767.98px)").matches)
+        setTimeout(function () { if (panel.hidden && !dismissed) open(true); }, 5500);
 
     // ---------- menus ----------
     function home(first) {
