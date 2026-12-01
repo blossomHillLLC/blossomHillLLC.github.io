@@ -222,22 +222,88 @@
     <main>
 
 
-    <!-- Page Header Start -->
-    <div class="container-fluid page-header py-5 mb-5 wow fadeIn" data-wow-delay="0.1s">
-        <div class="container text-center py-5">
-            <h1 class="display-2 text-blossom mb-4 animated slideInDown">Gallery</h1>
-
-            <!-- Virtual Tour Button Start -->
-            <div class="container text-center mb-5">
-                <a href="#video-tour" 
-                class="btn btn-primary btn-lg rounded-pill px-5 py-3">
-                ▶ Watch Virtual Tour
-                </a>
-            </div>
-            <!-- Virtual Tour Button End -->
-        </div>
-    </div>
-    <!-- Page Header End -->
+    <!-- Photo Slideshow Start -->
+    <style>
+        /* Big photo slideshow at the top of the Gallery page */
+        .bh-show { position: relative; height: clamp(340px, 72vh, 780px); background: #2a1238; overflow: hidden; margin-bottom: 3rem; }
+        .bh-slide { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity 1s ease; cursor: zoom-in; }
+        .bh-slide.on { opacity: 1; z-index: 1; }
+        .bh-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .bh-slide figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 5rem max(5vw, 20px) 3.4rem; color: #fff; font-family: "Playfair Display", serif; font-weight: 700; font-size: clamp(1.4rem, 3vw, 2.4rem); line-height: 1.15; background: linear-gradient(transparent, rgba(30, 8, 45, .75)); }
+        .bh-show-title { position: absolute; z-index: 3; right: max(5vw, 20px); top: 1.4rem; margin: 0; padding: .45rem 1.1rem; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--primary); font-size: 1.15rem; font-family: "Open Sans", sans-serif; font-weight: 700; }
+        .bh-arrow { position: absolute; z-index: 3; top: 50%; transform: translateY(-50%); width: 56px; height: 56px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .9); color: var(--primary); font-size: 1.8rem; line-height: 1; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+        .bh-arrow:hover { background: var(--primary); color: #fff; }
+        .bh-arrow:focus-visible, .bh-dot:focus-visible { outline: 3px solid #f5a623; outline-offset: 2px; }
+        .bh-prev { left: 16px; } .bh-next { right: 16px; }
+        .bh-dots { position: absolute; z-index: 3; left: 0; right: 0; bottom: 1.2rem; display: flex; justify-content: center; gap: 4px; }
+        .bh-dot { width: 28px; height: 28px; border: 0; background: none; padding: 0; display: flex; align-items: center; justify-content: center; }
+        .bh-dot::before { content: ""; width: 12px; height: 12px; border-radius: 50%; background: rgba(255, 255, 255, .55); transition: all .3s; }
+        .bh-dot.on::before { width: 30px; border-radius: 6px; background: #fff; }
+        @media (max-width: 767.98px) { .bh-show { height: auto; aspect-ratio: 4 / 3.4; } .bh-arrow { width: 44px; height: 44px; font-size: 1.4rem; } .bh-prev { left: 8px; } .bh-next { right: 8px; } .bh-slide figcaption { padding-bottom: 3rem; } }
+        @media (prefers-reduced-motion: reduce) { .bh-slide { transition: none; } }
+    </style>
+    <section class="bh-show" aria-roledescription="carousel" aria-label="Photos of Blossom Hill Assisted Living">
+        <h1 class="bh-show-title">Photo Gallery</h1>
+            <figure class="bh-slide on" data-g="0" aria-roledescription="slide" aria-label="1 of 8">
+                <img src="img/6765_Buckingham/woodbury-assisted-living-front-yard-1200.avif" srcset="img/6765_Buckingham/woodbury-assisted-living-front-yard-800.avif 800w, img/6765_Buckingham/woodbury-assisted-living-front-yard-1200.avif 1200w, img/6765_Buckingham/woodbury-assisted-living-front-yard.avif 1600w" sizes="100vw" alt="Front of the Blossom Hill Assisted Living home in Woodbury, MN" width="1600" height="1064" fetchpriority="high" decoding="async">
+                <figcaption>Welcome to Blossom Hill</figcaption>
+            </figure>
+            <figure class="bh-slide" data-g="3" aria-roledescription="slide" aria-label="2 of 8">
+                <img src="img/6765_Buckingham/woodbury-assisted-living-livingroom-view-01-1200.avif" srcset="img/6765_Buckingham/woodbury-assisted-living-livingroom-view-01-800.avif 800w, img/6765_Buckingham/woodbury-assisted-living-livingroom-view-01-1200.avif 1200w, img/6765_Buckingham/woodbury-assisted-living-livingroom-view-01.avif 1600w" sizes="100vw" alt="Bright living room at Blossom Hill with large windows and colorful seating" width="1600" height="1067" loading="lazy" decoding="async">
+                <figcaption>A bright, colorful living room</figcaption>
+            </figure>
+            <figure class="bh-slide" data-g="4" aria-roledescription="slide" aria-label="3 of 8">
+                <img src="img/6765_Buckingham/woodbury-assisted-living-livingroom-view-02-1200.avif" srcset="img/6765_Buckingham/woodbury-assisted-living-livingroom-view-02-800.avif 800w, img/6765_Buckingham/woodbury-assisted-living-livingroom-view-02-1200.avif 1200w, img/6765_Buckingham/woodbury-assisted-living-livingroom-view-02.avif 1600w" sizes="100vw" alt="Living room at Blossom Hill with a blue sofa, armchairs and a wall-mounted TV" width="1600" height="1067" loading="lazy" decoding="async">
+                <figcaption>Room to relax together</figcaption>
+            </figure>
+            <figure class="bh-slide" data-g="8" aria-roledescription="slide" aria-label="4 of 8">
+                <img src="img/6765_Buckingham/woodbury-assisted-living-kitchen-view-02-1200.avif" srcset="img/6765_Buckingham/woodbury-assisted-living-kitchen-view-02-800.avif 800w, img/6765_Buckingham/woodbury-assisted-living-kitchen-view-02-1200.avif 1200w, img/6765_Buckingham/woodbury-assisted-living-kitchen-view-02.avif 1600w" sizes="100vw" alt="Kitchen at Blossom Hill with stainless steel appliances and a dining table" width="1600" height="1067" loading="lazy" decoding="async">
+                <figcaption>Home-cooked meals every day</figcaption>
+            </figure>
+            <figure class="bh-slide" data-g="6" aria-roledescription="slide" aria-label="5 of 8">
+                <img src="img/6765_Buckingham/woodbury-assisted-living-bathroom-view-02-1200.avif" srcset="img/6765_Buckingham/woodbury-assisted-living-bathroom-view-02-800.avif 800w, img/6765_Buckingham/woodbury-assisted-living-bathroom-view-02-1200.avif 1200w, img/6765_Buckingham/woodbury-assisted-living-bathroom-view-02.avif 1600w" sizes="100vw" alt="Accessible bathroom with a roll-in shower, grab bars and a wall-mounted sink" width="1600" height="1067" loading="lazy" decoding="async">
+                <figcaption>Wheelchair-accessible bathroom</figcaption>
+            </figure>
+            <figure class="bh-slide" data-g="9" aria-roledescription="slide" aria-label="6 of 8">
+                <img src="img/6765_Buckingham/woodbury-assisted-living-bedroom-one-1200.avif" srcset="img/6765_Buckingham/woodbury-assisted-living-bedroom-one-800.avif 800w, img/6765_Buckingham/woodbury-assisted-living-bedroom-one-1200.avif 1200w, img/6765_Buckingham/woodbury-assisted-living-bedroom-one.avif 1600w" sizes="100vw" alt="Private bedroom one at Blossom Hill with carpet and a large window" width="1600" height="1064" loading="lazy" decoding="async">
+                <figcaption>Private bedrooms with big windows</figcaption>
+            </figure>
+            <figure class="bh-slide" data-g="7" aria-roledescription="slide" aria-label="7 of 8">
+                <img src="img/6765_Buckingham/woodbury-assisted-living-kitchen-view-01-1200.avif" srcset="img/6765_Buckingham/woodbury-assisted-living-kitchen-view-01-800.avif 800w, img/6765_Buckingham/woodbury-assisted-living-kitchen-view-01-1200.avif 1200w, img/6765_Buckingham/woodbury-assisted-living-kitchen-view-01.avif 1600w" sizes="100vw" alt="Kitchen at Blossom Hill with wood cabinets and open floor space" width="1600" height="1067" loading="lazy" decoding="async">
+                <figcaption>A warm, open kitchen</figcaption>
+            </figure>
+            <figure class="bh-slide" data-g="2" aria-roledescription="slide" aria-label="8 of 8">
+                <img src="img/6765_Buckingham/woodbury-assisted-living-backyard-backview-01-1200.avif" srcset="img/6765_Buckingham/woodbury-assisted-living-backyard-backview-01-800.avif 800w, img/6765_Buckingham/woodbury-assisted-living-backyard-backview-01-1200.avif 1200w, img/6765_Buckingham/woodbury-assisted-living-backyard-backview-01.avif 1600w" sizes="100vw" alt="Large, tree-lined backyard at Blossom Hill Assisted Living" width="1600" height="1064" loading="lazy" decoding="async">
+                <figcaption>A large, peaceful backyard</figcaption>
+            </figure>
+        <button type="button" class="bh-arrow bh-prev" aria-label="Previous photo">&#8249;</button>
+        <button type="button" class="bh-arrow bh-next" aria-label="Next photo">&#8250;</button>
+        <div class="bh-dots"><button type="button" class="bh-dot on" aria-label="Show photo 1"></button><button type="button" class="bh-dot" aria-label="Show photo 2"></button><button type="button" class="bh-dot" aria-label="Show photo 3"></button><button type="button" class="bh-dot" aria-label="Show photo 4"></button><button type="button" class="bh-dot" aria-label="Show photo 5"></button><button type="button" class="bh-dot" aria-label="Show photo 6"></button><button type="button" class="bh-dot" aria-label="Show photo 7"></button><button type="button" class="bh-dot" aria-label="Show photo 8"></button></div>
+    </section>
+    <script>
+    /* Slideshow: changes photo every 5 seconds, stops while the visitor is pointing at it,
+       works with the arrows, the dots, swiping on phones and the left/right keys. Tap a photo to see it bigger. */
+    (function () {
+        var box = document.querySelector(".bh-show"), slides = box.querySelectorAll(".bh-slide"), dots = box.querySelectorAll(".bh-dot"), i = 0, timer = null;
+        var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        function show(n) { slides[i].classList.remove("on"); dots[i].classList.remove("on"); i = (n + slides.length) % slides.length; slides[i].classList.add("on"); dots[i].classList.add("on"); var im = slides[(i + 1) % slides.length].querySelector("img"); im.loading = "eager"; }
+        function play() { if (still || timer) return; timer = setInterval(function () { show(i + 1); }, 5000); }
+        function stop() { clearInterval(timer); timer = null; }
+        box.querySelector(".bh-prev").onclick = function () { stop(); show(i - 1); };
+        box.querySelector(".bh-next").onclick = function () { stop(); show(i + 1); };
+        dots.forEach(function (d, k) { d.onclick = function () { stop(); show(k); }; });
+        slides.forEach(function (s) { s.onclick = function () { if (window.openModal) openModal(+s.dataset.g); }; });
+        box.addEventListener("mouseenter", stop); box.addEventListener("mouseleave", play);
+        box.addEventListener("focusin", stop);
+        box.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") { stop(); show(i - 1); } if (e.key === "ArrowRight") { stop(); show(i + 1); } });
+        var x0 = null;
+        box.addEventListener("touchstart", function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+        box.addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { stop(); show(dx < 0 ? i + 1 : i - 1); } x0 = null; });
+        document.addEventListener("visibilitychange", function () { document.hidden ? stop() : play(); });
+        play();
+    })();
+    </script>
+    <!-- Photo Slideshow End -->
 
     <!-- Gallery Start -->
     <div class="container-fluid py-5">
