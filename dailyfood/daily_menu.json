@@ -152,6 +152,137 @@
      ]
     ]
    ]
+  },
+  "2026-12-07": {
+   "id": "1796267402057",
+   "sent": "2026-12-03T03:14:04.087Z",
+   "cats": [
+    "Breakfast",
+    "Lunch",
+    "Dinner"
+   ],
+   "servings": 4,
+   "days": [
+    [
+     [
+      "Egg & Beef Bacon Croissant with Hash Browns",
+      "Banana",
+      "Mixed Fruit Cup"
+     ],
+     [
+      "Tuna Melt on Wheat",
+      "Tomato Soup",
+      "Peach Cup"
+     ],
+     [
+      "Chicken Alfredo Pasta",
+      "Steamed Broccoli",
+      "Orange Slices"
+     ]
+    ],
+    [
+     [
+      "Bagel with Cream Cheese, Eggs & Turkey Sausage",
+      "Mixed Fruit Cup",
+      "Applesauce Cup"
+     ],
+     [
+      "Loaded Chicken Baked Potato",
+      "Vegetable Soup",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Sloppy Joes & Potato Wedges",
+      "Roasted Carrots",
+      "Mixed Fruit Cup"
+     ]
+    ],
+    [
+     [
+      "Pancakes, Eggs & Beef Bacon",
+      "Mixed Berries",
+      "Apple Slices"
+     ],
+     [
+      "Tuna Pasta Salad with Peas",
+      "Carrot Sticks",
+      "Apple Slices"
+     ],
+     [
+      "Turkey & Gravy with Sweet Potato Mash",
+      "Green Peas",
+      "Pineapple Cup"
+     ]
+    ],
+    [
+     [
+      "Raisin Oatmeal, Eggs & Beef Bacon",
+      "Orange Slices",
+      "Sautéed Spinach"
+     ],
+     [
+      "Beef & Bean Burrito",
+      "Seasoned Corn",
+      "Pineapple Cup"
+     ],
+     [
+      "Chicken Fajitas with Rice & Beans",
+      "Seasoned Corn",
+      "Pineapple Cup"
+     ]
+    ],
+    [
+     [
+      "Egg Muffin, Beef Bacon & Hash Browns",
+      "Pineapple Cup",
+      "Pear Cup"
+     ],
+     [
+      "Chicken Salad Wrap",
+      "Green Peas",
+      "Orange Slices"
+     ],
+     [
+      "Baked Salmon with Brown Rice",
+      "Peas & Carrots",
+      "Applesauce Cup"
+     ]
+    ],
+    [
+     [
+      "Egg, Potato & Turkey Sausage Burrito",
+      "Peach Cup",
+      "Yogurt"
+     ],
+     [
+      "Tuna Salad Sandwich",
+      "Tomato Soup",
+      "Orange Slices"
+     ],
+     [
+      "Chicken & Noodles",
+      "Steamed Broccoli",
+      "Apple Slices"
+     ]
+    ],
+    [
+     [
+      "Beef Bacon & Potato Hash with Fried Eggs",
+      "Apple Slices",
+      "Pineapple Cup"
+     ],
+     [
+      "Vegetable Beef Soup & Grilled Cheese",
+      "Carrots with Ranch",
+      "Apple Slices"
+     ],
+     [
+      "Fish & Chips",
+      "Coleslaw",
+      "Apple Slices"
+     ]
+    ]
+   ]
   }
  }
 }
