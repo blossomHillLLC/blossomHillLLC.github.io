@@ -1,59 +1,7 @@
 {
- "updated": "2026-12-03T05:31-06:00",
+ "updated": "2026-12-04T11:56-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "Bridge Lessons",
-   "date": "2026-12-03",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Lifelong Learning",
-   "desc": "Join us at the Lake Elmo Library for Bridge Lessons! Marilyn, a Bridge instructor, will be teaching the card-game to beginners and intermediates…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Fiber Arts Club",
-   "date": "2026-12-03",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "R.H. Stafford Library",
-   "town": "Woodbury",
-   "category": "Crafts and Hobbies",
-   "desc": "Join the Fiber Arts Club for knitting, crocheting, embroidery, and more. Each month, we will focus on a different project. Supplies will be available…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Knitting Group",
-   "date": "2026-12-03",
-   "start": "6:00 PM",
-   "end": "8:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Crafts and Hobbies",
-   "desc": "Lake Elmo Library hosts a weekly knitting group every Thursday from 6 to 8 p.m. in the Rosalie E. Wahl Community Room. Bring your current project to…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Tree Lighting with Santa",
-   "date": "2026-12-03",
-   "start": "6:00 PM",
-   "end": "7:30 PM",
-   "allDay": false,
-   "place": "Discovery Center",
-   "town": "Oakdale",
-   "category": "Community",
-   "desc": "",
-   "source": "Oakdale",
-   "cost": ""
-  },
   {
    "title": "On Our Quilt Time at Cottage Grove Service Center",
    "date": "2026-12-04",
@@ -259,6 +207,19 @@
    "town": "Woodbury",
    "category": "Book Clubs",
    "desc": "This December, the Friday Morning Senior Book Club we will have a holiday party and discuss titles for the upcoming year. The Friday Morning Senior…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Family Art Cart",
+   "date": "2026-12-11",
+   "start": "3:00 PM",
+   "end": "4:30 PM",
+   "allDay": false,
+   "place": "R.H. Stafford Library",
+   "town": "Woodbury",
+   "category": "Crafts and Hobbies",
+   "desc": "Drop by R.H. Stafford Library in Woodbury on Friday afternoons to create something with our Art Cart. Each week features a different craft to…",
    "source": "Washington County Library",
    "cost": "free"
   },
