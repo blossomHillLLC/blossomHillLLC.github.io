@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/">
+<title>Blossom Hill TV | Menu, Schedule and Activities</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="img/BlossomHill/Top3-260.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<!--
+  BLOSSOM HILL ALL-IN-ONE TV PAGE   ->   blossomhill.life/tv
+  Left 80%  = the Menu page (/menu)
+  Right 20% = the Staff Schedule page (/schedule)
+  Bottom 10% (full width) = this week's activities, scrolling across like a news ticker
+  Everything updates by itself. Nothing here needs editing day to day.
+-->
+<style>
+  /* ---- Sizes you can change ---- */
+  :root {
+    --menu-width: 80%;       /* left side */
+    --bottom-height: 10vh;   /* activities strip at the bottom */
+    --purple: #9529d1; --deep: #5b1782; --cream: #fffaf3;
+    --fun: "Fredoka", "Segoe UI Rounded", "Arial Rounded MT Bold", "Open Sans", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; background: var(--cream); cursor: none; }
+  body { display: grid; grid-template-columns: var(--menu-width) 1fr; grid-template-rows: 1fr var(--bottom-height); }
+  iframe { display: block; width: 100%; height: 100%; border: 0; background: var(--cream); }
+  #menu { grid-column: 1; grid-row: 1; }
+  #schedule { grid-column: 2; grid-row: 1; border-left: .5vh solid var(--purple); }
+
+  /* Activities strip */
+  .acts { grid-column: 1 / -1; grid-row: 2; display: flex; align-items: stretch; overflow: hidden; color: #fff;
+    background: linear-gradient(90deg, var(--deep), var(--purple)); border-top: .5vh solid #f2a541; font-family: var(--fun); }
+  .acts .label { flex: none; display: flex; align-items: center; gap: 1vh; padding: 0 2.6vh; background: #f2a541; color: #3a1a00;
+    font-size: 3.6vh; font-weight: 700; white-space: nowrap; position: relative; z-index: 2;
+    box-shadow: 1.2vh 0 2vh rgba(0, 0, 0, .25); }
+  .acts .label .big { font-size: 1.3em; }
+  .acts .lane { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; position: relative; }
+  .acts .track { display: flex; align-items: center; white-space: nowrap; will-change: transform; }
+  .acts .track.go { animation: scroll var(--dur, 60s) linear infinite; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  .item { display: inline-flex; align-items: center; gap: 1.4vh; padding: 0 3vh; font-size: 3.6vh; font-weight: 600; }
+  .item .pic { font-size: 1.35em; }
+  .item .when { background: #fff; color: var(--deep); border-radius: 99px; padding: .25vh 1.6vh; font-weight: 700; font-size: .85em; }
+  .item .when.today { background: #2fbf71; color: #fff; }
+  .item b { font-weight: 700; }
+  .item .where { opacity: .9; font-weight: 500; }
+  .item .free { background: #2fbf71; color: #fff; border-radius: .8vh; padding: .1vh 1vh; font-size: .75em; font-weight: 700; }
+  .item .dot { opacity: .5; padding-left: 3vh; }
+  .acts .msg { font-size: 3.4vh; padding: 0 3vh; opacity: .95; }
+</style>
+</head>
+<body>
+<iframe id="menu" src="menu/" title="Today's menu"></iframe>
+<iframe id="schedule" src="schedule/" title="Staff schedule"></iframe>
+<div class="acts" aria-label="Activities this week">
+  <div class="label"><span class="big">🎉</span> Activities</div>
+  <div class="lane"><div class="track" id="track"><span class="msg">Loading activities…</span></div></div>
+</div>
+
+<script>
+(function () {
+  // ---- Settings you can change ----
+  var SPEED = 9;        // how fast the activities scroll (bigger = faster)
+  var DAYS_SHOWN = 7;   // how many days of activities to show
+  // ---------------------------------
+
+  function nowMN() {   // always Minnesota time
+    try { return new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' })); } catch (e) { return new Date(); }
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function ymd(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function esc(s) { var d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+  function toMinutes(t) {
+    var m = /(\d+):(\d+)\s*(AM|PM)/i.exec(t || ''); if (!m) return null;
+    return (+m[1] % 12 + (m[3].toUpperCase() === 'PM' ? 12 : 0)) * 60 + +m[2];
+  }
+
+  // Tidy up the schedule panel: it is narrow, so hide its title bar and footer (the menu already shows the clock).
+  var schedule = document.getElementById('schedule');
+  schedule.addEventListener('load', function () {
+    try {
+      var doc = schedule.contentDocument, st = doc.createElement('style');
+      st.textContent = 'header, footer { display: none !important; } main { padding-top: calc(2 * var(--u)) !important; }';
+      doc.head.appendChild(st);
+    } catch (e) {}
+  });
+
+  // Same pictures as the Activities page.
+  var PICS = [
+    [/parade/i, '🎉'], [/santa/i, '🎅'], [/tree lighting|christmas|holiday light/i, '🎄'], [/firework/i, '🎆'], [/festival|fair\b|carnival/i, '🎪'],
+    [/market|bazaar|craft sale/i, '🛍️'], [/full moon|moon/i, '🌕'], [/winter wonderland|snow|sled|skat/i, '⛄'],
+    [/bingo/i, '🎱'], [/mah ?jongg/i, '🀄'], [/bridge|500|cards|euchre|cribbage/i, '🃏'], [/chess/i, '♟️'], [/puzzle/i, '🧩'], [/game/i, '🎲'],
+    [/knit|crochet|needle|stitch|fiber|yarn/i, '🧶'], [/paint|art|draw|craft|make/i, '🎨'], [/book|read|author|writ/i, '📚'],
+    [/meditat|yoga|tai chi|stretch/i, '🧘'], [/walk|hike/i, '🚶'], [/exercise|fitness|balance/i, '💪'], [/coffee|caf[eé]/i, '☕'],
+    [/tech|computer|phone|tablet|ipad/i, '💻'], [/music|sing|concert|choir|band/i, '🎵'], [/movie|film/i, '🎬'],
+    [/garden|plant|flower/i, '🌷'], [/bird|nature/i, '🐦'], [/park|outdoor/i, '🌳'], [/cook|bake|food|tea/i, '🍪'], [/history|lecture|class|learn/i, '🎓']
+  ];
+  var CAT_PICS = { 'Games and Gaming': '🎲', 'Crafts and Hobbies': '🎨', 'Book Clubs': '📚', 'Books, Authors, and Writing': '📚',
+    'Health and Wellness': '🧘', 'Lifelong Learning': '🎓', 'Entertainment': '🎵', 'Community': '🌳' };
+  function actPic(e) { for (var i = 0; i < PICS.length; i++) if (PICS[i][0].test(e.title || '')) return PICS[i][1]; return CAT_PICS[e.category] || '🌟'; }
+
+  var track = document.getElementById('track');
+  function show(data) {
+    var now = nowMN(), nowMin = now.getHours() * 60 + now.getMinutes(), html = '';
+    for (var i = 0; i < DAYS_SHOWN; i++) {
+      var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i), key = ymd(d);
+      var label = i === 0 ? 'Today' : i === 1 ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+      (data.events || []).forEach(function (e) {
+        if (e.date !== key) return;
+        if (i === 0 && !e.allDay) { var end = toMinutes(e.end) || toMinutes(e.start); if (end !== null && end <= nowMin) return; }
+        html += '<span class="item"><span class="pic">' + actPic(e) + '</span><span class="when' + (i === 0 ? ' today' : '') + '">' + esc(label) +
+          (e.allDay ? ' · All day' : e.start ? ' · ' + esc(e.start) : '') + '</span><b>' + esc(e.title) + '</b>' +
+          (e.place ? '<span class="where">📍 ' + esc(e.place) + '</span>' : '') +
+          (e.cost === 'free' ? '<span class="free">FREE</span>' : '') + '<span class="dot">✦</span></span>';
+      });
+    }
+    if (!html) { track.className = 'track'; track.innerHTML = '<span class="msg">No activities found for the coming week. Check back tomorrow!</span>'; return; }
+    track.className = 'track';
+    track.innerHTML = html + html;                       // two copies so the loop is seamless
+    var w = track.scrollWidth / 2, vh = innerHeight / 100;
+    track.style.setProperty('--dur', Math.max(20, w / (SPEED * vh)) + 's');
+    void track.offsetWidth; track.className = 'track go';
+  }
+
+  var last = null;
+  function load() {
+    fetch('data/activities.json?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function (j) { last = j; show(j); })
+      .catch(function () { if (!last) track.innerHTML = '<span class="msg">Activities could not be loaded right now. Trying again soon.</span>'; });
+  }
+  load();
+  setInterval(load, 30 * 60 * 1000);                   // new activities every 30 minutes (also drops ones that ended)
+  addEventListener('resize', function () { if (last) show(last); });
+  setInterval(function () {                             // fresh start each night around 3 AM
+    var n = nowMN(); if (n.getHours() === 3 && n.getMinutes() < 10) location.reload();
+  }, 10 * 60 * 1000);
+})();
+</script>
+</body>
+</html>
