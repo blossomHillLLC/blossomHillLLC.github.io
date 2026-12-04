@@ -193,6 +193,36 @@
   body.strip .day .slot .pill .nm { font-size: 1.15em; line-height: 1.05; }
   body.strip .day .slot .pill small { font-size: .6em; white-space: nowrap; }
   body.strip .day .slot .open { font-size: calc(2 * var(--u)); }
+  /* ---------- Tall, narrow screen (side panel of the TV page, phones): each day is split into
+     two big boxes side by side, ☀️ DAY on the left and 🌙 NIGHT on the right, with big names ---------- */
+  body.tall main { padding: calc(1.2 * var(--u)); gap: calc(1.2 * var(--u)); }
+  body.tall .now { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: calc(.8 * var(--u)); padding: calc(1.2 * var(--u)); }
+  body.tall .now h2 { justify-content: center; font-size: calc(2.6 * var(--u)); }
+  body.tall .now .pill { width: 100%; flex-direction: column; justify-content: center; text-align: center; border-radius: calc(2 * var(--u));
+    padding: calc(1 * var(--u)) calc(1.2 * var(--u)); gap: calc(.3 * var(--u)); font-size: calc(4.4 * var(--u)); }
+  body.tall .now .pill .nm { font-size: 1.45em; }
+  body.tall .now .pill small { font-size: .55em; }
+  body.tall .now .pill .av.emo { font-size: 1.1em; }
+  body.tall .week { grid-template-columns: 1fr; gap: calc(1 * var(--u)); }
+  body.tall .day { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; column-gap: calc(.8 * var(--u)); row-gap: calc(.5 * var(--u));
+    padding: calc(.9 * var(--u)) calc(1 * var(--u)) calc(1 * var(--u)); border-left: 0; border-top: 0; align-items: stretch; }
+  body.tall .dname { grid-column: 1 / -1; width: auto !important; display: flex; align-items: baseline; gap: calc(1 * var(--u)); padding: 0; text-align: left; }
+  body.tall .dname b { display: inline; font-size: calc(2.4 * var(--u)); }
+  body.tall .dname span { font-size: calc(2 * var(--u)); }
+  body.tall .day .slot { grid-row: 2; flex: none; min-width: 0; min-height: 0; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch;
+    gap: calc(.4 * var(--u)); border-radius: calc(1.6 * var(--u)); padding: calc(.5 * var(--u)); }
+  body.tall .day .slot:nth-of-type(2) { background: #fff3d6; }
+  body.tall .day .slot:nth-of-type(3) { background: #e3e6fb; }
+  body.tall .slot .lbl { display: block; text-align: center; font-size: calc(1.8 * var(--u)); line-height: 1.1; color: #5b4a22; }
+  body.tall .slot:nth-of-type(3) .lbl { color: #2c3577; }
+  body.tall .day .slot .pill { flex: 1 1 auto; width: 100%; flex-direction: column; justify-content: center; text-align: center; border-radius: calc(1.3 * var(--u));
+    padding: calc(.6 * var(--u)) calc(.5 * var(--u)); gap: calc(.2 * var(--u)); font-size: calc(3 * var(--u)); }
+  body.tall .day .slot .pill .av.emo { font-size: 1em; }
+  body.tall .day .slot .pill .nm { font-size: 1.35em; }
+  body.tall .day .slot .pill small { font-size: .52em; }
+  body.tall .day .slot .open { flex: 1 1 auto; display: grid; place-items: center; border: calc(.3 * var(--u)) dashed #c9bfd6; border-radius: calc(1.3 * var(--u));
+    padding: 0; font-size: calc(2.4 * var(--u)); }
+  body.fx.tall .day .pill, body.fx.tall .day .slot + .slot .pill { transform: none; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 
   /* Clock in the same rounded font as the rest of the page */
@@ -344,8 +374,10 @@
     var root = document.documentElement, base = baseU(), narrow = innerWidth / innerHeight < 1.4;
     var strip = innerWidth / innerHeight >= 4;   // a thin strip across the screen
     document.body.classList.toggle('strip', strip);
+    var tall = innerWidth / innerHeight < 0.62;   // a tall, narrow screen area: two big boxes per day
+    document.body.classList.toggle('tall', tall);
     if (strip) base = baseU();
-    var hiK = strip ? 10 : narrow ? 2.4 : 1.35;
+    var hiK = strip ? 10 : tall ? 4 : narrow ? 2.4 : 1.35;
     // Finds the biggest size that fits with the most days; on narrow screens it also tries stacked shifts.
     function best(stack) {
       document.body.classList.toggle('stack', stack);
