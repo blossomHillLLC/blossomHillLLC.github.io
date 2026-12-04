@@ -48,6 +48,12 @@
   #dailybar b{color:#2c3a7a}
   #dailybar select{font:inherit;font-size:17px;padding:8px 10px;border:2px solid #7b4fc4;border-radius:10px;background:#fff;color:#2b2140}
   #dailybar button{font-size:17px;padding:8px 16px}
+  #weekbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:12px 16px;background:#fff8e8;border-bottom:2px solid #f0c96a;font-size:17px}
+  #weekbar .wtab{font-size:18px;padding:10px 20px;border-radius:12px;border:2px solid #c9a8ee;background:#fff;color:#4a2a78;font-weight:600;cursor:pointer}
+  #weekbar .wtab small{display:block;font-weight:400;font-size:14px;color:#6b5a86}
+  #weekbar .wtab.on{background:#7b4fc4;border-color:#7b4fc4;color:#fff}
+  #weekbar .wtab.on small{color:#efe6ff}
+  #weekbar .whint{color:#6b5a86;font-size:15px;max-width:520px}
   #tvbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 16px;background:#f3fbf5;border-bottom:2px solid #a9dcb8;font-size:17px}
   #tvbar button{font-size:17px;padding:8px 16px}
   #tvbar .gap{flex:1}
@@ -89,6 +95,12 @@
 </style>
 </head>
 <body>
+<div id="weekbar" role="tablist" aria-label="Which week's menu">
+  <b>Menu for:</b>
+  <button class="wtab" id="wtab0" role="tab" data-off="0">This week<small id="wlab0"></small></button>
+  <button class="wtab" id="wtab1" role="tab" data-off="1">Next week<small id="wlab1"></small></button>
+  <span class="whint">Plan next week ahead so the grocery list can be ordered in time. On Monday the TV switches to it by itself.</span>
+</div>
 <div id="bar">
   <button id="shuffle">Shuffle</button>
   <button id="png">Download PNG</button>
@@ -711,7 +723,7 @@ function groceryPages(){
   c.fillStyle="#fff"; c.fillRect(0,0,W,H); c.textBaseline="alphabetic"; c.textAlign="left";
   c.fillStyle="#2c3a7a"; c.font="bold 76px "+F_FOOD; c.fillText("Blossom Hill Grocery List",M,170);
   c.fillStyle="#333"; c.font="34px "+F_FOOD;
-  c.fillText("For the weekly menu made "+new Date().toLocaleString([], {dateStyle:"medium", timeStyle:"short"})+"  -  "+total+" items",M,230);
+  c.fillText("For the menu of "+weekWords()+"  -  "+total+" items",M,230);
   c.strokeStyle="#7b4fc4"; c.lineWidth=5; c.beginPath(); c.moveTo(M,262); c.lineTo(W-M,262); c.stroke();
   layout(z,true);
   c.fillStyle="#333"; c.font="28px "+F_FOOD;
@@ -754,7 +766,7 @@ function renderGrocery(){
   html+='<p class="gnote">Tick items as you shop or check the pantry. Amounts are not listed: buy enough for the residents you serve. The list changes by itself when the menu is shuffled or a meal is swapped.</p>';
   document.getElementById("grocList").innerHTML=html;
   var done=Object.keys(ticks).filter(function(k){ return ticks[k]; }).length;
-  document.getElementById("grocSub").textContent=total+" items for the menu on screen"+(done?" · "+done+" ticked":"");
+  document.getElementById("grocSub").textContent=total+" items for "+weekWords()+(done?" · "+done+" ticked":"");
 }
 function showGrocery(open){
   var box=document.getElementById("grocBox"), b=document.getElementById("viewGroc");
@@ -1082,7 +1094,7 @@ document.getElementById("wServ").value=weekServ();
 document.getElementById("wsMinus").onclick=function(){ setWeekServ(weekServ()-1); };
 document.getElementById("wsPlus").onclick=function(){ setWeekServ(weekServ()+1); };
 document.getElementById("wServ").onchange=function(){ setWeekServ(this.value); };
-function newMenuId(){ store("bh_menuid",String(Date.now())); store("bh_menuweek",defaultWeek()); }
+function newMenuId(){ store("bh_menuid",String(Date.now())); if (!menuWeek()) store("bh_menuweek",defaultWeek()); }
 document.getElementById("menuWeek").onchange=function(){
   if (!this.value){ fillWeekBox(); return; }
   var from=menuWeek(), to=this.value, all=dailyAll(), prev={};
@@ -1101,6 +1113,79 @@ document.getElementById("dailyFile").onclick=function(){
     " Put it in the dailyfood folder of the website (replacing the old one) and publish the website.");
 };
 
+/* ---------- Two weeks at a time: this week and next week ----------
+   Each week keeps its own menu (bh_plan). The tabs at the top switch which week is on screen; Shuffle,
+   dragging, the grocery list and printing all work on that week. Both weeks go to the Daily Food page
+   and the TV, and the TV changes to next week's menu by itself on Monday. When the app is opened and
+   next week has no menu yet, one is made automatically, so there is always a week to shop for. */
+var weeksReady=false;   // true once this week's menu from the website has been checked
+function planAll(){ try{ return JSON.parse(recall("bh_plan")||"{}")||{}; }catch(e){ return {}; } }
+function planSave(all){ var oldest=dKey(0); Object.keys(all).forEach(function(k){ if (k<oldest) delete all[k]; }); store("bh_plan",JSON.stringify(all)); }
+function weekWords(){ var o=weekOffset(menuWeek()||defaultWeek()); return (o===1?"next week":"this week")+" ("+dLabel(o===1?1:0)+")"; }
+// Menus are remembered by meal NAME (not row number), so editing the Google Sheet never mixes them up.
+function keepPlan(){   // remember the menu on screen for its week
+  var wk=menuWeek(); if (!wk || !menu) return;
+  var all=planAll();
+  all[wk]={id:recall("bh_menuid")||"1", cats:catNames.slice(), days:menu.map(function(day,d){ return day.map(function(idx,ci){ return mealFor(d,ci).slice(); }); })};
+  planSave(all);
+}
+function validPlan(p){ return !!(p && p.days && p.days.length===DAYS.length && p.cats); }
+// A menu that came from the website (made on another computer): match it to the food list by name
+function planFromDaily(w){
+  if (!w || !w.days || !w.cats) return null;
+  var cats=w.cats.map(function(c){ return String(c).toLowerCase(); }), sd=[], ok=true;
+  var m=w.days.map(function(day,d){ sd[d]=[]; return catNames.map(function(name,ci){
+    var j=cats.indexOf(name.toLowerCase()), items=j>=0?(day[j]||[]):[], list=meals[name.toLowerCase()], i=-1;
+    for (var k=0;k<list.length;k++) if (items[0] && String(list[k][0]).toLowerCase()===String(items[0]).toLowerCase()){ i=k; break; }
+    if (i<0){ if (!items[0]) ok=false; i=Math.floor(Math.random()*list.length); }   // a meal taken off the food list is swapped for another
+    sd[d][ci]=[items[1]||null, items[2]||null]; return i; }); });
+  return ok && m.length===DAYS.length ? {menu:m, sides:sd, id:w.id||String(Date.now())} : null;
+}
+function showWeek(off, quiet){
+  keepPlan();
+  var wk=dKey(off), p=planFromDaily(planAll()[wk]) || planFromDaily(dailyAll()[wk]);
+  store("bh_menuweek",wk);
+  if (p){
+    menu=p.menu; sides=p.sides||null; store("bh_menuid",p.id||String(Date.now()));
+    store("bh_menu",JSON.stringify(menu)); saveSides(); draw(); fillWeekBox();
+  } else {
+    shuffleAll();   // no menu yet for this week: make one
+    if (!quiet) say("A new menu was made for "+weekWords()+". Shuffle again or drag meals to change it.");
+  }
+  keepPlan(); markTabs();
+  if (document.getElementById("grocBox") && !document.getElementById("grocBox").hidden && typeof renderGrocery==="function") renderGrocery();
+}
+function markTabs(){
+  var o=weekOffset(menuWeek()||defaultWeek());
+  [0,1].forEach(function(i){ var t=document.getElementById("wtab"+i); t.classList.toggle("on",i===o); t.setAttribute("aria-selected",i===o?"true":"false");
+    document.getElementById("wlab"+i).textContent=dLabel(i); });
+}
+document.getElementById("wtab0").onclick=function(){ showWeek(0); };
+document.getElementById("wtab1").onclick=function(){ showWeek(1); };
+// every change to the menu on screen is remembered for its week
+var saveMenuOne=saveMenu;
+saveMenu=function(){ saveMenuOne.apply(this,arguments); keepPlan(); };
+// On opening: bring in menus from the website for weeks this computer does not have, then make sure
+// next week has a menu, and show next week (the one to shop for).
+function startWeeks(){
+  var all=planAll(), cur=menuWeek();
+  if (menu && cur && !all[cur]) keepPlan();   // the menu from before this update
+  var done=function(){
+    weeksReady=true;
+    var had=validPlan(planAll()[dKey(1)]) || validPlan(dailyAll()[dKey(1)]);
+    showWeek(1, true);
+    say(had ? "Showing next week's menu ("+dLabel(1)+"). Its grocery list is ready to order." :
+              "Next week's menu ("+dLabel(1)+") was made automatically, so the grocery list can be ordered ahead. Shuffle or drag meals to change it.");
+  };
+  if (!/^https?:$/.test(location.protocol)) { done(); return; }
+  fetch("../dailyfood/daily_menu.json?t="+Date.now(),{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
+    var site=(d&&d.weeks)||{}, mine=dailyAll(), plans=planAll(), changed=false;
+    [0,1].forEach(function(o){ var k=dKey(o);
+      if (!validPlan(plans[k]) && site[k] && !mine[k]){ mine[k]=site[k]; changed=true; } });
+    if (changed) store("bh_daily",JSON.stringify(mine));
+  }).catch(function(){}).then(done);
+}
+
 var SITE_CSV=null;
 /* ---------- the food list lives in Google Sheets ----------
    Sheet: "Blossom Hill Food List" in the info.blossomhill Google Drive. Shared as
@@ -1117,7 +1202,7 @@ function useList(text){
   try{ if (menu && catNames.length) old=menu.map(function(day,d){ var o={}; day.forEach(function(idx,ci){ o[catNames[ci].toLowerCase()]=String(rowFor(d,ci)[0]).toLowerCase(); }); return o; }); }catch(e){ old=null; }
   var r=loadList(text);
   if (!r.ok) return r;
-  if (!old){ if (!restoreMenu()) shuffleAll(); else { draw(); syncDaily(); } return r; }
+  if (!old){ if (!restoreMenu()){ if (weeksReady) shuffleAll(); } else { draw(); syncDaily(); } return r; }
   var lost=0;
   var m=DAYS.map(function(_,d){ return catNames.map(function(cn){
     var list=meals[cn.toLowerCase()], want=old[d]&&old[d][cn.toLowerCase()], i=-1;
@@ -1159,10 +1244,11 @@ bg.onload=function(){
   if (saved){ r=loadList(saved); if(!r.ok) r=null; }
   var usingSaved=!!r;
   if (!r) r=loadList(DEFAULT_CSV);
-  if (!restoreMenu()) shuffleAll(); else { draw(); syncDaily(); }
+  if (restoreMenu()){ draw(); syncDaily(); }   // with no menu yet, startWeeks() below makes one (never over the week the TV shows now)
   tvShowState(); tvSoon();
   say((usingSaved?"Using the food list from last time. ":"Using the starting food list. ")+r.msg+" Checking Google Sheets…");
   readSheet(false).then(function(ok){
+    startWeeks();
     if (ok) return;
     // No sheet (offline, or not shared yet): fall back to menu_items.csv on the website.
     if (usingSaved){ say("Could not reach the Google Sheet, so the food list from last time is being used. "+r.msg,true); return; }
