@@ -375,13 +375,14 @@
     var strip = innerWidth / innerHeight >= 4;   // a thin strip across the screen
     document.body.classList.toggle('strip', strip);
     var tall = innerWidth / innerHeight < 0.62;   // a tall, narrow screen area: two big boxes per day
+    var TALL_DAYS = 5;                            // how many days the tall, narrow layout shows
     document.body.classList.toggle('tall', tall);
     if (strip) base = baseU();
     var hiK = strip ? 10 : tall ? 4 : narrow ? 2.4 : 1.35;
     // Finds the biggest size that fits with the most days; on narrow screens it also tries stacked shifts.
     function best(stack) {
       document.body.classList.toggle('stack', stack);
-      for (var days = 7; days >= 2; days--) {
+      for (var days = tall ? TALL_DAYS : 7; days >= 2; days--) {   // tall, narrow screens show fewer days
         main.innerHTML = html + weekHtml(days);
         setU(base * 0.6);
         if (!fitsNow(main)) continue;
