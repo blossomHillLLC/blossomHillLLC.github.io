@@ -132,7 +132,7 @@ function loadRecipes(text){
   var out={}, n=0;
   parseCSV(text).forEach(function(r,i){
     if (!r[0] || (i===0 && /^dish/i.test(r[0]))) return;
-    var split=function(s){ return String(s||"").split("|").map(function(x){return x.trim();}).filter(Boolean); };
+    var split=function(s){ return String(s||"").split(/\||\r?\n/).map(function(x){return x.trim();}).filter(Boolean); };
     out[norm(r[0])]={name:r[0].trim(), serves:parseFloat(r[1])||6, ing:split(r[2]), steps:split(r[3]), note:(r[4]||"").trim()};
     n++;
   });
@@ -290,7 +290,7 @@ function renderSteps(){
     items.forEach(function(item){
       var rc=recipes[norm(item)];
       html+="<article class=\"recipe\"><h4>"+esc(item)+"</h4>";
-      if (!rc) html+="<p class=\"none\">No recipe yet. Add a row for “"+esc(item)+"” to recipes.csv in the dailyfood folder.</p>";
+      if (!rc) html+="<p class=\"none\">No recipe yet. Add a row for “"+esc(item)+"” to the Recipes tab of the Food List Google Sheet.</p>";
       else {
         html+="<ol>"+rc.steps.map(function(s){ return "<li>"+esc(s)+"</li>"; }).join("")+"</ol>";
         if (rc.note) html+="<div class=\"note\">"+esc(rc.note)+"</div>";
@@ -380,14 +380,19 @@ loadRecipes(RECIPES_CSV);
 readLocal();
 bg.onload=function(){ goToday(); };
 bg.src=BG_DATA;
+var RECIPE_SHEET="https://docs.google.com/spreadsheets/d/1DzKVlgEdbtCy7Mrcm4Ry5LBg_DT5xQniauqo6dBkFEM/gviz/tq?tqx=out:csv&headers=1&sheet=Recipes";
 // Fetch the newest menu and recipes from the website (used at start, after midnight and every 30 minutes).
 function fetchLatest(done){
   if (!(/^https?:$/.test(location.protocol) && window.fetch)){ if (done) done(); return; }
   var bust="?t="+Date.now(), left=2, fin=function(){ if (--left===0 && done) done(); };
-  fetch("recipes.csv"+bust,{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); }).then(function(buf){
-    var t; try{ t=new TextDecoder("utf-8",{fatal:true}).decode(buf); }catch(e){ t=new TextDecoder("windows-1252").decode(buf); }
-    loadRecipes(t);
-  }).catch(function(){}).then(fin);
+  // Recipes come from the "Recipes" tab of the Food List Google Sheet; recipes.csv is only a backup.
+  var dec=function(buf){ try{ return new TextDecoder("utf-8",{fatal:true}).decode(buf); }catch(e){ return new TextDecoder("windows-1252").decode(buf); } };
+  var get=function(r){ if(!r.ok) throw 0; return r.arrayBuffer(); };
+  fetch(RECIPE_SHEET+"&t="+Date.now(),{cache:"no-store"}).then(get).then(function(buf){
+    if (!loadRecipes(dec(buf))) throw 0;
+  }).catch(function(){
+    return fetch("recipes.csv"+bust,{cache:"no-store"}).then(get).then(function(buf){ loadRecipes(dec(buf)); }).catch(function(){});
+  }).then(fin);
   fetch("daily_menu.json"+bust,{cache:"no-store"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(j){
     mergeWeeks(j && j.weeks ? j.weeks : j);
   }).catch(function(){}).then(fin);

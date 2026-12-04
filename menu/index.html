@@ -284,7 +284,7 @@
     var out={}, n=0;
     parseCSV(text).forEach(function(r,i){
       if (!r[0] || (i===0 && /^dish/i.test(r[0]))) return;
-      var split=function(s){ return String(s||"").split("|").map(function(x){return x.trim();}).filter(Boolean); };
+      var split=function(s){ return String(s||"").split(/\||\r?\n/).map(function(x){return x.trim();}).filter(Boolean); };
       out[norm(r[0])]={name:r[0].trim(), serves:parseFloat(r[1])||6, ing:split(r[2]), steps:split(r[3]), note:(r[4]||"").trim()};
       n++;
     });
@@ -554,7 +554,7 @@
     var html = '<div class="rc fade" style="--c:' + st.c + '"><div class="rc-head"><span class="rc-tag">' + st.ic + ' ' + esc(sc.when + "'s " + cat) +
       (sc.total > 1 ? ' · ' + sc.n + ' of ' + sc.total : '') + '</span><h2>' + pic(sc.item) + ' ' + esc(sc.item) + '</h2>' +
       '<span class="rc-serv">For ' + serv + ' serving' + (serv === 1 ? '' : 's') + '</span></div>';
-    if (!rc) return html + '<div class="rc-none">No recipe yet. Add a row for “' + esc(sc.item) + '” to recipes.csv in the dailyfood folder.</div></div>';
+    if (!rc) return html + '<div class="rc-none">No recipe yet. Add a row for “' + esc(sc.item) + '” to the Recipes tab of the Food List Google Sheet.</div></div>';
     var f = serv / (rc.serves || 6);
     html += '<div class="rc-body"><div class="rc-box"><h3>Ingredients</h3><ul class="rc-ing">' + rc.ing.map(function (line) {
       var x = scaleLine(line, f); return '<li>' + (x.amt ? '<b>' + esc(x.amt) + '</b> ' : '') + esc(x.rest) + '</li>';
@@ -629,13 +629,20 @@
     document.getElementById('key').innerHTML = cats.map(function (c) { return '<i style="--c:' + style(c).c + '">' + esc(c) + '</i>'; }).join('');
   }
 
+  var RECIPE_SHEET = 'https://docs.google.com/spreadsheets/d/1DzKVlgEdbtCy7Mrcm4Ry5LBg_DT5xQniauqo6dBkFEM/gviz/tq?tqx=out:csv&headers=1&sheet=Recipes';
   var lastMenu = '';
   function load() {
     var bust = '?t=' + Date.now(), changed = false;
-    var r = fetch('dailyfood/recipes.csv' + bust, { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
-      .then(function (buf) { var t; try { t = new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { t = new TextDecoder('windows-1252').decode(buf); } loadRecipes(t); })
-      .catch(function () {});
+    // Recipes come from the "Recipes" tab of the Food List Google Sheet. If the Sheet can't be reached,
+    // the backup file dailyfood/recipes.csv is used instead.
+    var csvText = function (r) { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); };
+    var decode = function (buf) { try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch (e) { return new TextDecoder('windows-1252').decode(buf); } };
+    var r = fetch(RECIPE_SHEET + '&t=' + Date.now(), { cache: 'no-store' }).then(csvText)
+      .then(function (buf) { if (!loadRecipes(decode(buf))) throw new Error('empty'); })
+      .catch(function () {
+        return fetch('dailyfood/recipes.csv' + bust, { cache: 'no-store' }).then(csvText)
+          .then(function (buf) { loadRecipes(decode(buf)); }).catch(function () {});
+      });
     var m = fetch('dailyfood/daily_menu.json' + bust, { cache: 'no-store' })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (j) { var t = JSON.stringify(j); if (t !== lastMenu) { changed = lastMenu !== ''; lastMenu = t; data = j; } })
