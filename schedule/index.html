@@ -223,6 +223,33 @@
   body.tall .day .slot .open { flex: 1 1 auto; display: grid; place-items: center; border: calc(.3 * var(--u)) dashed #c9bfd6; border-radius: calc(1.3 * var(--u));
     padding: 0; font-size: calc(2.4 * var(--u)); }
   body.fx.tall .day .pill, body.fx.tall .day .slot + .slot .pill { transform: none; }
+  /* ---------- Animated flower friends next to each name: they look around, blink, tilt and wave their leaves ---------- */
+  .fl { display: inline-block; width: 1.6em; height: 2em; vertical-align: middle; overflow: visible; flex: none; }
+  .fl * { transform-box: view-box; }
+  .fl .head { transform-origin: 50px 66px; animation: fl-tilt 7s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  .fl .petals { transform-origin: 50px 40px; animation: fl-spin 14s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  .fl .pupils { animation: fl-look 6s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  .fl .eyes { transform-origin: 50px 37px; animation: fl-blink 5s linear infinite; animation-delay: var(--fd, 0s); }
+  .fl .mouth { transform-origin: 50px 48px; animation: fl-smile 7s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  .fl .armL { transform-origin: 49px 96px; animation: fl-waveL 7s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  .fl .armR { transform-origin: 51px 92px; animation: fl-waveR 7s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  .fl .body { transform-origin: 50px 128px; animation: fl-bob 3.5s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+  @keyframes fl-look { 0%, 12% { transform: translateX(0); } 18%, 34% { transform: translateX(-2.6px); } 40%, 52% { transform: translateX(0); }
+    58%, 74% { transform: translateX(2.6px); } 80%, 100% { transform: translateX(0); } }
+  @keyframes fl-blink { 0%, 44%, 48%, 92%, 96%, 100% { transform: scaleY(1); } 46%, 94% { transform: scaleY(.1); } }
+  @keyframes fl-tilt { 0%, 10% { transform: rotate(0); } 18%, 30% { transform: rotate(-12deg); } 38%, 52% { transform: rotate(0); }
+    60%, 72% { transform: rotate(12deg); } 80%, 100% { transform: rotate(0); } }
+  @keyframes fl-spin { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(18deg); } }
+  @keyframes fl-smile { 0%, 40%, 60%, 100% { transform: scale(1); } 48%, 52% { transform: scale(1.25, 1.4); } }
+  @keyframes fl-waveL { 0%, 6%, 34%, 100% { transform: rotate(0); } 12% { transform: rotate(48deg); } 17% { transform: rotate(22deg); }
+    22% { transform: rotate(48deg); } 27% { transform: rotate(22deg); } }
+  @keyframes fl-waveR { 0%, 54%, 84%, 100% { transform: rotate(0); } 60% { transform: rotate(-48deg); } 65% { transform: rotate(-22deg); }
+    70% { transform: rotate(-48deg); } 75% { transform: rotate(-22deg); } }
+  @keyframes fl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+  .pill .av.emo.fa { font-size: 1.15em; }
+  .day .slot .pill .av.emo.fa { font-size: 1.3em; }
+  body.tall .now .pill .av.emo.fa { font-size: 1.6em; }
+  body.tall .day .slot .pill .av.emo.fa { font-size: 1.45em; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 
   /* Clock in the same rounded font as the rest of the page */
@@ -295,11 +322,39 @@
     var h = 7; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 1000003;
     return (free.length ? free : FLOWERS)[h % (free.length || FLOWERS.length)];
   }
+  // An animated flower friend for each person (smiley face that looks around, blinks, tilts and waves).
+  // Petal colors for each person; anyone not listed gets colors picked automatically.
+  var FLOWER_COLORS = {
+    jes:     { petal: '#ff6fa5', edge: '#d63b78', middle: '#ffd23f' },
+    barbara: { petal: '#ffd400', edge: '#e0a100', middle: '#8a5a2b' },
+    sandra:  { petal: '#ffc2dd', edge: '#e5779f', middle: '#ffd23f' },
+    ahmed:   { petal: '#ff7a59', edge: '#d9472b', middle: '#ffe066' },
+    devetta: { petal: '#fff07a', edge: '#d9b800', middle: '#ff9f43' }
+  };
+  var SPARE_FLOWERS = [{ petal: '#b98cff', edge: '#7b4fd6', middle: '#ffd23f' }, { petal: '#7fd8ff', edge: '#2b9fd6', middle: '#ffd23f' },
+    { petal: '#ffffff', edge: '#c9c9c9', middle: '#ffd23f' }, { petal: '#ffa94d', edge: '#e07b12', middle: '#8a5a2b' }];
+  function flower(name) {
+    var k = String(name || '').toLowerCase().trim(), h = 7;
+    for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 1000003;
+    var c = FLOWER_COLORS[k] || SPARE_FLOWERS[h % SPARE_FLOWERS.length], petals = '';
+    for (var a = 0; a < 360; a += 45) petals += '<ellipse cx="50" cy="20" rx="10" ry="15" transform="rotate(' + a + ' 50 40)" fill="' + c.petal + '" stroke="' + c.edge + '" stroke-width="1.6"/>';
+    return '<svg class="fl" viewBox="0 0 100 130" aria-hidden="true" style="--fd:-' + (h % 70) / 10 + 's"><g class="body">' +
+      '<path d="M50 64 Q46 96 50 128" stroke="#2f9e44" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      '<g class="armL"><path d="M49 96 Q32 84 20 92 Q32 104 49 96 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="1.5"/></g>' +
+      '<g class="armR"><path d="M51 92 Q68 80 80 88 Q68 100 51 92 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="1.5"/></g>' +
+      '<g class="head"><g class="petals">' + petals + '</g>' +
+      '<circle cx="50" cy="40" r="18" fill="' + c.middle + '" stroke="#e0a100" stroke-width="1.5"/>' +
+      '<g class="eyes"><ellipse cx="43" cy="37" rx="4.6" ry="5.2" fill="#fff"/><ellipse cx="57" cy="37" rx="4.6" ry="5.2" fill="#fff"/>' +
+      '<g class="pupils"><circle cx="43" cy="37.5" r="2.7" fill="#2b1d0e"/><circle cx="57" cy="37.5" r="2.7" fill="#2b1d0e"/>' +
+      '<circle cx="44" cy="36.4" r=".9" fill="#fff"/><circle cx="58" cy="36.4" r=".9" fill="#fff"/></g></g>' +
+      '<circle cx="37" cy="45" r="3.2" fill="#ff6b8b" opacity=".55"/><circle cx="63" cy="45" r="3.2" fill="#ff6b8b" opacity=".55"/>' +
+      '<path class="mouth" d="M43 46 Q50 53 57 46" stroke="#5a2d0c" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g></svg>';
+  }
   function isDay(s) { var h = local(s.start).getHours(); return h >= 5 && h < 15; }
   function pill(s) {
     var a = local(s.start), b = local(s.end);
     var day = isDay(s);
-    return '<span class="pill' + (day ? '' : ' night') + '" style="--c:' + color(s.name) + ';--dl:' + (Math.random() * 6).toFixed(1) + 's"><span class="av emo">' + cute(s.name) + '</span>' +
+    return '<span class="pill' + (day ? '' : ' night') + '" style="--c:' + color(s.name) + ';--dl:' + (Math.random() * 6).toFixed(1) + 's"><span class="av emo fa">' + flower(s.name) + '</span>' +
       '<span class="tx"><span class="nm">' + esc(s.name) + '</span><small><span class="ic ' + (day ? 'sun">☀️' : 'moon">🌙') + '</span> ' + t(a) + ' – ' + t(b) + '</small></span></span>';
   }
 
