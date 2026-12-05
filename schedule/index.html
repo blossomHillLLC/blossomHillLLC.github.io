@@ -421,49 +421,39 @@
 </script>
 <script>
 /* Quote of the day: data/quote.json is saved every morning by the website's daily update
-   (from ZenQuotes, the free quote service). If that is missing or old, a quote from this list is used. */
+   from the "Daily Quotes" tab of the Food List Google Sheet. If that is missing or old, a quote from this list is used. */
 (function () {
   var LIST = [
-    ["Keep your face always toward the sunshine, and shadows will fall behind you.", "Walt Whitman"],
-    ["Happiness is not something ready made. It comes from your own actions.", "Dalai Lama"],
-    ["Every day may not be good, but there is something good in every day.", "Alice Morse Earle"],
-    ["The best way to cheer yourself is to try to cheer someone else up.", "Mark Twain"],
-    ["A smile is the light in the window of your face.", "Proverb"],
-    ["Wherever you go, no matter what the weather, always bring your own sunshine.", "Anthony J. D'Angelo"],
-    ["It is never too late to be what you might have been.", "George Eliot"],
-    ["Kindness is a language which the deaf can hear and the blind can see.", "Mark Twain"],
-    ["Do what you can, with what you have, where you are.", "Theodore Roosevelt"],
-    ["The secret of getting ahead is getting started.", "Mark Twain"],
-    ["Act as if what you do makes a difference. It does.", "William James"],
-    ["In the middle of every difficulty lies opportunity.", "Albert Einstein"],
-    ["Little by little, one travels far.", "J.R.R. Tolkien"],
-    ["What we do for ourselves dies with us. What we do for others remains.", "Albert Pike"],
-    ["A friend is someone who knows all about you and still loves you.", "Elbert Hubbard"],
-    ["Laughter is the shortest distance between two people.", "Victor Borge"],
-    ["Start where you are. Use what you have. Do what you can.", "Arthur Ashe"],
-    ["The earth has music for those who listen.", "George Santayana"],
-    ["Patience is bitter, but its fruit is sweet.", "Aristotle"],
-    ["Be the reason someone smiles today.", "Proverb"],
-    ["Adopt the pace of nature: her secret is patience.", "Ralph Waldo Emerson"],
-    ["No act of kindness, no matter how small, is ever wasted.", "Aesop"],
-    ["The more you praise and celebrate your life, the more there is to celebrate.", "Oprah Winfrey"],
-    ["One kind word can warm three winter months.", "Japanese proverb"],
-    ["Nothing is impossible. The word itself says I'm possible!", "Audrey Hepburn"],
-    ["Fall seven times, stand up eight.", "Japanese proverb"],
-    ["Each morning we are born again. What we do today matters most.", "Buddha"],
-    ["You are never too old to set another goal or to dream a new dream.", "C.S. Lewis"],
-    ["The best is yet to come.", "Robert Browning"],
-    ["Today is a good day to have a good day.", "Proverb"],
-    ["Good friends, good food and a good laugh make a good day.", "Proverb"],
-    ["Where flowers bloom, so does hope.", "Lady Bird Johnson"],
-    ["It does not matter how slowly you go as long as you do not stop.", "Confucius"],
-    ["The only way to have a friend is to be one.", "Ralph Waldo Emerson"],
-    ["A good laugh and a long sleep are the best cures.", "Irish proverb"],
-    ["We rise by lifting others.", "Robert Ingersoll"],
-    ["Courage doesn't always roar. Sometimes it's the quiet voice saying 'I will try again tomorrow.'", "Mary Anne Radmacher"],
-    ["Life is like riding a bicycle. To keep your balance, you must keep moving.", "Albert Einstein"],
-    ["Small steps every day add up to big results.", "Proverb"],
-    ["Be kind whenever possible. It is always possible.", "Dalai Lama"]
+    ["Today's forecast: 100% chance of awesome. ☀️", ""],
+    ["You're one in a melon! 🍉", ""],
+    ["Why don't eggs tell jokes? They'd crack each other up. 🥚", ""],
+    ["Be a pineapple: stand tall, wear a crown, and be sweet on the inside. 🍍", ""],
+    ["What do you call a sleeping bull? A bulldozer. 🐂", ""],
+    ["Hugs are like boomerangs. You get them right back. 🤗", ""],
+    ["Why did the scarecrow win an award? He was outstanding in his field. 🌾", ""],
+    ["What do you call a bear with no teeth? A gummy bear. 🐻", ""],
+    ["Don't worry, be hoppy. 🐰", ""],
+    ["Why did the banana go to the doctor? It wasn't peeling well. 🍌", ""],
+    ["Friends are the sprinkles on the cupcake of life. 🧁", ""],
+    ["You are tea-riffic! 🍵", ""],
+    ["What do you call a sleeping dinosaur? A dino-snore. 🦖", ""],
+    ["Why did the bicycle fall over? It was two-tired. 🚲", ""],
+    ["What do you call cheese that isn't yours? Nacho cheese. 🧀", ""],
+    ["What's orange and sounds like a parrot? A carrot. 🥕", ""],
+    ["Be like a cat: nap often, stretch a lot, and expect breakfast on time. 🐱", ""],
+    ["What did the ocean say to the beach? Nothing, it just waved. 🌊", ""],
+    ["Bloom where you are planted. 🌷", ""],
+    ["How does a penguin build its house? Igloos it together. 🐧", ""],
+    ["Owl always be your friend. 🦉", ""],
+    ["What did the big flower say to the little flower? Hi, bud! 🌸", ""],
+    ["Why are fish so smart? They live in schools. 🐠", ""],
+    ["What do you call a fake noodle? An impasta. 🍝", ""],
+    ["What's a cat's favorite color? Purr-ple! 💜", ""],
+    ["How do you make an octopus laugh? With ten-tickles. 🐙", ""],
+    ["What do you call a happy cowboy? A jolly rancher. 🤠", ""],
+    ["You're doing grape! 🍇", ""],
+    ["Why do birds fly south for the winter? It's too far to walk. 🐦", ""],
+    ["Stressed spelled backwards is desserts. 🍨", ""]
   ];
   function mn() { var s = new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }); return new Date(s); }
   function key(d) { return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -471,7 +461,7 @@
   function show(q, a, src) {
     box.innerHTML = '';
     var t = document.createElement('q'); t.textContent = q; box.appendChild(t);
-    var s = document.createElement('small'); s.textContent = '— ' + a + (src ? ' · via ' + src : ''); box.appendChild(s);
+    if (a) { var s = document.createElement('small'); s.textContent = '— ' + a; box.appendChild(s); }
     fit();
   }
   /* Shrink the quote until it fits. It must never make the purple bar taller, because the page

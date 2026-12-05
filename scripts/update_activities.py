@@ -253,7 +253,7 @@ def main():
 
 # ---------- Quote of the day for the TV pages (ZenQuotes, free, no key) ----------
 QUOTE_OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "quote.json")
-# Skip quotes that are too long for the screen or not right for residents.
+# Skip jokes from the backup service that are not right for residents.
 QUOTE_SKIP = re.compile(r"\b(death|die|dies|dying|dead|kill|suicide|war|wars|hate|sex|sexual|drunk|alcohol|wine|beer|devil|hell|damn|god|lord|church|jesus|prayer|pray|money|rich)\b", re.I)
 
 
@@ -262,24 +262,52 @@ def good_quote(q):
     return 15 <= len(text) <= 130 and who and not QUOTE_SKIP.search(text) and "zenquotes" not in text.lower()
 
 
+# Funny and cute quotes come from the "Daily Quotes" tab of the Blossom Hill Food List Google Sheet.
+# One quote a day, in order, looping back to the top. Edit the tab to change them.
+QUOTE_SHEET = ("https://docs.google.com/spreadsheets/d/1DzKVlgEdbtCy7Mrcm4Ry5LBg_DT5xQniauqo6dBkFEM"
+               "/gviz/tq?tqx=out:csv&headers=1&sheet=Daily%20Quotes")
+# Backup if the Sheet can't be read: a free service of clean dad jokes.
+JOKE_API = "https://icanhazdadjoke.com/"
+
+
+def sheet_quote(day_number):
+    import csv
+    import io
+    rows = list(csv.reader(io.StringIO(get(QUOTE_SHEET))))
+    quotes = [(r[0].strip(), (r[1] if len(r) > 1 else "").strip()) for r in rows[1:] if r and r[0].strip()]
+    quotes = [q for q in quotes if len(q[0]) <= 160]
+    if not quotes:
+        raise ValueError("no quotes in the Daily Quotes tab")
+    return quotes[day_number % len(quotes)]
+
+
+def joke_quote():
+    req = urllib.request.Request(JOKE_API, headers={"User-Agent": UA, "Accept": "application/json"})
+    for _ in range(5):
+        with urllib.request.urlopen(req, timeout=30) as r:
+            text = (json.loads(r.read().decode("utf-8")).get("joke") or "").strip()
+        if 15 <= len(text) <= 130 and not QUOTE_SKIP.search(text):
+            return text, ""
+    raise ValueError("no short, clean joke found")
+
+
 def save_quote():
-    today = datetime.now(TZ).date().isoformat()
+    now = datetime.now(TZ)
+    today = now.date().isoformat()
+    day_number = (now.date() - datetime(2026, 1, 1).date()).days
     pick = None
-    for url in ("https://zenquotes.io/api/today", "https://zenquotes.io/api/quotes"):
+    for name, fn in (("Daily Quotes sheet", lambda: sheet_quote(day_number)), ("joke service", joke_quote)):
         try:
-            data = json.loads(get(url))
-        except Exception as exc:
-            print(f"Quote: {url} failed: {exc}", file=sys.stderr)
-            continue
-        pick = next((q for q in data if isinstance(q, dict) and good_quote(q)), None)
-        if pick:
+            pick = fn()
             break
+        except Exception as exc:
+            print(f"Quote: {name} failed: {exc}", file=sys.stderr)
     if not pick:
         print("Quote: none found today; the TV pages use their own list.", file=sys.stderr)
         return
     with open(QUOTE_OUT, "w", encoding="utf-8") as f:
-        json.dump({"date": today, "q": pick["q"].strip(), "a": pick["a"].strip(), "source": "ZenQuotes"}, f, ensure_ascii=False, indent=1)
-    print(f"Quote: saved \"{pick['q'].strip()}\" - {pick['a'].strip()}")
+        json.dump({"date": today, "q": pick[0], "a": pick[1], "source": ""}, f, ensure_ascii=False, indent=1)
+    print(f"Quote: saved \"{pick[0]}\" {('- ' + pick[1]) if pick[1] else ''}")
 
 
 if __name__ == "__main__":
