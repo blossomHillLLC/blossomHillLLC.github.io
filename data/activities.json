@@ -1,33 +1,7 @@
 {
- "updated": "2026-12-04T11:56-06:00",
+ "updated": "2026-12-05T11:56-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "On Our Quilt Time at Cottage Grove Service Center",
-   "date": "2026-12-04",
-   "start": "10:00 AM",
-   "end": "2:00 PM",
-   "allDay": false,
-   "place": "Cottage Grove Service Center",
-   "town": "Cottage Grove",
-   "category": "Crafts and Hobbies",
-   "desc": "Are you working on a quilting project? Meet fellow quilters from 10 a.m. to 2 p.m. every Friday at Cottage Grove Service Center, 13000 Ravine Parkway…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Family Art Cart",
-   "date": "2026-12-04",
-   "start": "3:00 PM",
-   "end": "4:30 PM",
-   "allDay": false,
-   "place": "R.H. Stafford Library",
-   "town": "Woodbury",
-   "category": "Crafts and Hobbies",
-   "desc": "Drop by R.H. Stafford Library in Woodbury on Friday afternoons to create something with our Art Cart. Each week features a different craft to…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "500 Cards",
    "date": "2026-12-05",
@@ -573,6 +547,19 @@
    "desc": "Join us for a three-mile hike around Eagle Point Lake, taking in the winter landscape, crisp night air, and moonlit trails. Meet at the Eagle Point…",
    "source": "Washington County",
    "cost": ""
+  },
+  {
+   "title": "500 Cards",
+   "date": "2026-12-26",
+   "start": "10:30 AM",
+   "end": "1:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Games and Gaming",
+   "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
+   "source": "Washington County Library",
+   "cost": "free"
   }
  ]
 }
