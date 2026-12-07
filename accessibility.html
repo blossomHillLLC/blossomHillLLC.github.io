@@ -227,18 +227,62 @@
     <div class="pt-4"></div>
 
 
+    <!-- Light touches of color for this page (added Dec 7) -->
+    <style>
+        .ac-pill { display: inline-block; background: #f6e9ff; color: #9529D1; font-weight: 700; border-radius: 50px;
+            padding: .4rem 1.1rem; font-size: .95rem; margin-bottom: 1rem; }
+        .ac-heading { position: relative; padding-bottom: .75rem; }
+        .ac-heading::after { content: ""; position: absolute; left: 0; bottom: 0; width: 90px; height: 5px; border-radius: 5px;
+            background: linear-gradient(90deg, #9529D1, #FB9F38); }
+        .ac-list { list-style: none; padding-left: 0; }
+        .ac-list li { position: relative; padding: .55rem .75rem .55rem 3rem; margin-bottom: .5rem; border-radius: 12px;
+            transition: background .2s; }
+        .ac-list li:hover { background: #fbf4ff; }
+        .ac-list li::before { content: "\2713"; position: absolute; left: .6rem; top: .55rem; width: 1.75rem; height: 1.75rem;
+            border-radius: 50%; background: linear-gradient(135deg, #9529D1, #c86dd7); color: #fff; font-weight: 700;
+            display: flex; align-items: center; justify-content: center; font-size: .95rem; }
+        .ac-badges { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; margin: 0 0 1rem; }
+        .ac-badge { background: #fff; border: 1px solid #ead2fb; border-radius: 50px; padding: .55rem 1.1rem; font-weight: 600;
+            color: #3A0017; box-shadow: 0 3px 12px rgba(149,41,209,.08); }
+        .ac-badge span { margin-right: .35rem; }
+        .ac-frame { position: relative; }
+        .ac-frame::before { content: ""; position: absolute; inset: 18px -14px -14px 18px; border-radius: 18px;
+            background: linear-gradient(135deg, #f3dcff, #ffe6cc); z-index: 0; }
+        .ac-frame .carousel { position: relative; z-index: 1; border-radius: 14px; overflow: hidden; box-shadow: 0 10px 28px rgba(0,0,0,.15); }
+        .ac-symbol { display: inline-block; padding: 2rem; border-radius: 50%;
+            background: radial-gradient(circle, #fbefff 0%, #fbefff 55%, rgba(251,239,255,0) 72%); }
+        .ac-symbol img { animation: acFloat 5s ease-in-out infinite; }
+        @keyframes acFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        .ac-soft { background: #fff; border-radius: 20px; padding: 2rem; box-shadow: 0 6px 24px rgba(149,41,209,.10);
+            border-top: 5px solid #9529D1; max-width: 820px; margin: 0 auto; }
+        .ac-cta { background: linear-gradient(135deg, #f6e9ff, #fff4e6); border-radius: 20px; padding: 2rem; text-align: center;
+            max-width: 820px; margin: 3rem auto 0; }
+        @media (prefers-reduced-motion: reduce) { .ac-symbol img { animation: none; } }
+    </style>
+
+    <!-- Quick facts -->
+    <div class="container mt-4">
+        <div class="ac-badges">
+            <div class="ac-badge"><span>♿</span>Wheelchair accessible, inside &amp; out</div>
+            <div class="ac-badge"><span>🚿</span>Roll-in shower &amp; grab bars</div>
+            <div class="ac-badge"><span>📏</span>41.5" wide kitchen walkways</div>
+            <div class="ac-badge"><span>🛏️</span>Bariatric-friendly</div>
+        </div>
+    </div>
+
     <!-- Accessibility Start -->
     <div class="container my-5 overflow-hidden">
         <div class="row g-5">
             <div class="col-lg-6">
-                <h2 class="text-dark mb-4">Accessible Living at Blossom Hill: Bariatric & Wheelchair-Accessible Care in Minnesota</h2>
+                <span class="ac-pill">Accessibility &amp; Inclusive Care</span>
+                <h2 class="text-dark mb-4 ac-heading">Accessible Living at Blossom Hill: Bariatric & Wheelchair-Accessible Care in Minnesota</h2>
                 <p class="mb-3">
                     At Blossom Hill, we are dedicated to providing <strong>bariatric assisted living in Minnesota</strong>, ensuring that residents of all abilities have access to comfortable, inclusive, and high-quality care. Our facility is designed with accessibility in mind, specifically for those who require <strong>wheelchair-accessible care</strong> or bariatric accommodations.
                 </p>
                 <p class="mb-3">
                     Our specialized accommodations for bariatric and wheelchair residents include:
                 </p>
-                <ul class="mb-4">
+                <ul class="mb-4 ac-list">
                     <li>Wide hallways and doorways designed for easy wheelchair navigation, perfect for a <strong>wheelchair-accessible care facility</strong>.</li>
                     <li>Ramps and lifts throughout the facility, ensuring smooth mobility for all residents, including those in wheelchairs.</li>
                     <li>Bariatric-friendly furniture, such as beds, chairs, and bathroom fixtures, providing the necessary support for bariatric residents.</li>
@@ -251,6 +295,7 @@
             </div>
             <div class="col-lg-6">
                 <!-- Image Slideshow Start -->
+                <div class="ac-frame">
                 <div id="accessibilityCarousel" class="carousel slide" data-bs-ride="carousel" aria-label="Accessibility feature images carousel">
                     <div class="carousel-inner">
                         <div class="carousel-item active">
@@ -284,6 +329,7 @@
                         <span class="visually-hidden">Next</span>
                     </button>
                 </div>
+                </div>
                 <!-- Image Slideshow End -->
             </div>
         </div>
@@ -291,11 +337,13 @@
     <!-- Accessibility End-->
 
     <!-- Accessibility symbol -->
-    <div class="container" style="padding-top: 100px; padding-bottom: 100px; margin-top: 100px;">
+    <div class="container" style="padding-top: 60px; padding-bottom: 40px; margin-top: 40px;">
         <div class="d-flex justify-content-center">
             <div class="text-center">
+                <div class="ac-symbol">
                 <img src="img/6765_Buckingham/ADA/ADA_Logo-382.webp" alt="Wheelchair accessibility symbol with Blossom Hill flower petals" style="max-width: 500px; height: auto;" class="img-fluid" loading="lazy" decoding="async" srcset="img/6765_Buckingham/ADA/ADA_Logo-382.webp 382w" width="382" height="396">
-                <p class="mt-2 text-muted">Blossom Hill is a wheelchair-accessible home, inside and out.</p>
+                </div>
+                <p class="mt-2 fs-5 fw-medium text-primary">Blossom Hill is a wheelchair-accessible home, inside and out.</p>
             </div>
         </div>
     </div>
@@ -365,7 +413,7 @@
     <!-- Lifeway Logo with Link -->
     <div class="container mt-4">
         <div class="d-flex justify-content-center">
-            <div class="text-center">
+            <div class="text-center ac-soft">
                 <a href="https://www.lifewaymobility.com" target="_blank" rel="noopener" aria-label="Visit the Lifeway Mobility website">
                     <img src="img/6765_Buckingham/ADA/Lifeway-Mobility-1000.webp" alt="Lifeway Mobility logo" style="max-width: 500px; height: auto;" class="img-fluid" loading="lazy" decoding="async" srcset="img/6765_Buckingham/ADA/Lifeway-Mobility-500.webp 500w, img/6765_Buckingham/ADA/Lifeway-Mobility-1000.webp 1000w" sizes="(max-width: 767px) 100vw, (max-width: 991px) 500px, 500px" width="1188" height="395">
                 </a>
@@ -373,6 +421,12 @@
                     Our wheelchair ramp was professionally designed and installed by Lifeway Mobility, ensuring <strong>safe, reliable, and fully accessible entry</strong> for all residents. Every aspect of the ramp meets industry standards for durability and ease of use, providing residents with confidence and independence as they enter and exit the facility. Our collaboration with Lifeway reflects our commitment to <strong>high-quality accessibility solutions</strong> and creating an environment where every resident feels safe, supported, and empowered in their daily activities.
                 </p>
             </div>
+        </div>
+        <div class="ac-cta">
+            <h2 class="h3 mb-2">See Our Accessible Home in Person</h2>
+            <p class="mb-3">Bring your wheelchair or walker and try it out. We're happy to show you around.</p>
+            <a href="contact.html" class="btn btn-primary rounded-pill px-4 py-2 me-2 mb-2">Schedule a Tour</a>
+            <a href="tel:+17632859666" class="btn btn-light rounded-pill px-4 py-2 mb-2">Call 763-285-9666</a>
         </div>
     </div>
 
