@@ -988,3 +988,27 @@ a.yt-play span { position: relative; }
 .nb-home span{display:block;width:34px;height:34px;background:#9529d1;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 2px 6px rgba(0,0,0,.35)}
 .nb-home span::after{content:"";position:absolute;left:9px;top:9px;width:10px;height:10px;border-radius:50%;background:#fff}
 @media (max-width:991px){.nb-map{height:380px}}
+
+
+/* "Review us on Google" box under the Care Providers logo (home and About pages) */
+.bh-greview {
+    background: #fff; border-radius: 16px; box-shadow: 0 4px 18px rgba(0,0,0,.08);
+    max-width: 320px; margin: 2rem auto 0; padding: 1.5rem 1.25rem; text-align: center;
+}
+.bh-greview p { margin: 0; }
+.bh-greview-top { text-transform: uppercase; letter-spacing: 3px; color: #5f6368; font-size: .95rem; }
+.bh-greview-word { font-family: Arial, Helvetica, sans-serif; font-size: 2.6rem; font-weight: 700; color: #3c4043; line-height: 1.2; }
+.bh-greview-stars { font-size: 1.8rem; letter-spacing: 4px; line-height: 1.2; margin-bottom: 1rem !important; }
+.bh-greview-btn {
+    display: inline-block; padding: .7rem 1.6rem; border-radius: 50px; font-weight: 700; font-size: 1.1rem;
+    color: #3c4043; text-decoration: none;
+    border: 3px solid transparent;
+    background: linear-gradient(#fff, #fff) padding-box,
+                linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853) border-box;
+    transition: all .2s ease;
+}
+.bh-greview-btn:hover, .bh-greview-btn:focus {
+    color: #fff;
+    background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853) padding-box,
+                linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853) border-box;
+}
