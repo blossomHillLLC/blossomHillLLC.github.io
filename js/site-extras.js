@@ -127,6 +127,42 @@
     document.querySelectorAll('form input[type="tel"], form input[name="phone"]').forEach(function (i) { guard(i, phoneProblem); });
     document.querySelectorAll('form input[type="email"], form input[name="email"]').forEach(function (i) { guard(i, emailProblem); });
 
+    /* (Added Dec 7) "Review Us on Google" buttons.
+       To send people straight to Google's "write a review" box: in your Google Business Profile,
+       click "Ask for reviews", copy the link, and paste it between the quotes on the next line. */
+    var REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=Blossom+Hill+LLC+6765+Buckingham+Rd+Woodbury+MN+55125";
+    var STARS = '<span style="color:#f5a623; letter-spacing:2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>';
+    function reviewClick() { track("review_click", { page: location.pathname }); }
+
+    /* 1. every existing "Review Us on Google" and "Write a review" link uses the review link */
+    document.querySelectorAll("a").forEach(function (a) {
+        var t = (a.textContent || "").trim();
+        if (t === "Review Us on Google" || t === "Write a review") {
+            a.href = REVIEW_URL;
+            a.addEventListener("click", reviewClick);
+        }
+        /* home page: make "Write a review" the big, colorful button */
+        if (t === "Write a review") {
+            a.className = "btn btn-primary rounded-pill px-4 py-2";
+            a.innerHTML = "&#9733; Write a review";
+        }
+        if (t === "Read our Google reviews") a.className = "btn btn-light rounded-pill px-4 py-2";
+    });
+
+    /* 2. a "Review Us on Google" button in the footer of every page, under "Book a Tour" */
+    var tourBtn = document.querySelector('.footer a.btn-lg[href="contact.html"]');
+    if (tourBtn && !document.querySelector(".bh-review-btn")) {
+        var wrap = document.createElement("div");
+        wrap.className = "mt-3";
+        var b = document.createElement("a");
+        b.href = REVIEW_URL; b.target = "_blank"; b.rel = "noopener";
+        b.className = "btn btn-light btn-lg bh-review-btn";
+        b.innerHTML = STARS + "<br>Review Us on Google";
+        b.addEventListener("click", reviewClick);
+        wrap.appendChild(b);
+        tourBtn.insertAdjacentElement("afterend", wrap);
+    }
+
     /* Previewing the page from a file on your computer (not the real website)? YouTube refuses to
        play there (Error 153), so show a picture that opens the video on YouTube instead. */
     if (location.protocol === "file:") {
