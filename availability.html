@@ -227,28 +227,141 @@
 
     <main>
 
-    <!-- Simple Availability Banner Start -->
-    <div class="container-xxl text-center" style="padding-top: 20rem; padding-bottom: 15rem;">
-    <div class="container">
-        <h1 class="display-5 fw-bold text-primary mb-3">We Currently Have 2 Openings Available!</h1>
-        <!-- When the number of openings changes, update the line above AND the date below. -->
-        <p class="text-muted mb-3">Updated November 27, 2026</p>
-        <p class="lead mb-2">
-        Blossom Hill Assisted Living in Woodbury, MN is now welcoming new residents and referrals.
-        </p>
-        <p class="mb-4">
-        We accept waiver services such as CADI and BI, and private pay.
-        Contact us today to learn more or schedule a tour.
-        </p>
-        <a href="contact.html" class="btn btn-primary btn-lg mt-3 me-2">
-        Schedule a Tour
-        </a>
-        <a href="tel:+17632859666" class="btn btn-outline-primary btn-lg mt-3">
-        Call 763-285-9666
-        </a>
-    </div>
-    </div>
-    <!-- Simple Availability Banner End -->
+    <!-- Availability Page Start (redesigned Dec 7) -->
+    <style>
+        .av-hero { position: relative; overflow: hidden; color: #fff; text-align: center;
+            background: linear-gradient(135deg, #6a1b9a 0%, #9529D1 50%, #c86dd7 100%);
+            border-radius: 0 0 48px 48px; padding: 5rem 1rem 6rem; }
+        .av-hero::before, .av-hero::after { content: ""; position: absolute; border-radius: 50%;
+            background: rgba(255,255,255,.10); }
+        .av-hero::before { width: 420px; height: 420px; top: -160px; left: -120px; }
+        .av-hero::after { width: 320px; height: 320px; bottom: -140px; right: -80px; background: rgba(251,159,56,.25); }
+        .av-hero .container { position: relative; z-index: 1; }
+        .av-petal { position: absolute; font-size: 2rem; opacity: .85; animation: avFloat 6s ease-in-out infinite; z-index: 0; }
+        @keyframes avFloat { 0%,100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-18px) rotate(12deg); } }
+        .av-pill { display: inline-flex; align-items: center; gap: .6rem; background: #fff; color: #6a1b9a;
+            font-weight: 700; border-radius: 50px; padding: .5rem 1.25rem; box-shadow: 0 6px 20px rgba(0,0,0,.15); }
+        .av-dot { width: 12px; height: 12px; border-radius: 50%; background: #34c759; animation: avPulse 1.6s infinite; }
+        @keyframes avPulse { 0% { box-shadow: 0 0 0 0 rgba(52,199,89,.7); } 70% { box-shadow: 0 0 0 12px rgba(52,199,89,0); } 100% { box-shadow: 0 0 0 0 rgba(52,199,89,0); } }
+        .av-title { color: #fff; font-family: "Playfair Display", serif; font-weight: 900;
+            font-size: clamp(2.2rem, 6vw, 4.2rem); line-height: 1.15; margin: 1.5rem 0 .5rem; text-shadow: 0 3px 12px rgba(0,0,0,.2); }
+        .av-num { display: inline-block; background: #FB9F38; color: #fff; border-radius: 22px; padding: 0 .35em;
+            margin: 0 .1em; box-shadow: 0 8px 24px rgba(251,159,56,.5); animation: avPop 2.5s ease-in-out infinite; }
+        @keyframes avPop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+        .av-updated { color: rgba(255,255,255,.85); font-size: .95rem; }
+        .av-lead { font-size: 1.3rem; max-width: 720px; margin: 1rem auto 2rem; color: #fff; }
+        .av-btn { display: inline-block; font-weight: 700; font-size: 1.15rem; border-radius: 50px;
+            padding: .9rem 2rem; margin: .4rem; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+        .av-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.2); }
+        .av-btn-white { background: #fff; color: #6a1b9a; }
+        .av-btn-orange { background: #FB9F38; color: #fff; }
+        .av-btn-ghost { border: 2px solid #fff; color: #fff; }
+        .av-btn-ghost:hover { background: #fff; color: #6a1b9a; }
+        .av-section { padding: 4.5rem 0 1rem; }
+        .av-kicker { color: #9529D1; font-style: italic; font-weight: 600; font-size: 1.2rem; margin-bottom: .25rem; }
+        .av-card { background: #fff; border-radius: 20px; padding: 2rem 1.5rem; height: 100%; text-align: center;
+            box-shadow: 0 6px 24px rgba(149,41,209,.12); border-top: 6px solid #9529D1; transition: transform .25s; }
+        .av-card:hover { transform: translateY(-6px); }
+        .av-card .av-emoji { font-size: 2.8rem; display: block; margin-bottom: .75rem; }
+        .av-card h3 { font-size: 1.3rem; margin-bottom: .5rem; }
+        .av-card p { margin: 0; }
+        .av-c2 { border-top-color: #FB9F38; } .av-c3 { border-top-color: #34A853; } .av-c4 { border-top-color: #4285F4; }
+        .av-c5 { border-top-color: #e64980; } .av-c6 { border-top-color: #6a1b9a; }
+        .av-photo { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 26px rgba(0,0,0,.15); }
+        .av-photo img { width: 100%; height: 260px; object-fit: cover; display: block; transition: transform .4s; }
+        .av-photo:hover img { transform: scale(1.06); }
+        .av-photo span { position: absolute; left: 12px; bottom: 12px; background: rgba(255,255,255,.92); color: #6a1b9a;
+            font-weight: 700; border-radius: 50px; padding: .35rem .9rem; }
+        .av-step { text-align: center; }
+        .av-step-num { width: 70px; height: 70px; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center;
+            justify-content: center; font-size: 1.8rem; font-weight: 900; color: #fff;
+            background: linear-gradient(135deg, #9529D1, #FB9F38); box-shadow: 0 8px 20px rgba(149,41,209,.3); }
+        .av-cta { background: linear-gradient(135deg, #fdf3ff, #fff4e6); border: 2px dashed #e3b8f7; border-radius: 28px;
+            padding: 3rem 1.5rem; text-align: center; }
+        @media (prefers-reduced-motion: reduce) { .av-petal, .av-dot, .av-num { animation: none; } }
+    </style>
+
+    <!-- Big purple banner. When the number of openings changes, update the number in the
+         orange box below (the "2") AND the "Updated" date under it. -->
+    <section class="av-hero">
+        <span class="av-petal" style="top:12%; left:8%;">🌸</span>
+        <span class="av-petal" style="top:20%; right:10%; animation-delay:1.5s;">🌷</span>
+        <span class="av-petal" style="bottom:18%; left:14%; animation-delay:3s;">🌼</span>
+        <span class="av-petal" style="bottom:12%; right:16%; animation-delay:.8s;">🌸</span>
+        <div class="container">
+            <span class="av-pill"><span class="av-dot"></span> Now Welcoming New Residents</span>
+            <h1 class="av-title">We Currently Have <span class="av-num">2</span> Openings Available!</h1>
+            <p class="av-updated">Updated November 27, 2026</p>
+            <p class="av-lead">A small, warm home in Woodbury, MN with 24-hour care. Beds fill quickly, so call or book a tour today.</p>
+            <a href="contact.html" class="av-btn av-btn-white">📅 Schedule a Tour</a>
+            <a href="tel:+17632859666" class="av-btn av-btn-orange">📞 Call 763-285-9666</a>
+            <a href="referrals.html" class="av-btn av-btn-ghost">Make a Referral</a>
+        </div>
+    </section>
+
+    <!-- Why families choose us -->
+    <section class="av-section">
+        <div class="container">
+            <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+                <p class="av-kicker">Why Families Choose Blossom Hill</p>
+                <h2 class="display-6">Big-Hearted Care in a Small Home</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4"><div class="av-card"><span class="av-emoji">🏡</span><h3>Only 5 Residents</h3><p>A real home, not a big building. Everyone is known by name.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="av-card av-c2"><span class="av-emoji">🕰️</span><h3>24-Hour Care</h3><p>Caring staff day and night, with medication management and help with daily activities.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="av-card av-c3"><span class="av-emoji">💳</span><h3>CADI &amp; BI Waivers Accepted</h3><p>We accept CADI and Brain Injury waivers, and private pay.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="av-card av-c4"><span class="av-emoji">🧠</span><h3>Memory Care Support</h3><p>Safe, patient support for residents with memory loss or wandering, and two-person transfers.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="av-card av-c5"><span class="av-emoji">🍲</span><h3>Home-Cooked Meals</h3><p>Fresh meals made in our kitchen every day.</p></div></div>
+                <div class="col-md-6 col-lg-4"><div class="av-card av-c6"><span class="av-emoji">💜</span><h3>Visit Anytime</h3><p>Families are always welcome, and we drive residents to their appointments.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Peek inside -->
+    <section class="av-section">
+        <div class="container">
+            <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+                <p class="av-kicker">Take a Peek Inside</p>
+                <h2 class="display-6">Your New Home Is Waiting</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3"><div class="av-photo"><img src="img/6765_Buckingham/woodbury-assisted-living-bedroom-one-800.avif" alt="Bright bedroom at Blossom Hill with a large window" loading="lazy" decoding="async" width="800" height="532"><span>Bedrooms</span></div></div>
+                <div class="col-md-6 col-lg-3"><div class="av-photo"><img src="img/6765_Buckingham/woodbury-assisted-living-livingroom-view-01-800.avif" alt="Living room at Blossom Hill" loading="lazy" decoding="async" width="800" height="532"><span>Living Room</span></div></div>
+                <div class="col-md-6 col-lg-3"><div class="av-photo"><img src="img/6765_Buckingham/woodbury-assisted-living-kitchen-view-01-800.avif" alt="Kitchen at Blossom Hill" loading="lazy" decoding="async" width="800" height="532"><span>Kitchen</span></div></div>
+                <div class="col-md-6 col-lg-3"><div class="av-photo"><img src="img/6765_Buckingham/woodbury-assisted-living-backyard-800.avif" alt="Backyard at Blossom Hill" loading="lazy" decoding="async" width="800" height="532"><span>Backyard</span></div></div>
+            </div>
+            <p class="text-center mt-4"><a href="gallery.html" class="fw-bold text-primary">See more photos and our video tour &rarr;</a></p>
+        </div>
+    </section>
+
+    <!-- 3 steps -->
+    <section class="av-section">
+        <div class="container">
+            <div class="text-center mx-auto mb-5" style="max-width: 640px;">
+                <p class="av-kicker">Moving In Is Easy</p>
+                <h2 class="display-6">3 Simple Steps</h2>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 av-step"><div class="av-step-num">1</div><h3 class="h4">Call or Tour</h3><p>Call us or visit the home. We'll answer every question.</p></div>
+                <div class="col-md-4 av-step"><div class="av-step-num">2</div><h3 class="h4">Get to Know You</h3><p>We meet with you to learn about care needs, and help with the paperwork.</p></div>
+                <div class="col-md-4 av-step"><div class="av-step-num">3</div><h3 class="h4">Move In</h3><p>We welcome your loved one home and make the first days easy.</p></div>
+            </div>
+            <p class="text-center mt-3"><a href="moving-in.html" class="fw-bold text-primary">What to expect when moving in &rarr;</a></p>
+        </div>
+    </section>
+
+    <!-- Final call to action -->
+    <section class="av-section pb-5">
+        <div class="container">
+            <div class="av-cta">
+                <h2 class="display-6 mb-2">Don't Wait. Openings Go Fast!</h2>
+                <p class="fs-5 mb-4">Families and case managers: reach out today to save a spot.</p>
+                <a href="tel:+17632859666" class="av-btn av-btn-orange">📞 Call 763-285-9666</a>
+                <a href="contact.html" class="av-btn" style="background:#9529D1; color:#fff;">📅 Schedule a Tour</a>
+            </div>
+        </div>
+    </section>
+    <!-- Availability Page End -->
 
 
     <!-- Bed-by-bed grid (switched off). It can be switched back on later.
