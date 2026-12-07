@@ -130,7 +130,7 @@
     /* (Added Dec 7) "Review Us on Google" buttons.
        To send people straight to Google's "write a review" box: in your Google Business Profile,
        click "Ask for reviews", copy the link, and paste it between the quotes on the next line. */
-    var REVIEW_URL = "https://www.google.com/maps/search/?api=1&query=Blossom+Hill+LLC+6765+Buckingham+Rd+Woodbury+MN+55125";
+    var REVIEW_URL = "https://g.page/r/CWrqDN16vh83EBM/review";
     var STARS = '<span style="color:#f5a623; letter-spacing:2px;">&#9733;&#9733;&#9733;&#9733;&#9733;</span>';
     function reviewClick() { track("review_click", { page: location.pathname }); }
 
