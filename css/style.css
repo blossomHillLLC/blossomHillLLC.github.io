@@ -1012,3 +1012,22 @@ a.yt-play span { position: relative; }
     background: linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853) padding-box,
                 linear-gradient(90deg, #4285F4, #EA4335, #FBBC05, #34A853) border-box;
 }
+
+/* Animated logo (added Dec 7): each petal of the Blossom Hill flower sways gently on its own.
+   The petal pictures are in img/BlossomHill/logo-anim/. */
+.bh-logo { position: relative; display: block; width: 100%; aspect-ratio: 400 / 320; animation: bhBreathe 9s ease-in-out infinite; }
+.bh-logo .bh-petal { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 53.4% 1%; will-change: transform; transition: rotate .6s ease; }
+.bh-logo .bh-p-llc    { animation: bhSwayLLC 5.5s ease-in-out infinite; }
+.bh-logo .bh-p-left   { animation: bhSwayLeft 6.5s ease-in-out -1.2s infinite; }
+.bh-logo .bh-p-center { animation: bhSwayCenter 7.5s ease-in-out -2.6s infinite; }
+.bh-logo .bh-p-right  { animation: bhSwayRight 6s ease-in-out -3.8s infinite; }
+@keyframes bhSwayLLC    { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes bhSwayLeft   { 0%,100% { transform: rotate(1deg); }    50% { transform: rotate(-2.5deg); } }
+@keyframes bhSwayCenter { 0%,100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg); } }
+@keyframes bhSwayRight  { 0%,100% { transform: rotate(-1deg); }   50% { transform: rotate(2.5deg); } }
+@keyframes bhBreathe    { 0%,100% { transform: scale(1); } 50% { transform: scale(1.03); } }
+/* pointing at the logo opens the flower a little */
+.navbar-brand:hover .bh-p-left  { rotate: -4deg; }
+.navbar-brand:hover .bh-p-right { rotate: 4deg; }
+.navbar-brand:hover .bh-p-llc   { rotate: 3deg; }
+@media (prefers-reduced-motion: reduce) { .bh-logo, .bh-logo .bh-petal { animation: none; } }
