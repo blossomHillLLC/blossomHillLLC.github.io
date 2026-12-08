@@ -1,33 +1,7 @@
 {
- "updated": "2026-12-07T16:50-06:00",
+ "updated": "2026-12-08T15:20-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "Blazing Needles at Cottage Grove Service Center",
-   "date": "2026-12-08",
-   "start": "10:00 AM",
-   "end": "12:00 PM",
-   "allDay": false,
-   "place": "Cottage Grove Service Center",
-   "town": "Cottage Grove",
-   "category": "Crafts and Hobbies",
-   "desc": "Do you have a needlework project you are working on? Join fellow enthusiasts for camaraderie, inspiration, and ideas on Tuesday mornings from 10 a.m…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Memory Café hosted by FamilyMeans",
-   "date": "2026-12-08",
-   "start": "1:00 PM",
-   "end": "2:00 PM",
-   "allDay": false,
-   "place": "R.H. Stafford Library",
-   "town": "Woodbury",
-   "category": "Lifelong Learning",
-   "desc": "Memory Café is a welcoming gathering place for people experiencing memory loss, such as Alzheimer's disease and other forms of dementia, and for…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "Take and Make: Upcycled Bows",
    "date": "2026-12-09",
@@ -560,6 +534,32 @@
    "desc": "Do you have a project you are working on that uses needles — knitting, crocheting, embroidery? Join fellow enthusiasts at the Cottage Grove Service…",
    "source": "Washington County Library",
    "cost": "free"
+  },
+  {
+   "title": "Blazing Needles at Cottage Grove Service Center",
+   "date": "2026-12-29",
+   "start": "10:00 AM",
+   "end": "12:00 PM",
+   "allDay": false,
+   "place": "Cottage Grove Service Center",
+   "town": "Cottage Grove",
+   "category": "Crafts and Hobbies",
+   "desc": "Do you have a needlework project you are working on? Join fellow enthusiasts for camaraderie, inspiration, and ideas on Tuesday mornings from 10 a.m…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Winter Camp",
+   "date": "2026-12-29",
+   "start": "1:00 PM",
+   "end": "4:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Park Reserve > Nordic Center",
+   "town": "Washington County",
+   "category": "Community",
+   "desc": "",
+   "source": "Washington County",
+   "cost": ""
   }
  ]
 }
