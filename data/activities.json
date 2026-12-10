@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T15:20-06:00",
+ "updated": "2026-12-09T18:03-06:00",
  "problems": [],
  "events": [
   {
@@ -14,45 +14,6 @@
    "desc": "Create fun, simple gift bows using magazine pages! Instructions and magazine pages will be provided for the craft. Each bow uses 1-2 pages. Scissors…",
    "source": "Washington County Library",
    "cost": "free"
-  },
-  {
-   "title": "Park Grove Daytime Book Club at Cottage Grove Service Center",
-   "date": "2026-12-09",
-   "start": "1:00 PM",
-   "end": "2:30 PM",
-   "allDay": false,
-   "place": "Cottage Grove Service Center",
-   "town": "Cottage Grove",
-   "category": "Book Clubs",
-   "desc": "This month's selection is The Briar Club by Kate Quinn. Park Grove Library's Daytime Book Club meets on the second Wednesday of each month at 1 p.m…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "American Mah Jongg",
-   "date": "2026-12-09",
-   "start": "1:00 PM",
-   "end": "4:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Games and Gaming",
-   "desc": "Join us every Wednesday (except holidays) for American Mah Jongg at Lake Elmo Library in the Rosalie E. Wahl Room. This program is intended for…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Adult Cards",
-   "date": "2026-12-09",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "Discovery Center",
-   "town": "Oakdale",
-   "category": "Community",
-   "desc": "",
-   "source": "Oakdale",
-   "cost": ""
   },
   {
    "title": "Stitches & Giggles",
@@ -560,6 +521,45 @@
    "desc": "",
    "source": "Washington County",
    "cost": ""
+  },
+  {
+   "title": "American Mah Jongg",
+   "date": "2026-12-30",
+   "start": "1:00 PM",
+   "end": "4:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Games and Gaming",
+   "desc": "Join us every Wednesday (except holidays) for American Mah Jongg at Lake Elmo Library in the Rosalie E. Wahl Room. This program is intended for…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Adult Cards",
+   "date": "2026-12-30",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "allDay": false,
+   "place": "Discovery Center",
+   "town": "Oakdale",
+   "category": "Community",
+   "desc": "",
+   "source": "Oakdale",
+   "cost": ""
+  },
+  {
+   "title": "Stitches & Giggles",
+   "date": "2026-12-30",
+   "start": "5:00 PM",
+   "end": "7:00 PM",
+   "allDay": false,
+   "place": "Oakdale Library",
+   "town": "Oakdale",
+   "category": "Crafts and Hobbies",
+   "desc": "All ages and skill levels are welcome at this knitting, crocheting, and crafting group, which meets every Wednesday at Oakdale Library. Some supplies…",
+   "source": "Washington County Library",
+   "cost": "free"
   }
  ]
 }
