@@ -155,7 +155,7 @@
   },
   "2026-12-07": {
    "id": "1796267402057",
-   "sent": "2026-12-04T23:01:29.995Z",
+   "sent": "2026-12-10T03:32:16.816Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -280,6 +280,137 @@
       "Fish & Chips",
       "Coleslaw",
       "Apple Slices"
+     ]
+    ]
+   ]
+  },
+  "2026-12-14": {
+   "id": "1796873536921",
+   "sent": "2026-12-10T03:32:16.921Z",
+   "cats": [
+    "Breakfast",
+    "Lunch",
+    "Dinner"
+   ],
+   "servings": 4,
+   "days": [
+    [
+     [
+      "Egg & Beef Bacon Croissant with Hash Browns",
+      "Banana",
+      "Mixed Fruit Cup"
+     ],
+     [
+      "Tuna Salad Sandwich",
+      "Green Peas",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Beef Stew with Potatoes & Roll",
+      "Mixed Vegetables",
+      "Pineapple Cup"
+     ]
+    ],
+    [
+     [
+      "Waffles, Eggs & Chicken Sausage",
+      "Mixed Fruit Cup",
+      "Apple Slices"
+     ],
+     [
+      "Hamburger with Lettuce & Tomato",
+      "French Fries",
+      "Mixed Fruit Cup"
+     ],
+     [
+      "Baked Chicken with Brown Rice",
+      "Green Beans",
+      "Mandarin Orange Cup"
+     ]
+    ],
+    [
+     [
+      "Eggs in Tomato Sauce with Warm Tortillas",
+      "Mixed Berries",
+      "Pineapple Cup"
+     ],
+     [
+      "Turkey Veggie Wrap",
+      "Steamed Broccoli",
+      "Pear Cup"
+     ],
+     [
+      "Lemon Baked Fish & Roasted Potatoes",
+      "Steamed Broccoli",
+      "Mixed Fruit Cup"
+     ]
+    ],
+    [
+     [
+      "Cheese Omelet, Potatoes & Toast",
+      "Pineapple Cup",
+      "Cottage Cheese"
+     ],
+     [
+      "Salmon Cakes with Rice",
+      "Tomato Soup",
+      "Pineapple Cup"
+     ],
+     [
+      "Beef Hot Dogs & Baked Beans",
+      "Green Peas",
+      "Apple Slices"
+     ]
+    ],
+    [
+     [
+      "Blueberry Pancakes, Eggs & Turkey Sausage",
+      "Orange Slices",
+      "Orange Cup"
+     ],
+     [
+      "Beef Chili with Cornbread",
+      "Seasoned Corn",
+      "Orange Slices"
+     ],
+     [
+      "Chicken Pot Pie",
+      "Seasoned Corn",
+      "Peach Cup"
+     ]
+    ],
+    [
+     [
+      "Cheesy Scrambled Eggs, Hash Browns & Turkey Sausage",
+      "Apple Slices",
+      "Yogurt"
+     ],
+     [
+      "Chicken Rice Bowl",
+      "Vegetable Soup",
+      "Apple Slices"
+     ],
+     [
+      "Baked Salmon with Brown Rice",
+      "Peas & Carrots",
+      "Seasoned Corn"
+     ]
+    ],
+    [
+     [
+      "Scrambled Eggs, Turkey Sausage & Toast",
+      "Peach Cup",
+      "Pear Cup"
+     ],
+     [
+      "Fish Tacos with Spanish Rice",
+      "Carrot Sticks",
+      "Peach Cup"
+     ],
+     [
+      "Beef & Rice Bowl",
+      "Roasted Carrots",
+      "Orange Slices"
      ]
     ]
    ]
