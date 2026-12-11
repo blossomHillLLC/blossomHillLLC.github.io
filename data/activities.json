@@ -1,72 +1,7 @@
 {
- "updated": "2026-12-09T18:03-06:00",
+ "updated": "2026-12-10T20:35-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "Take and Make: Upcycled Bows",
-   "date": "2026-12-09",
-   "start": "",
-   "end": "",
-   "allDay": true,
-   "place": "Oakdale Library",
-   "town": "Oakdale",
-   "category": "Crafts and Hobbies",
-   "desc": "Create fun, simple gift bows using magazine pages! Instructions and magazine pages will be provided for the craft. Each bow uses 1-2 pages. Scissors…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Stitches & Giggles",
-   "date": "2026-12-09",
-   "start": "5:00 PM",
-   "end": "7:00 PM",
-   "allDay": false,
-   "place": "Oakdale Library",
-   "town": "Oakdale",
-   "category": "Crafts and Hobbies",
-   "desc": "All ages and skill levels are welcome at this knitting, crocheting, and crafting group, which meets every Wednesday at Oakdale Library. Some supplies…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Bridge Lessons",
-   "date": "2026-12-10",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Lifelong Learning",
-   "desc": "Join us at the Lake Elmo Library for Bridge Lessons! Marilyn, a Bridge instructor, will be teaching the card-game to beginners and intermediates…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Fiber Arts Club",
-   "date": "2026-12-10",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "R.H. Stafford Library",
-   "town": "Woodbury",
-   "category": "Crafts and Hobbies",
-   "desc": "Join the Fiber Arts Club for knitting, crocheting, embroidery, and more. Each month, we will focus on a different project. Supplies will be available…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Knitting Group",
-   "date": "2026-12-10",
-   "start": "6:00 PM",
-   "end": "8:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Crafts and Hobbies",
-   "desc": "Lake Elmo Library hosts a weekly knitting group every Thursday from 6 to 8 p.m. in the Rosalie E. Wahl Community Room. Bring your current project to…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "On Our Quilt Time at Cottage Grove Service Center",
    "date": "2026-12-11",
@@ -558,6 +493,19 @@
    "town": "Oakdale",
    "category": "Crafts and Hobbies",
    "desc": "All ages and skill levels are welcome at this knitting, crocheting, and crafting group, which meets every Wednesday at Oakdale Library. Some supplies…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Bridge Lessons",
+   "date": "2026-12-31",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Lifelong Learning",
+   "desc": "Join us at the Lake Elmo Library for Bridge Lessons! Marilyn, a Bridge instructor, will be teaching the card-game to beginners and intermediates…",
    "source": "Washington County Library",
    "cost": "free"
   }
