@@ -1,46 +1,7 @@
 {
- "updated": "2026-12-10T20:35-06:00",
+ "updated": "2026-12-11T20:26-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "On Our Quilt Time at Cottage Grove Service Center",
-   "date": "2026-12-11",
-   "start": "10:00 AM",
-   "end": "2:00 PM",
-   "allDay": false,
-   "place": "Cottage Grove Service Center",
-   "town": "Cottage Grove",
-   "category": "Crafts and Hobbies",
-   "desc": "Are you working on a quilting project? Meet fellow quilters from 10 a.m. to 2 p.m. every Friday at Cottage Grove Service Center, 13000 Ravine Parkway…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "R.H. Stafford Friday Morning Senior Book Club",
-   "date": "2026-12-11",
-   "start": "10:30 AM",
-   "end": "12:00 PM",
-   "allDay": false,
-   "place": "R.H. Stafford Library",
-   "town": "Woodbury",
-   "category": "Book Clubs",
-   "desc": "This December, the Friday Morning Senior Book Club we will have a holiday party and discuss titles for the upcoming year. The Friday Morning Senior…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Family Art Cart",
-   "date": "2026-12-11",
-   "start": "3:00 PM",
-   "end": "4:30 PM",
-   "allDay": false,
-   "place": "R.H. Stafford Library",
-   "town": "Woodbury",
-   "category": "Crafts and Hobbies",
-   "desc": "Drop by R.H. Stafford Library in Woodbury on Friday afternoons to create something with our Art Cart. Each week features a different craft to…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "Bird Hike at Pine Point Regional Park",
    "date": "2026-12-12",
