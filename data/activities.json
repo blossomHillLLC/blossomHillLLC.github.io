@@ -1,59 +1,7 @@
 {
- "updated": "2026-12-11T20:26-06:00",
+ "updated": "2026-12-12T19:09-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "Bird Hike at Pine Point Regional Park",
-   "date": "2026-12-12",
-   "start": "9:00 AM",
-   "end": "10:30 AM",
-   "allDay": false,
-   "place": "Pine Point Regional Park",
-   "town": "Washington County",
-   "category": "Community",
-   "desc": "Meet at Trailhead Kiosk.",
-   "source": "Washington County",
-   "cost": ""
-  },
-  {
-   "title": "Indoor Market",
-   "date": "2026-12-12",
-   "start": "9:00 AM",
-   "end": "1:00 PM",
-   "allDay": false,
-   "place": "Discovery Center",
-   "town": "Oakdale",
-   "category": "Community",
-   "desc": "",
-   "source": "Oakdale",
-   "cost": ""
-  },
-  {
-   "title": "500 Cards",
-   "date": "2026-12-12",
-   "start": "10:30 AM",
-   "end": "1:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Games and Gaming",
-   "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Holiday Game Days",
-   "date": "2026-12-12",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "Historic Courthouse",
-   "town": "Washington County",
-   "category": "Community",
-   "desc": "",
-   "source": "Washington County",
-   "cost": ""
-  },
   {
    "title": "Meditation Monday",
    "date": "2026-12-14",
@@ -469,6 +417,32 @@
    "desc": "Join us at the Lake Elmo Library for Bridge Lessons! Marilyn, a Bridge instructor, will be teaching the card-game to beginners and intermediates…",
    "source": "Washington County Library",
    "cost": "free"
+  },
+  {
+   "title": "500 Cards",
+   "date": "2027-01-02",
+   "start": "10:30 AM",
+   "end": "1:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Games and Gaming",
+   "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Holiday Game Days",
+   "date": "2027-01-02",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "allDay": false,
+   "place": "Historic Courthouse",
+   "town": "Washington County",
+   "category": "Community",
+   "desc": "",
+   "source": "Washington County",
+   "cost": ""
   }
  ]
 }
