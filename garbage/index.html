@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Garbage Night | Blossom Hill</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<!--
+  GARBAGE NIGHT SCREEN  (blossomhill.life/garbage)
+  A garbage truck drives through the neighborhood picking up the trash house by house,
+  with a reminder to take the trash out to the end of the driveway.
+  Display Shuffle shows this screen automatically on Tuesday evenings (until early Wednesday morning).
+-->
+<style>
+  :root { --fun: "Fredoka", "Segoe UI Rounded", "Arial Rounded MT Bold", "Open Sans", Arial, sans-serif; --ink: #1b1424; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #10183a; cursor: none; font-family: var(--fun); }
+  svg.scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  .banner { position: fixed; left: 50%; top: 3vh; transform: translateX(-50%); width: min(92vw, 160vh); z-index: 2; text-align: center;
+    background: #fff7e0; border: .7vh solid var(--ink); border-radius: 3vh; box-shadow: 0 1.2vh 0 var(--ink); padding: 2vh 3vw 2.2vh; box-sizing: border-box;
+    animation: drop .9s cubic-bezier(.2, 1.4, .4, 1) both; }
+  @keyframes drop { from { transform: translate(-50%, -40vh); } }
+  .stripes { position: absolute; left: 0; right: 0; top: 0; height: 1.6vh; border-radius: 2.3vh 2.3vh 0 0;
+    background: repeating-linear-gradient(-45deg, #ffb703 0 2vh, var(--ink) 2vh 4vh); }
+  .banner h1 { margin: 1.2vh 0 .6vh; font-size: 9vh; line-height: 1; color: #d62828; letter-spacing: .02em; display: flex; align-items: center; justify-content: center; gap: 2vh; }
+  .banner h1 .bin { display: inline-block; animation: wiggle 1.6s ease-in-out infinite; }
+  @keyframes wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-12deg); } 75% { transform: rotate(12deg); } }
+  .banner p { margin: 0; font-size: 4.6vh; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .banner p b { color: #d62828; }
+  .banner .when { display: inline-block; margin-top: 1.4vh; font-size: 3.4vh; font-weight: 700; background: var(--ink); color: #ffd23f;
+    border-radius: 99px; padding: .5vh 2.4vh; animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.05); } }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
+</style>
+</head>
+<body>
+
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1233"/><stop offset=".65" stop-color="#24346e"/><stop offset="1" stop-color="#3d4f8f"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- moon and stars -->
+  <circle cx="1440" cy="350" r="46" fill="#fff6cf" stroke="#1b1424" stroke-width="4"/>
+  <circle cx="1424" cy="340" r="8" fill="#efe1a6"/><circle cx="1456" cy="364" r="6" fill="#efe1a6"/>
+  <g id="stars"></g>
+  <!-- city skyline far away -->
+  <g id="city"></g>
+  <!-- houses, sidewalk and trash bins -->
+  <rect x="0" y="690" width="1600" height="36" fill="#9aa3b8" stroke="#1b1424" stroke-width="4"/>
+  <g id="houses"></g>
+  <!-- road -->
+  <rect x="0" y="724" width="1600" height="176" fill="#3a3f4b"/>
+  <line x1="0" y1="724" x2="1600" y2="724" stroke="#1b1424" stroke-width="5"/>
+  <line x1="0" y1="812" x2="1600" y2="812" stroke="#ffd23f" stroke-width="7" stroke-dasharray="60 46"/>
+  <g id="bins"></g>
+  <g id="truck"></g>
+  <g id="bits"></g>
+</svg>
+
+<div class="banner" role="alert">
+  <div class="stripes"></div>
+  <h1><span class="bin">🗑️</span> <span id="title">Garbage Night!</span> <span class="bin">🚛</span></h1>
+  <p id="msg">Please take the trash out to the <b>end of the driveway</b> tonight.</p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var NS = "http://www.w3.org/2000/svg", INK = "#1b1424";
+  function el(tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+  /* ---- stars ---- */
+  var stars = document.getElementById("stars");
+  for (var i = 0; i < 70; i++) {
+    var s = el("circle", { cx: Math.random() * 1600, cy: Math.random() * 420, r: (Math.random() * 2 + 1).toFixed(1), fill: "#fff" }, stars);
+    s.style.animation = "tw " + (2 + Math.random() * 3).toFixed(1) + "s ease-in-out " + (-Math.random() * 4).toFixed(1) + "s infinite";
+  }
+  var st = document.createElement("style"); st.textContent = "@keyframes tw { 50% { opacity: .2; } } @keyframes blink { 50% { opacity: .25; } }"; document.head.appendChild(st);
+
+  /* Cute cartoon style: flat colors, thick dark outlines, rounded corners and happy faces */
+  var OUT = 7;
+  function face(g, cx, cy, sc) {   // two eyes, rosy cheeks and a smile
+    sc = sc || 1;
+    el("circle", { cx: cx - 22 * sc, cy: cy, r: 6.5 * sc, fill: INK }, g);
+    el("circle", { cx: cx + 22 * sc, cy: cy, r: 6.5 * sc, fill: INK }, g);
+    el("circle", { cx: cx - 20 * sc, cy: cy - 2.5 * sc, r: 2 * sc, fill: "#fff" }, g);
+    el("circle", { cx: cx + 24 * sc, cy: cy - 2.5 * sc, r: 2 * sc, fill: "#fff" }, g);
+    el("ellipse", { cx: cx - 34 * sc, cy: cy + 13 * sc, rx: 8 * sc, ry: 5 * sc, fill: "#f4978e" }, g);
+    el("ellipse", { cx: cx + 34 * sc, cy: cy + 13 * sc, rx: 8 * sc, ry: 5 * sc, fill: "#f4978e" }, g);
+    el("path", { d: "M" + (cx - 9 * sc) + " " + (cy + 10 * sc) + " Q" + cx + " " + (cy + 19 * sc) + " " + (cx + 9 * sc) + " " + (cy + 10 * sc), stroke: INK, "stroke-width": 4 * sc, fill: "none", "stroke-linecap": "round" }, g);
+  }
+
+  /* ---- far-away city: rounded buildings with lit windows ---- */
+  var city = document.getElementById("city"), x = 10, CITY = ["#3b4a8c", "#45559c", "#34407a", "#4c5ea8"];
+  while (x < 1600) {
+    var w = 80 + Math.random() * 70, h = 130 + Math.random() * 190;
+    var bg = el("g", {}, city);
+    el("rect", { x: x, y: 690 - h, width: w, height: h + 20, rx: 14, fill: CITY[Math.floor(Math.random() * CITY.length)], stroke: "#141a3a", "stroke-width": 5 }, bg);
+    for (var wy = 690 - h + 20; wy < 665; wy += 34) for (var wx = x + 14; wx < x + w - 24; wx += 28)
+      el("rect", { x: wx, y: wy, width: 14, height: 18, rx: 4, fill: Math.random() < .55 ? "#ffd977" : "#2a3466", stroke: "#141a3a", "stroke-width": 2.5 }, bg);
+    x += w + 14 + Math.random() * 24;
+  }
+
+  /* ---- cute houses with a trash bin at the end of each driveway ---- */
+  var houses = document.getElementById("houses"), binsG = document.getElementById("bins");
+  var COLORS = [["#ffadc6", "#e0567f"], ["#9fd8f5", "#3d8fc4"], ["#ffe08a", "#e59b1a"], ["#a8e6bf", "#3f9d6a"], ["#d6c2f0", "#8a63c7"]];
+  var HOUSE_X = [90, 400, 710, 1020, 1330];
+  var bins = [];
+  HOUSE_X.forEach(function (hx, n) {
+    var c = COLORS[n % COLORS.length], w = 190, h = 150, g = el("g", {}, houses), top = 690 - h;
+    el("rect", { x: hx + w - 52, y: top - 70, width: 28, height: 60, rx: 6, fill: "#c97b5b", stroke: INK, "stroke-width": OUT }, g);   // chimney
+    el("rect", { x: hx, y: top, width: w, height: h + 8, rx: 16, fill: c[0], stroke: INK, "stroke-width": OUT }, g);
+    el("path", { d: "M" + (hx - 20) + " " + (top + 14) + " Q" + (hx - 26) + " " + (top + 2) + " " + (hx - 12) + " " + (top - 8) + " L" + (hx + w / 2 - 12) + " " + (top - 92) +
+      " Q" + (hx + w / 2) + " " + (top - 100) + " " + (hx + w / 2 + 12) + " " + (top - 92) + " L" + (hx + w + 12) + " " + (top - 8) + " Q" + (hx + w + 26) + " " + (top + 2) + " " + (hx + w + 20) + " " + (top + 14) + " Z",
+      fill: c[1], stroke: INK, "stroke-width": OUT, "stroke-linejoin": "round" }, g);
+    // two windows (with a little light on inside) and a round-topped door
+    [hx + 26, hx + w - 70].forEach(function (wx2, k) {
+      el("rect", { x: wx2, y: top + 26, width: 44, height: 40, rx: 9, fill: (n + k) % 3 ? "#ffe680" : "#3b4475", stroke: INK, "stroke-width": 5 }, g);
+      el("line", { x1: wx2 + 22, y1: top + 26, x2: wx2 + 22, y2: top + 66, stroke: INK, "stroke-width": 4 }, g);
+    });
+    el("path", { d: "M" + (hx + w / 2 - 22) + " 692 L" + (hx + w / 2 - 22) + " " + (690 - 60) + " Q" + (hx + w / 2) + " " + (690 - 84) + " " + (hx + w / 2 + 22) + " " + (690 - 60) + " L" + (hx + w / 2 + 22) + " 692 Z",
+      fill: "#b07650", stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, g);
+    el("circle", { cx: hx + w / 2 + 11, cy: 690 - 32, r: 4, fill: "#ffd23f", stroke: INK, "stroke-width": 2 }, g);
+    face(g, hx + w / 2, top + 42, .5);    // a small happy face on each house, between the windows
+    // the bin waits at the curb, to the right of the house
+    var bx = hx + w + 40, bin = el("g", {}, binsG);
+    el("rect", { x: -26, y: -76, width: 52, height: 76, rx: 10, fill: "#4caf50", stroke: INK, "stroke-width": 6 }, bin);
+    el("rect", { x: -31, y: -88, width: 62, height: 16, rx: 7, fill: "#3a8f3e", stroke: INK, "stroke-width": 6 }, bin);
+    el("circle", { cx: -10, cy: -48, r: 3.5, fill: INK }, bin); el("circle", { cx: 10, cy: -48, r: 3.5, fill: INK }, bin);
+    el("path", { d: "M-6 -38 Q0 -33 6 -38", stroke: INK, "stroke-width": 3, fill: "none", "stroke-linecap": "round" }, bin);
+    el("circle", { cx: -18, cy: -2, r: 7, fill: "#666", stroke: INK, "stroke-width": 4 }, bin);
+    var full = el("g", {}, bin);   // trash poking out of the top
+    el("circle", { cx: -11, cy: -92, r: 11, fill: "#f4a261", stroke: INK, "stroke-width": 4 }, full);
+    el("circle", { cx: 10, cy: -94, r: 10, fill: "#b9c0c7", stroke: INK, "stroke-width": 4 }, full);
+    bins.push({ x: bx, g: bin, full: full, done: false });
+  });
+
+  /* ---- the cute garbage truck (faces right, cab in front) ---- */
+  var truck = document.getElementById("truck"), GREEN = "#4caf50", DARK = "#3a8f3e";
+  var body = el("g", {}, truck);
+  el("rect", { x: -330, y: -64, width: 470, height: 30, rx: 12, fill: "#555b63", stroke: INK, "stroke-width": OUT }, body);   // chassis
+  // back loader door (slanted, at the rear)
+  el("path", { d: "M-318 -226 Q-334 -226 -340 -210 L-362 -92 Q-366 -62 -338 -62 L-300 -62 L-300 -226 Z", fill: GREEN, stroke: INK, "stroke-width": OUT, "stroke-linejoin": "round" }, body);
+  el("path", { d: "M-322 -200 L-344 -96", stroke: INK, "stroke-width": 5, "stroke-linecap": "round" }, body);
+  el("rect", { x: -326, y: -246, width: 24, height: 196, rx: 12, transform: "rotate(-12 -314 -150)", fill: GREEN, stroke: INK, "stroke-width": OUT }, body);
+  // big box with a happy face
+  el("rect", { x: -300, y: -236, width: 262, height: 182, rx: 22, fill: GREEN, stroke: INK, "stroke-width": OUT }, body);
+  el("rect", { x: -292, y: -86, width: 246, height: 26, rx: 8, fill: DARK }, body);
+  [-252, -86].forEach(function (lx) {
+    el("line", { x1: lx, y1: -214, x2: lx, y2: -176, stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, body);
+    el("line", { x1: lx, y1: -118, x2: lx, y2: -94, stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, body);
+  });
+  [-200, -138].forEach(function (lx) {
+    el("line", { x1: lx, y1: -214, x2: lx, y2: -196, stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, body);
+    el("line", { x1: lx, y1: -104, x2: lx, y2: -94, stroke: INK, "stroke-width": 6, "stroke-linecap": "round" }, body);
+  });
+  face(body, -169, -152, 1.05);
+  // cab with a big window
+  el("path", { d: "M-30 -54 L-30 -170 Q-30 -186 -14 -186 L56 -186 Q74 -186 82 -170 L116 -104 Q122 -92 122 -80 L122 -54 Z", fill: GREEN, stroke: INK, "stroke-width": OUT, "stroke-linejoin": "round" }, body);
+  el("path", { d: "M-8 -100 L-8 -158 Q-8 -166 0 -166 L48 -166 Q58 -166 63 -157 L90 -110 Q93 -100 84 -100 Z", fill: "#a8dcf5", stroke: INK, "stroke-width": 6, "stroke-linejoin": "round" }, body);
+  el("line", { x1: 30, y1: -84, x2: 50, y2: -84, stroke: INK, "stroke-width": 5, "stroke-linecap": "round" }, body);   // door handle
+  el("rect", { x: 108, y: -98, width: 20, height: 26, rx: 6, fill: "#ffd23f", stroke: INK, "stroke-width": 5 }, body);  // headlight
+  el("rect", { x: 96, y: -58, width: 52, height: 22, rx: 8, fill: "#b9c0c7", stroke: INK, "stroke-width": 6 }, body);   // bumper
+  el("rect", { x: -40, y: -60, width: 58, height: 28, rx: 6, fill: "#b9c0c7", stroke: INK, "stroke-width": 6 }, body);  // step
+  var light = el("rect", { x: 6, y: -206, width: 34, height: 22, rx: 9, fill: "#ffa600", stroke: INK, "stroke-width": 5 }, body);
+  light.style.animation = "blink .6s steps(1) infinite";
+  // wheels
+  var wheels = [-262, -150, 66].map(function (wx) {
+    var w = el("g", { transform: "translate(" + wx + " -30)" }, truck), spin = el("g", {}, w);
+    el("circle", { r: 38, fill: "#3d4148", stroke: INK, "stroke-width": OUT }, spin);
+    el("circle", { r: 16, fill: "#b9c0c7", stroke: INK, "stroke-width": 5 }, spin);
+    el("circle", { cx: 0, cy: -26, r: 4, fill: "#666" }, spin);
+    return spin;
+  });
+  // lifting arm (pivot on the roof)
+  var PIVOT = { x: -150, y: -236 };
+  var arm = el("line", { stroke: "#ffd23f", "stroke-width": 14, "stroke-linecap": "round" }, truck);
+  var armEdge = el("line", { stroke: INK, "stroke-width": 24, "stroke-linecap": "round" }, truck);
+  truck.insertBefore(armEdge, arm);
+
+  /* ---- trash bits that fall into the truck ---- */
+  var bitsG = document.getElementById("bits"), bits = [];
+  function spill(px, py) {
+    var cols = ["#f4a261", "#adb5bd", "#e9c46a", "#e76f51", "#8ecae6"];
+    for (var k = 0; k < 7; k++) {
+      var b = el("rect", { width: 12, height: 10, rx: 2, fill: cols[k % cols.length], stroke: INK, "stroke-width": 2 }, bitsG);
+      bits.push({ e: b, x: px + (Math.random() - .5) * 30, y: py, vx: (Math.random() - .5) * 60, vy: -40 - Math.random() * 60, life: 0 });
+    }
+  }
+
+  /* ---- animation ---- */
+  var ROAD_Y = 860, SPEED = 190, STOP = 2.6;   // pixels a second, seconds at each house
+  var tx = -400, state = "drive", stopT = 0, target = 0, last = null, spilled = false;
+  function reset() { tx = -400; target = 0; bins.forEach(function (b) { b.done = false; b.full.style.display = ""; }); }
+  function place(b, lift, tilt) {   // lift 0..1 raises the bin over the truck, tilt turns it to dump
+    var gx = b.x, gy = 690 - lift * 250;
+    b.g.setAttribute("transform", "translate(" + gx + " " + gy + ") rotate(" + (tilt * -150) + " 0 -40)");
+    return { x: gx, y: gy - 40 };
+  }
+  bins.forEach(function (b) { place(b, 0, 0); });
+  function frame(now) {
+    var dt = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+    var grip = null;
+    if (state === "drive") {
+      tx += SPEED * dt;
+      wheels.forEach(function (w) { w.setAttribute("transform", "rotate(" + (tx * 1.7 % 360) + ")"); });
+      var b = bins[target];
+      if (b && !b.done && tx + PIVOT.x >= b.x) { tx = b.x - PIVOT.x; state = "stop"; stopT = 0; spilled = false; }
+      if (tx > 1600 + 450) reset();
+    } else {
+      stopT += dt;
+      var b2 = bins[target], p = stopT / STOP, lift, tilt;
+      if (p < .3) { lift = ease(p / .3); tilt = 0; }
+      else if (p < .55) { lift = 1; tilt = ease((p - .3) / .25); }
+      else if (p < .7) { lift = 1; tilt = 1 - ease((p - .55) / .15); }
+      else { lift = 1 - ease(Math.min(1, (p - .7) / .3)); tilt = 0; }
+      if (p > .4 && !spilled) { spilled = true; b2.full.style.display = "none"; spill(b2.x - 30, 690 - 300); }
+      grip = place(b2, lift, tilt);
+      if (p >= 1) { place(b2, 0, 0); b2.done = true; target++; state = "drive"; }
+    }
+    truck.setAttribute("transform", "translate(" + tx + " " + ROAD_Y + ")");
+    // the arm reaches from the roof to the bin while it is stopped, otherwise it rests on the roof
+    var ax = PIVOT.x, ay = PIVOT.y, ex, ey;
+    if (grip) { ex = grip.x - tx; ey = grip.y - ROAD_Y; } else { ex = PIVOT.x + 70; ey = PIVOT.y + 4; }
+    [arm, armEdge].forEach(function (l) { l.setAttribute("x1", ax); l.setAttribute("y1", ay); l.setAttribute("x2", ex); l.setAttribute("y2", ey); });
+    // falling trash
+    bits = bits.filter(function (t) {
+      t.life += dt; t.vy += 380 * dt; t.x += t.vx * dt; t.y += t.vy * dt;
+      t.e.setAttribute("transform", "translate(" + t.x + " " + t.y + ") rotate(" + (t.life * 400) + ")");
+      if (t.y > ROAD_Y - 215 || t.life > 2) { t.e.remove(); return false; }
+      return true;
+    });
+    requestAnimationFrame(frame);
+  }
+  function ease(t) { return t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  requestAnimationFrame(frame);
+
+  /* ---- message: "tonight" before midnight, no "tonight" after midnight ---- */
+  function nowMN() { try { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })); } catch (e) { return new Date(); } }
+  function upd() {
+    var n = nowMN(), early = n.getDay() === 3 && n.getHours() < 6;
+    document.getElementById("title").textContent = early ? "Garbage Day!" : "Garbage Night!";
+    document.getElementById("msg").innerHTML = "Please take the trash out to the <b>end of the driveway</b>" + (early ? "." : " tonight.");
+  }
+  upd(); setInterval(upd, 60 * 1000);
+})();
+</script>
+</body>
+</html>

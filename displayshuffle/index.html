@@ -19,14 +19,21 @@
   var SCREENS = [
     { key: "menu",     name: "Today's Menu",   icon: "🍽️", url: "/menu/?recipes=none", seconds: 10 },
     { key: "schedule", name: "Who's Working",  icon: "🗓️", url: "/schedule/", seconds: 10 },
-    { key: "tv",       name: "TV Mode",        icon: "📺", url: "/tv/",       seconds: 99 }
+    { key: "tv",       name: "TV Mode",        icon: "📺", url: "/tv/",       seconds: 99 },
+    { key: "garbage",  name: "Garbage Night",  icon: "🗑️", url: "/garbage/",  seconds: 30, show: "garbage" }
   ];
+  /*
+    GARBAGE NIGHT: the garbage screen only joins the rotation from Tuesday at GARBAGE_START (5 PM)
+    until Wednesday at 6 AM. Change the hour below (24-hour clock: 17 = 5 PM, 19 = 7 PM).
+  */
+  var GARBAGE_START = 17;
   /*
     You can also change things right in the web address, no editing needed:
       /displayshuffle/?menu=10&schedule=10&tv=99   seconds for each screen
       /displayshuffle/?order=schedule,menu,tv       a different order
       /displayshuffle/?order=menu,schedule,tv,activities   add the activities page too
       /displayshuffle/?bar=0                        hide the little bar at the bottom
+      /displayshuffle/?garbage=45                   show the garbage screen longer (Tuesday nights only)
 
     With a remote or keyboard:  Right / Down / OK = next screen,  Left / Up = previous screen,
     Space = pause / resume (handy when someone wants to read the screen longer).
@@ -96,6 +103,17 @@
     return f;
   });
 
+  function nowMN() { try { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })); } catch (e) { return new Date(); } }
+  function visible(i) {
+    var sc = list[i];
+    if (sc.show !== "garbage") return true;
+    var n = nowMN(), d = n.getDay(), h = n.getHours();
+    return (d === 2 && h >= GARBAGE_START) || (d === 3 && h < 6);   // Tuesday evening until Wednesday 6 AM
+  }
+  function nextVisible(from, step) {
+    for (var k = 1; k <= list.length; k++) { var j = ((from + step * k) % list.length + list.length) % list.length; if (visible(j)) return j; }
+    return from;
+  }
   var fill = document.getElementById("fill"), bar = document.getElementById("bar"), toast = document.getElementById("toast");
   var cur = 0, started = Date.now(), paused = false, pausedLeft = 0, toastTimer = null;
 
@@ -106,9 +124,11 @@
     toast.classList.add("show");
     clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 4000);
   }
-  function go(n) {
+  function go(n, step) {
+    n = (n + list.length) % list.length;
+    if (!visible(n)) n = nextVisible(n, step || 1);
     frames[cur].classList.remove("on");
-    cur = (n + list.length) % list.length;
+    cur = n;
     frames[cur].classList.add("on");
     started = Date.now(); paused = false; if (bar) bar.classList.remove("paused");
     showToast(list[cur].icon + " " + list[cur].name, cur);
@@ -117,10 +137,12 @@
     var dur = list[cur].seconds * 1000;
     var used = paused ? dur - pausedLeft : Date.now() - started;
     if (fill) fill.style.width = Math.min(100, used / dur * 100) + "%";
-    if (!paused && used >= dur && list.length > 1) go(cur + 1);
+    if ((!paused && used >= dur && list.length > 1) || !visible(cur)) go(cur + 1);
     // "Coming up" hint 5 seconds before a change
-    if (!paused && list.length > 1 && dur - used < 5000 && dur - used > 4800)
-      showToast("Coming up: " + list[(cur + 1) % list.length].icon + " " + list[(cur + 1) % list.length].name, (cur + 1) % list.length);
+    if (!paused && list.length > 1 && dur - used < 5000 && dur - used > 4800) {
+      var nx = nextVisible(cur, 1);
+      if (nx !== cur) showToast("Coming up: " + list[nx].icon + " " + list[nx].name, nx);
+    }
   }
   function togglePause() {
     var dur = list[cur].seconds * 1000;
@@ -133,13 +155,13 @@
   window.addEventListener("keydown", function (e) {
     var k = e.key;
     if (k === "ArrowRight" || k === "ArrowDown" || k === "Enter" || k === "MediaTrackNext") { go(cur + 1); e.preventDefault(); }
-    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "MediaTrackPrevious") { go(cur - 1); e.preventDefault(); }
+    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "MediaTrackPrevious") { go(cur - 1, -1); e.preventDefault(); }
     else if (k === " " || k === "MediaPlayPause" || k === "p") { togglePause(); e.preventDefault(); }
   });
   // touch screens: tap right half = next, left half = previous (taps land on this page's overlay)
   var tap = document.createElement("div");
   tap.style.cssText = "position:fixed;inset:0;z-index:4;background:transparent";
-  tap.addEventListener("click", function (e) { go(e.clientX > innerWidth / 2 ? cur + 1 : cur - 1); });
+  tap.addEventListener("click", function (e) { if (e.clientX > innerWidth / 2) go(cur + 1); else go(cur - 1, -1); });
   document.body.appendChild(tap);
   // keep keyboard focus on this page (not inside a frame) so the remote keeps working
   setInterval(function () { if (document.activeElement && document.activeElement.tagName === "IFRAME") window.focus(); }, 2000);
@@ -150,7 +172,7 @@
     if (n.getHours() === 3 && n.getMinutes() < 2 && performance.now() > 5 * 60 * 1000) location.reload();
   }, 30 * 1000);
 
-  showToast(list[0].icon + " " + list[0].name, 0);
+  if (!visible(0)) go(1); else showToast(list[0].icon + " " + list[0].name, 0);
 })();
 </script>
 </body>
