@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-13T18:52-06:00",
+ "updated": "2026-12-14T00:14-06:00",
  "problems": [],
  "events": [
   {
@@ -443,6 +443,19 @@
    "desc": "",
    "source": "Washington County",
    "cost": ""
+  },
+  {
+   "title": "Meditation Monday",
+   "date": "2027-01-04",
+   "start": "1:00 PM",
+   "end": "2:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Health and Wellness",
+   "desc": "Consider joining us for Meditation Monday at Lake Elmo Library. This session includes about 10 minutes of secular meditation instruction, followed by…",
+   "source": "Washington County Library",
+   "cost": "free"
   }
  ]
 }
