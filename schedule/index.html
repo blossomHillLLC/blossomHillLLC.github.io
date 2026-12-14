@@ -246,8 +246,8 @@
   @keyframes fl-waveR { 0%, 54%, 84%, 100% { transform: rotate(0); } 60% { transform: rotate(-48deg); } 65% { transform: rotate(-22deg); }
     70% { transform: rotate(-48deg); } 75% { transform: rotate(-22deg); } }
   @keyframes fl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-  .pill .av.emo.fa { font-size: 1.15em; }
-  .day .slot .pill .av.emo.fa { font-size: 1.3em; }
+  .pill .av.emo.fa { font-size: 1.5em; }
+  .day .slot .pill .av.emo.fa { font-size: 2.4em; }
   body.tall .now .pill .av.emo.fa { font-size: 1.6em; }
   body.tall .day .slot .pill .av.emo.fa { font-size: 1.45em; }
   /* Small side panel / phone: no flowers, and each name is sized (by the script below) to fill its box */
@@ -255,6 +255,8 @@
   body.tall .pill .tx { width: 100%; }
   body.tall .pill .nm { line-height: 1; overflow: visible; text-overflow: clip; }
   body.tall .pill .tx small { line-height: 1.15; margin-top: .15em; }
+  /* White names stay easy to read on light colors (like Wisteria, Mango and Birch) */
+  .pill .nm, .pill .tx small { text-shadow: 0 .05em .16em rgba(0, 0, 0, .45); }
   /* A shift with more than one person: the box splits into one block per person (the other shift stays whole).
      The split blocks drop the flower so the names stay big. */
   .day .slot.multi .pill .av { display: none; }
@@ -299,12 +301,13 @@
   // Each person's color. Add new staff here, e.g.  'Maria': '#e4572e',
   // Anyone not listed gets a color picked automatically.
   var STAFF_COLORS = {
-    'Barbara': '#087F78',     // deep teal
-    'Jes': '#A85D00',         // golden amber
-    'Skylerae': '#713B83',    // royal plum
-    'Katherine': '#176B55',   // forest emerald
+    // Same colors as each person's Google Calendar (Google's color names in the notes)
+    'Barbara': '#B39DDB',     // Wisteria
+    'Jes': '#F09300',         // Mango
+    'Skylerae': '#E67C73',    // Flamingo
+    'Katherine': '#8E24AA',   // Grape
     'Sandra': '#3F7D20',      // leaf green (complements her pink lily)
-    'Ahmed': '#263A78',       // midnight indigo
+    'Ahmed': '#A79B8E',       // Birch
     'Devetta': '#5E3FBF'      // violet (complements her yellow-centered daisy)
   };
   var SPARE = ['#e4572e', '#0e9ddf', '#d1495b', '#16a596', '#c4507a', '#6c5ce7', '#b8860b', '#3a7d44'];
@@ -347,9 +350,9 @@
   }
   var BLOOMS = {
     sunflower: function () {   // golden yellow, lots of pointed petals, brown middle
-      return { petals: ring(18, function (a) { return pointed(a, 31, 7, '#ffc400', '#d99a00'); }, 10) + ring(18, function (a) { return pointed(a, 27, 6.5, '#ffd84d', '#e0a800'); }),
+      return { petals: ring(14, function (a) { return pointed(a, 32, 9, '#ffc400', '#d99a00'); }),
                middle: '<circle cx="50" cy="40" r="18" fill="#7a4a1f" stroke="#5a3412" stroke-width="1.5"/>' +
-                 ring(12, function (a) { return '<circle cx="50" cy="26" r="1.3" fill="#5a3412" transform="rotate(' + a + ' 50 40)"/>'; }) };
+                 ring(12, function (a) { return '<circle data-keep="1" cx="50" cy="26" r="1.2" fill="#a0672e" transform="rotate(' + a + ' 50 40)"/>'; }) };
     },
     rose: function () {        // deep red, round layered petals with a swirl around the face
       return { petals: ring(5, function (a) { return roundP(a, 15, 14, '#c8102e', '#8c0a1f'); }, 18) + ring(5, function (a) { return roundP(a, 12, 11, '#e02a44', '#a3122a'); }, 54),
@@ -362,7 +365,7 @@
                middle: '<ellipse cx="50" cy="42" rx="16" ry="15" fill="#b04ee0"/>' };
     },
     lily: function () {        // pink stargazer lily: six long pointed petals with darker stripes
-      return { petals: ring(6, function (a) { return pointed(a, 34, 10, '#ff8cc6', '#d6337f') + '<path d="M50 38 L50 12" stroke="#e0478f" stroke-width="1.6" transform="rotate(' + a + ' 50 40)" stroke-linecap="round"/>'; }, 30) +
+      return { petals: ring(6, function (a) { return pointed(a, 34, 10, '#ff8cc6', '#d6337f') + '<path data-keep="1" d="M50 38 L50 12" stroke="#e0478f" stroke-width="1.6" transform="rotate(' + a + ' 50 40)" stroke-linecap="round"/>'; }, 30) +
                  ring(6, function (a) { return pointed(a, 30, 9, '#ffb3da', '#e0559a'); }),
                middle: '<circle cx="50" cy="40" r="17" fill="#fff2c2" stroke="#e8c96a" stroke-width="1.5"/>' };
     },
@@ -396,6 +399,17 @@
                middle: '<circle cx="50" cy="40" r="17" fill="#fbe7ff" stroke="#c48ae8" stroke-width="1.5"/>' };
     }
   };
+  // Cartoon look: thick black outlines on the petals, the middle, the leaves, the stem and the eyes
+  function ink(svg) {
+    return svg.replace(/<(?:path|circle|ellipse)\b[^>]*>/g, function (tag) {
+      if (tag.indexOf('data-keep') >= 0) return tag;
+      tag = tag.replace(/stroke="#[0-9a-fA-F]{3,6}"/, 'stroke="#1b1424"');
+      if (tag.indexOf('stroke=') < 0) tag = tag.replace(/\/?>$/, ' stroke="#1b1424"$&');
+      tag = tag.replace(/stroke-width="[\d.]+"/, 'stroke-width="2.3"');
+      if (tag.indexOf('stroke-width') < 0) tag = tag.replace(/\/?>$/, ' stroke-width="2.3"$&');
+      return tag;
+    });
+  }
   function flowerType(k) {
     if (MY_FLOWER_TYPE[k]) return MY_FLOWER_TYPE[k];
     var h = 7; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 1000003;
@@ -406,15 +420,16 @@
     for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 1000003;
     var b = BLOOMS[flowerType(k)]();
     return '<svg class="fl" viewBox="0 0 100 130" aria-hidden="true" style="--fd:-' + (h % 70) / 10 + 's"><g class="body">' +
-      '<path d="M50 64 Q46 96 50 128" stroke="#2f9e44" stroke-width="5" fill="none" stroke-linecap="round"/>' +
-      '<g class="armL"><path d="M49 96 Q32 84 20 92 Q32 104 49 96 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="1.5"/></g>' +
-      '<g class="armR"><path d="M51 92 Q68 80 80 88 Q68 100 51 92 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="1.5"/></g>' +
-      '<g class="head"><g class="petals">' + b.petals + '</g>' + b.middle +
-      '<g class="eyes"><ellipse cx="43" cy="37" rx="4.6" ry="5.2" fill="#fff"/><ellipse cx="57" cy="37" rx="4.6" ry="5.2" fill="#fff"/>' +
+      '<path data-keep="1" d="M50 64 Q46 96 50 128" stroke="#1b1424" stroke-width="9" fill="none" stroke-linecap="round"/>' +
+      '<path data-keep="1" d="M50 64 Q46 96 50 128" stroke="#2f9e44" stroke-width="5" fill="none" stroke-linecap="round"/>' +
+      ink('<g class="armL"><path d="M49 96 Q32 84 20 92 Q32 104 49 96 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="1.5"/></g>' +
+      '<g class="armR"><path d="M51 92 Q68 80 80 88 Q68 100 51 92 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="1.5"/></g>') +
+      '<g class="head"><g class="petals">' + ink(b.petals) + '</g>' + ink(b.middle) +
+      '<g class="eyes"><ellipse cx="43" cy="37" rx="4.6" ry="5.2" fill="#fff" stroke="#1b1424" stroke-width="1.4"/><ellipse cx="57" cy="37" rx="4.6" ry="5.2" fill="#fff" stroke="#1b1424" stroke-width="1.4"/>' +
       '<g class="pupils"><circle cx="43" cy="37.5" r="2.7" fill="#2b1d0e"/><circle cx="57" cy="37.5" r="2.7" fill="#2b1d0e"/>' +
       '<circle cx="44" cy="36.4" r=".9" fill="#fff"/><circle cx="58" cy="36.4" r=".9" fill="#fff"/></g></g>' +
       '<circle cx="37" cy="45" r="3.2" fill="#ff6b8b" opacity=".55"/><circle cx="63" cy="45" r="3.2" fill="#ff6b8b" opacity=".55"/>' +
-      '<path class="mouth" d="M43 46 Q50 53 57 46" stroke="#5a2d0c" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g></svg>';
+      '<path class="mouth" d="M43 46 Q50 53 57 46" stroke="#1b1424" stroke-width="2.4" fill="none" stroke-linecap="round"/></g></g></svg>';
   }
   function isDay(s) { var h = local(s.start).getHours(); return h >= 5 && h < 15; }
   function pill(s) {
