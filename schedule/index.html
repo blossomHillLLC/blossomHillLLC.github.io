@@ -299,11 +299,13 @@
   // Each person's color. Add new staff here, e.g.  'Maria': '#e4572e',
   // Anyone not listed gets a color picked automatically.
   var STAFF_COLORS = {
-    'Barbara': '#2e9e5b',
-    'Jes': '#f28c28',
-    'Sandra': '#2b7bf0',
-    'Ahmed': '#16a596',
-    'Devetta': '#8e24aa'
+    'Barbara': '#087F78',     // deep teal
+    'Jes': '#A85D00',         // golden amber
+    'Skylerae': '#713B83',    // royal plum
+    'Katherine': '#176B55',   // forest emerald
+    'Sandra': '#3F7D20',      // leaf green (complements her pink lily)
+    'Ahmed': '#263A78',       // midnight indigo
+    'Devetta': '#5E3FBF'      // violet (complements her yellow-centered daisy)
   };
   var SPARE = ['#e4572e', '#0e9ddf', '#d1495b', '#16a596', '#c4507a', '#6c5ce7', '#b8860b', '#3a7d44'];
   var data = null;
@@ -334,8 +336,8 @@
   }
   // An animated flower friend for each person (smiley face that looks around, blinks, tilts and waves).
   // Everyone gets a different real flower. Change or add people here; anyone not listed gets a flower no one else has.
-  var MY_FLOWER_TYPE = { ahmed: 'sunflower', barbara: 'rose', jes: 'tulip', sandra: 'lily', devetta: 'daisy' };
-  var SPARE_TYPES = ['hibiscus', 'morningglory', 'orchid'];
+  var MY_FLOWER_TYPE = { ahmed: 'sunflower', barbara: 'rose', jes: 'purpledaisy', skylerae: 'gerbera', katherine: 'pastel', sandra: 'lily', devetta: 'daisy' };
+  var SPARE_TYPES = ['hibiscus', 'morningglory', 'orchid', 'tulip'];
   function ring(n, draw, start) { var out = ''; for (var k = 0; k < n; k++) out += draw((start || 0) + k * 360 / n); return out; }
   function pointed(a, len, w, fill, edge) {   // a pointed petal from the middle outwards, turned by angle a
     return '<path d="M50 40 Q' + (50 + w) + ' ' + (40 - len * .55) + ' 50 ' + (40 - len) + ' Q' + (50 - w) + ' ' + (40 - len * .55) + ' 50 40 Z" transform="rotate(' + a + ' 50 40)" fill="' + fill + '" stroke="' + edge + '" stroke-width="1.4"/>';
@@ -367,6 +369,19 @@
     daisy: function () {       // white daisy with a sunny yellow middle
       return { petals: ring(20, function (a) { return '<ellipse cx="50" cy="20" rx="4.6" ry="15" transform="rotate(' + a + ' 50 40)" fill="#ffffff" stroke="#c9c9d6" stroke-width="1.2"/>'; }),
                middle: '<circle cx="50" cy="40" r="17" fill="#ffd23f" stroke="#e0a100" stroke-width="1.5"/>' };
+    },
+    purpledaisy: function () { // lavender-purple petals with a pale yellow middle
+      return { petals: ring(14, function (a) { return '<ellipse cx="50" cy="20" rx="6.4" ry="14" transform="rotate(' + a + ' 50 40)" fill="#a77be0" stroke="#5b2a8c" stroke-width="1.5"/>'; }),
+               middle: '<circle cx="50" cy="40" r="17" fill="#fbe9a0" stroke="#5b2a8c" stroke-width="1.5"/>' };
+    },
+    gerbera: function () {     // bright orange gerbera daisy with long petals
+      return { petals: ring(18, function (a) { return '<ellipse cx="50" cy="18" rx="4.4" ry="16" transform="rotate(' + a + ' 50 40)" fill="#f2700f" stroke="#a84300" stroke-width="1.3"/>'; }),
+               middle: '<circle cx="50" cy="40" r="17" fill="#ffd27a" stroke="#a84300" stroke-width="1.5"/>' };
+    },
+    pastel: function () {      // soft pastel daisy: pink, lavender and cream petals around a sunny middle
+      var cols = ['#f7c6d9', '#cfc8ef', '#fdf1c7'];
+      return { petals: ring(9, function (a) { var c = cols[Math.round(a / 40) % 3]; return '<ellipse cx="50" cy="20" rx="9" ry="14" transform="rotate(' + a + ' 50 40)" fill="' + c + '" stroke="#8c7a9e" stroke-width="1.3"/>'; }),
+               middle: '<circle cx="50" cy="40" r="17" fill="#ffcf33" stroke="#c99700" stroke-width="1.5"/>' };
     },
     hibiscus: function () {    // coral hibiscus: five big round petals
       return { petals: ring(5, function (a) { return roundP(a, 17, 15, '#ff6b5e', '#d63a2e'); }),
