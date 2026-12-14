@@ -333,27 +333,68 @@
     return (free.length ? free : FLOWERS)[h % (free.length || FLOWERS.length)];
   }
   // An animated flower friend for each person (smiley face that looks around, blinks, tilts and waves).
-  // Petal colors for each person; anyone not listed gets colors picked automatically.
-  var FLOWER_COLORS = {
-    jes:     { petal: '#ff6fa5', edge: '#d63b78', middle: '#ffd23f' },
-    barbara: { petal: '#ff7a59', edge: '#d9472b', middle: '#ffe066' },
-    sandra:  { petal: '#ffc2dd', edge: '#e5779f', middle: '#ffd23f' },
-    ahmed:   { petal: '#ffd400', edge: '#e0a100', middle: '#8a5a2b' },
-    devetta: { petal: '#fff07a', edge: '#d9b800', middle: '#ff9f43' }
+  // Everyone gets a different real flower. Change or add people here; anyone not listed gets a flower no one else has.
+  var MY_FLOWER_TYPE = { ahmed: 'sunflower', barbara: 'rose', jes: 'tulip', sandra: 'lily', devetta: 'daisy' };
+  var SPARE_TYPES = ['hibiscus', 'morningglory', 'orchid'];
+  function ring(n, draw, start) { var out = ''; for (var k = 0; k < n; k++) out += draw((start || 0) + k * 360 / n); return out; }
+  function pointed(a, len, w, fill, edge) {   // a pointed petal from the middle outwards, turned by angle a
+    return '<path d="M50 40 Q' + (50 + w) + ' ' + (40 - len * .55) + ' 50 ' + (40 - len) + ' Q' + (50 - w) + ' ' + (40 - len * .55) + ' 50 40 Z" transform="rotate(' + a + ' 50 40)" fill="' + fill + '" stroke="' + edge + '" stroke-width="1.4"/>';
+  }
+  function roundP(a, dist, r, fill, edge) {    // a round petal
+    return '<circle cx="50" cy="' + (40 - dist) + '" r="' + r + '" transform="rotate(' + a + ' 50 40)" fill="' + fill + '" stroke="' + edge + '" stroke-width="1.5"/>';
+  }
+  var BLOOMS = {
+    sunflower: function () {   // golden yellow, lots of pointed petals, brown middle
+      return { petals: ring(18, function (a) { return pointed(a, 31, 7, '#ffc400', '#d99a00'); }, 10) + ring(18, function (a) { return pointed(a, 27, 6.5, '#ffd84d', '#e0a800'); }),
+               middle: '<circle cx="50" cy="40" r="18" fill="#7a4a1f" stroke="#5a3412" stroke-width="1.5"/>' +
+                 ring(12, function (a) { return '<circle cx="50" cy="26" r="1.3" fill="#5a3412" transform="rotate(' + a + ' 50 40)"/>'; }) };
+    },
+    rose: function () {        // deep red, round layered petals with a swirl around the face
+      return { petals: ring(5, function (a) { return roundP(a, 15, 14, '#c8102e', '#8c0a1f'); }, 18) + ring(5, function (a) { return roundP(a, 12, 11, '#e02a44', '#a3122a'); }, 54),
+               middle: '<circle cx="50" cy="40" r="18.5" fill="#ef4058" stroke="#a3122a" stroke-width="1.5"/>' +
+                 '<path d="M33 33 Q35 22 48 21 M67 34 Q66 22 54 21 M34 50 Q38 60 49 60 M66 50 Q62 60 52 60" stroke="#a3122a" stroke-width="1.6" fill="none" stroke-linecap="round"/>' };
+    },
+    tulip: function () {       // purple tulip cup with three pointed tips
+      return { petals: '<path d="M27 30 Q24 58 50 63 Q76 58 73 30 Q66 38 62 34 Q58 16 50 26 Q42 16 38 34 Q34 38 27 30 Z" fill="#9b30d9" stroke="#6a1b9a" stroke-width="1.6"/>' +
+                 '<path d="M50 26 Q44 40 50 62 Q56 40 50 26 Z" fill="#b65ce6" opacity=".7"/>',
+               middle: '<ellipse cx="50" cy="42" rx="16" ry="15" fill="#b04ee0"/>' };
+    },
+    lily: function () {        // pink stargazer lily: six long pointed petals with darker stripes
+      return { petals: ring(6, function (a) { return pointed(a, 34, 10, '#ff8cc6', '#d6337f') + '<path d="M50 38 L50 12" stroke="#e0478f" stroke-width="1.6" transform="rotate(' + a + ' 50 40)" stroke-linecap="round"/>'; }, 30) +
+                 ring(6, function (a) { return pointed(a, 30, 9, '#ffb3da', '#e0559a'); }),
+               middle: '<circle cx="50" cy="40" r="17" fill="#fff2c2" stroke="#e8c96a" stroke-width="1.5"/>' };
+    },
+    daisy: function () {       // white daisy with a sunny yellow middle
+      return { petals: ring(20, function (a) { return '<ellipse cx="50" cy="20" rx="4.6" ry="15" transform="rotate(' + a + ' 50 40)" fill="#ffffff" stroke="#c9c9d6" stroke-width="1.2"/>'; }),
+               middle: '<circle cx="50" cy="40" r="17" fill="#ffd23f" stroke="#e0a100" stroke-width="1.5"/>' };
+    },
+    hibiscus: function () {    // coral hibiscus: five big round petals
+      return { petals: ring(5, function (a) { return roundP(a, 17, 15, '#ff6b5e', '#d63a2e'); }),
+               middle: '<circle cx="50" cy="40" r="17" fill="#ffe066" stroke="#e0a100" stroke-width="1.5"/>' };
+    },
+    morningglory: function () { // blue morning glory: a wide round bloom with a white star
+      return { petals: '<circle cx="50" cy="40" r="31" fill="#4f7cff" stroke="#2c4fc9" stroke-width="1.6"/>' + ring(5, function (a) { return pointed(a, 30, 3, '#ffffff', '#ffffff'); }),
+               middle: '<circle cx="50" cy="40" r="17" fill="#f5f8ff" stroke="#c4d2ff" stroke-width="1.5"/>' };
+    },
+    orchid: function () {      // light purple orchid
+      return { petals: ring(3, function (a) { return pointed(a, 32, 11, '#d9a6ff', '#9b59d0'); }, 0) + ring(2, function (a) { return roundP(a, 15, 13, '#e9c7ff', '#a86fd8'); }, 90),
+               middle: '<circle cx="50" cy="40" r="17" fill="#fbe7ff" stroke="#c48ae8" stroke-width="1.5"/>' };
+    }
   };
-  var SPARE_FLOWERS = [{ petal: '#b98cff', edge: '#7b4fd6', middle: '#ffd23f' }, { petal: '#7fd8ff', edge: '#2b9fd6', middle: '#ffd23f' },
-    { petal: '#ffffff', edge: '#c9c9c9', middle: '#ffd23f' }, { petal: '#ffa94d', edge: '#e07b12', middle: '#8a5a2b' }];
+  function flowerType(k) {
+    if (MY_FLOWER_TYPE[k]) return MY_FLOWER_TYPE[k];
+    var h = 7; for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 1000003;
+    return SPARE_TYPES[h % SPARE_TYPES.length];
+  }
   function flower(name) {
     var k = String(name || '').toLowerCase().trim(), h = 7;
     for (var i = 0; i < k.length; i++) h = (h * 31 + k.charCodeAt(i)) % 1000003;
-    var c = FLOWER_COLORS[k] || SPARE_FLOWERS[h % SPARE_FLOWERS.length], petals = '';
-    for (var a = 0; a < 360; a += 45) petals += '<ellipse cx="50" cy="20" rx="10" ry="15" transform="rotate(' + a + ' 50 40)" fill="' + c.petal + '" stroke="' + c.edge + '" stroke-width="1.6"/>';
+    var b = BLOOMS[flowerType(k)]();
     return '<svg class="fl" viewBox="0 0 100 130" aria-hidden="true" style="--fd:-' + (h % 70) / 10 + 's"><g class="body">' +
       '<path d="M50 64 Q46 96 50 128" stroke="#2f9e44" stroke-width="5" fill="none" stroke-linecap="round"/>' +
       '<g class="armL"><path d="M49 96 Q32 84 20 92 Q32 104 49 96 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="1.5"/></g>' +
       '<g class="armR"><path d="M51 92 Q68 80 80 88 Q68 100 51 92 Z" fill="#40c057" stroke="#2b8a3e" stroke-width="1.5"/></g>' +
-      '<g class="head"><g class="petals">' + petals + '</g>' +
-      '<circle cx="50" cy="40" r="18" fill="' + c.middle + '" stroke="#e0a100" stroke-width="1.5"/>' +
+      '<g class="head"><g class="petals">' + b.petals + '</g>' + b.middle +
       '<g class="eyes"><ellipse cx="43" cy="37" rx="4.6" ry="5.2" fill="#fff"/><ellipse cx="57" cy="37" rx="4.6" ry="5.2" fill="#fff"/>' +
       '<g class="pupils"><circle cx="43" cy="37.5" r="2.7" fill="#2b1d0e"/><circle cx="57" cy="37.5" r="2.7" fill="#2b1d0e"/>' +
       '<circle cx="44" cy="36.4" r=".9" fill="#fff"/><circle cx="58" cy="36.4" r=".9" fill="#fff"/></g></g>' +
