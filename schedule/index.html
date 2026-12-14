@@ -250,6 +250,11 @@
   .day .slot .pill .av.emo.fa { font-size: 1.3em; }
   body.tall .now .pill .av.emo.fa { font-size: 1.6em; }
   body.tall .day .slot .pill .av.emo.fa { font-size: 1.45em; }
+  /* Small side panel / phone: no flowers, and each name is sized (by the script below) to fill its box */
+  body.tall .pill .av { display: none; }
+  body.tall .pill .tx { width: 100%; }
+  body.tall .pill .nm { line-height: 1; overflow: visible; text-overflow: clip; }
+  body.tall .pill .tx small { line-height: 1.15; margin-top: .15em; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 
   /* Clock in the same rounded font as the rest of the page */
@@ -401,6 +406,28 @@
     return !nw || [].every.call(nw.querySelectorAll('.pill, .pill small, .pill .nm'), function (el) { return el.getBoundingClientRect().right <= nr.right + 1 && el.scrollWidth <= el.clientWidth + 1; });
   }
 
+  /* Small side panel / phone: make each name as big as its box allows (filling the width),
+     with the shift time underneath as big as it can be too. */
+  function fitTall() {
+    if (!document.body.classList.contains('tall')) return;
+    document.querySelectorAll('.pill').forEach(function (p) {
+      var nm = p.querySelector('.nm'), sm = p.querySelector('small');
+      if (!nm) return;
+      var cs = getComputedStyle(p);
+      var W = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var H = p.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      if (W <= 0 || H <= 0) return;
+      // the time first: as wide as the box allows, but no more than about a third of the box height
+      var fs = 0;
+      if (sm) { sm.style.fontSize = '100px'; fs = Math.min(100 * (W * 0.92) / Math.max(1, sm.scrollWidth), H * 0.28); }
+      // then the name fills the rest: the full width, or the height that is left, whichever is smaller
+      nm.style.fontSize = '100px';
+      var f = Math.min(100 * (W * 0.94) / Math.max(1, nm.scrollWidth), (H - fs * 1.35) / 1.02);
+      nm.style.fontSize = f.toFixed(1) + 'px';
+      if (sm) sm.style.fontSize = fs.toFixed(1) + 'px';
+    });
+  }
+
   function render() {
     var main = document.getElementById('main');
     if (!data) { main.innerHTML = '<div class="now"><span class="none">The schedule could not be loaded right now. Trying again shortly.</span></div>'; return; }
@@ -455,6 +482,7 @@
     if (narrow) {   // spread the days out to use the whole height
       var wk = main.querySelector('.week'); wk.style.gridTemplateRows = 'repeat(' + pick.days + ', minmax(max-content, 1fr))'; wk.style.alignContent = 'stretch';
     }
+    if (pick.stack !== undefined) fitTall();
     var upd = data.updated ? new Date(data.updated) : null;
     document.getElementById('upd').textContent = upd ? 'Schedule updated ' + upd.toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }) : '';
   }
@@ -469,6 +497,7 @@
   var wait;
   addEventListener('resize', function () { clearTimeout(wait); wait = setTimeout(render, 300); });
   sprinkle();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (data) render(); });
   tick(); setInterval(tick, 10000);
   load(); setInterval(load, 10 * 60 * 1000);       // check for schedule changes every 10 minutes
   setInterval(render, 60 * 1000);                    // keep "On duty now" and "Today" current
