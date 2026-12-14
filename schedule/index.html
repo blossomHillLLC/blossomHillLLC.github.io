@@ -255,6 +255,11 @@
   body.tall .pill .tx { width: 100%; }
   body.tall .pill .nm { line-height: 1; overflow: visible; text-overflow: clip; }
   body.tall .pill .tx small { line-height: 1.15; margin-top: .15em; }
+  /* A shift with more than one person: the box splits into one block per person (the other shift stays whole).
+     The split blocks drop the flower so the names stay big. */
+  .day .slot.multi .pill .av { display: none; }
+  .day .slot.multi .pill { padding-top: calc(.4 * var(--u)); padding-bottom: calc(.4 * var(--u)); gap: calc(.2 * var(--u)); }
+  .day .slot.multi .pill .nm { font-size: 1.35em; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 
   /* Clock in the same rounded font as the rest of the page */
@@ -445,8 +450,8 @@
         w += '<div class="day' + (i === 0 ? ' today' : '') + '" style="--dl:' + (0.15 + i * 0.09).toFixed(2) + 's"><div class="dname"><b>' +
           (i === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short' })) + '</b><span>' +
           d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</span></div>' +
-          '<div class="slot"><div class="lbl"><i>☀️</i> Day</div>' + (dayS.length ? dayS.map(pill).join('') : '<span class="open">Open</span>') + '</div>' +
-          '<div class="slot"><div class="lbl"><i>🌙</i> Night</div>' + (nightS.length ? nightS.map(pill).join('') : '<span class="open">Open</span>') + '</div></div>';
+          '<div class="slot' + (dayS.length > 1 ? ' multi' : '') + '"><div class="lbl"><i>☀️</i> Day</div>' + (dayS.length ? dayS.map(pill).join('') : '<span class="open">Open</span>') + '</div>' +
+          '<div class="slot' + (nightS.length > 1 ? ' multi' : '') + '"><div class="lbl"><i>🌙</i> Night</div>' + (nightS.length ? nightS.map(pill).join('') : '<span class="open">Open</span>') + '</div></div>';
       }
       return w + '</div>';
     }
