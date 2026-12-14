@@ -117,8 +117,9 @@
   var fill = document.getElementById("fill"), bar = document.getElementById("bar"), toast = document.getElementById("toast");
   var cur = 0, started = Date.now(), paused = false, pausedLeft = 0, toastTimer = null;
 
+  var SHOW_BUBBLE = false;   // the "Coming up / Now showing" bubble in the bottom right corner is turned off
   function showToast(text, idx) {
-    if (list.length < 2) return;
+    if (!SHOW_BUBBLE || list.length < 2) return;
     var dots = list.map(function (_, i) { return '<i class="' + (i === idx ? "on" : "") + '"></i>'; }).join("");
     toast.innerHTML = "<span>" + text + '</span><span class="dots">' + dots + "</span>";
     toast.classList.add("show");
