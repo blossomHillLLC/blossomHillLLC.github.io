@@ -260,6 +260,19 @@
   .day .slot.multi .pill .av { display: none; }
   .day .slot.multi .pill { padding-top: calc(.4 * var(--u)); padding-bottom: calc(.4 * var(--u)); gap: calc(.2 * var(--u)); }
   .day .slot.multi .pill .nm { font-size: 1.35em; }
+  /* On duty now: the shift time sits on the right side of the bar (big screens) */
+  .now .ntime { margin-left: auto; display: flex; align-items: center; gap: calc(1.2 * var(--u)); font-family: var(--fun); font-weight: 700;
+    font-size: calc(3.6 * var(--u)); color: var(--deep); white-space: nowrap; }
+  .now .ntime i { font-style: normal; opacity: .4; }
+  .now .ntime span:not(.ic) { font-size: .6em; text-transform: uppercase; letter-spacing: .06em; background: #ffe7b3; color: #7a4b00; border-radius: 99px; padding: .25em .8em; }
+  body:not(.tall):not(.strip) .now .pill small { display: none; }
+  body.tall .now .ntime, body.strip .now .ntime { display: none; }
+  /* Shift change: the person leaving is a little faded, an arrow points to who is arriving */
+  .now.change { border-color: #ffd27a; background: #fffaf0; }
+  .now .pill.out { opacity: .7; }
+  .now .arrow { font-size: calc(4 * var(--u)); color: var(--deep); line-height: 1; animation: nudge 1.4s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateX(calc(.8 * var(--u))); } }
+  body.tall .now .arrow { text-align: center; transform: rotate(90deg); animation: none; font-size: calc(3 * var(--u)); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 
   /* Clock in the same rounded font as the rest of the page */
@@ -438,8 +451,27 @@
     if (!data) { main.innerHTML = '<div class="now"><span class="none">The schedule could not be loaded right now. Trying again shortly.</span></div>'; return; }
     var now = nowMN();
     var onNow = data.shifts.filter(function (s) { return local(s.start) <= now && now < local(s.end); });
-    var html = '<div class="now"><h2><span class="wave">👋</span> On duty now</h2>' +
-      (onNow.length ? onNow.map(pill).join('') : '<span class="none">No one is scheduled right now</span>') + '</div>';
+    // Shift change: someone who just arrived (in the last 30 minutes) overlaps with someone about to leave (in the next 30 minutes)
+    var SC = 30 * 60 * 1000;
+    var arriving = onNow.filter(function (s) { return now - local(s.start) < SC; });
+    var leaving = onNow.filter(function (s) { return local(s.end) - now <= SC && arriving.indexOf(s) < 0; });
+    var change = arriving.length > 0 && leaving.length > 0;
+    var html;
+    if (change) {
+      var endT = leaving.map(function (s) { return local(s.end); }).sort(function (a, b) { return b - a; })[0];
+      html = '<div class="now change"><h2><span class="wave">🔄</span> Shift change</h2>' +
+        leaving.map(function (s) { return pill(s).replace('class="pill', 'class="pill out'); }).join('') +
+        '<span class="arrow" aria-label="hands over to">➜</span>' + arriving.map(pill).join('') +
+        '<div class="ntime"><span class="ic">🔄</span> ' + t(local(arriving[0].start)) + ' – ' + t(endT) + '</div></div>';
+    } else {
+      var ranges = [];
+      onNow.forEach(function (s) {
+        var r = '<span class="ic ' + (isDay(s) ? 'sun">☀️' : 'moon">🌙') + '</span> ' + t(local(s.start)) + ' – ' + t(local(s.end));
+        if (ranges.indexOf(r) < 0) ranges.push(r);
+      });
+      html = '<div class="now"><h2><span class="wave">👋</span> On duty now</h2>' +
+        (onNow.length ? onNow.map(pill).join('') + '<div class="ntime">' + ranges.join('<i>·</i>') + '</div>' : '<span class="none">No one is scheduled right now</span>') + '</div>';
+    }
 
     function weekHtml(days) {
       var w = '<div class="week" style="--days:' + days + '">';
