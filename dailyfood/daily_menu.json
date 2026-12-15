@@ -286,7 +286,7 @@
   },
   "2026-12-14": {
    "id": "1796873536921",
-   "sent": "2026-12-10T03:40:01.373Z",
+   "sent": "2026-12-15T06:50:06.165Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -347,9 +347,8 @@
     ],
     [
      [
-      "Steak & Eggs",
-      "Pineapple Cup",
-      "Cottage Cheese"
+      "Waffles & Chicken Sausage",
+      "Mixed Berries"
      ],
      [
       "Salmon Cakes with Rice",
@@ -411,6 +410,130 @@
       "Beef & Rice Bowl",
       "Roasted Carrots",
       "Orange Slices"
+     ]
+    ]
+   ]
+  },
+  "2026-12-21": {
+   "id": "1797317387637",
+   "sent": "2026-12-15T06:49:47.637Z",
+   "cats": [
+    "Breakfast",
+    "Lunch",
+    "Dinner"
+   ],
+   "servings": 4,
+   "days": [
+    [
+     [
+      "French Toast & Turkey Link",
+      "Banana"
+     ],
+     [
+      "Crispy Fish Sandwich",
+      "Carrot Sticks",
+      "Pear Cup"
+     ],
+     [
+      "Sloppy Joes & Potato Wedges",
+      "Green Peas",
+      "Seasoned Corn"
+     ]
+    ],
+    [
+     [
+      "Egg & Potato Breakfast Burrito",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Beef Chili with Cornbread",
+      "Seasoned Corn",
+      "Apple Slices"
+     ],
+     [
+      "Chicken Stir-Fry with Brown Rice",
+      "Roasted Carrots",
+      "Peach Cup"
+     ]
+    ],
+    [
+     [
+      "Bagel with Cream Cheese & Scrambled Eggs",
+      "Apple Slices"
+     ],
+     [
+      "Chicken Chef Salad",
+      "Steamed Broccoli",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Lemon Baked Fish & Roasted Potatoes",
+      "Seasoned Corn",
+      "Apple Slices"
+     ]
+    ],
+    [
+     [
+      "Cheesy Scrambled Eggs & Turkey Sausage",
+      "Orange Slices"
+     ],
+     [
+      "Salmon Cakes with Rice",
+      "Carrots with Ranch",
+      "Orange Slices"
+     ],
+     [
+      "Shepherd's Pie",
+      "Green Beans",
+      "Mandarin Orange Cup"
+     ]
+    ],
+    [
+     [
+      "Beef Bacon & Potato Hash with Fried Egg",
+      "Mixed Berries"
+     ],
+     [
+      "Hamburger with Lettuce & Tomato",
+      "French Fries",
+      "Mixed Fruit Cup"
+     ],
+     [
+      "Chicken Alfredo Pasta",
+      "Peas & Carrots",
+      "Pear Cup"
+     ]
+    ],
+    [
+     [
+      "Blueberry Pancakes & Turkey Sausage",
+      "Peach Cup"
+     ],
+     [
+      "Chicken Quesadilla",
+      "Black Beans",
+      "Peach Cup"
+     ],
+     [
+      "Baked Salmon with Brown Rice",
+      "Mixed Vegetables",
+      "Mixed Fruit Cup"
+     ]
+    ],
+    [
+     [
+      "Spinach & Cheese Omelet with English Muffin",
+      "Cottage Cheese"
+     ],
+     [
+      "Fish Tacos",
+      "Green Peas",
+      "Pineapple Cup"
+     ],
+     [
+      "Beef Stew with Potatoes",
+      "Carrot Sticks",
+      "Pineapple Cup"
      ]
     ]
    ]
