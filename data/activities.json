@@ -1,46 +1,7 @@
 {
- "updated": "2026-12-14T00:28-06:00",
+ "updated": "2026-12-14T19:30-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "Meditation Monday",
-   "date": "2026-12-14",
-   "start": "1:00 PM",
-   "end": "1:45 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Health and Wellness",
-   "desc": "Consider joining us for Meditation Monday at Lake Elmo Library. This session includes about 10 minutes of secular meditation instruction, followed by…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "STI Testing Clinic",
-   "date": "2026-12-14",
-   "start": "1:30 PM",
-   "end": "3:30 PM",
-   "allDay": false,
-   "place": "Central Service Center",
-   "town": "Washington County",
-   "category": "Community",
-   "desc": "",
-   "source": "Washington County",
-   "cost": ""
-  },
-  {
-   "title": "Crafty Needles at Cottage Grove Service Center",
-   "date": "2026-12-14",
-   "start": "5:00 PM",
-   "end": "7:00 PM",
-   "allDay": false,
-   "place": "Cottage Grove Service Center",
-   "town": "Cottage Grove",
-   "category": "Crafts and Hobbies",
-   "desc": "Do you have a project you are working on that uses needles — knitting, crocheting, embroidery? Join fellow enthusiasts at the Cottage Grove Service…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "Blazing Needles at Cottage Grove Service Center",
    "date": "2026-12-15",
@@ -224,19 +185,6 @@
    "cost": ""
   },
   {
-   "title": "Meditation Monday",
-   "date": "2026-12-21",
-   "start": "1:00 PM",
-   "end": "1:45 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Health and Wellness",
-   "desc": "Consider joining us for Meditation Monday at Lake Elmo Library. This session includes about 10 minutes of secular meditation instruction, followed by…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
    "title": "Blazing Needles at Cottage Grove Service Center",
    "date": "2026-12-22",
    "start": "10:00 AM",
@@ -311,19 +259,6 @@
    "town": "Lake Elmo",
    "category": "Games and Gaming",
    "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Meditation Monday",
-   "date": "2026-12-28",
-   "start": "1:00 PM",
-   "end": "1:45 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Health and Wellness",
-   "desc": "Consider joining us for Meditation Monday at Lake Elmo Library. This session includes about 10 minutes of secular meditation instruction, followed by…",
    "source": "Washington County Library",
    "cost": "free"
   },
@@ -443,19 +378,6 @@
    "desc": "",
    "source": "Washington County",
    "cost": ""
-  },
-  {
-   "title": "Meditation Monday",
-   "date": "2027-01-04",
-   "start": "1:00 PM",
-   "end": "2:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Health and Wellness",
-   "desc": "Consider joining us for Meditation Monday at Lake Elmo Library. This session includes about 10 minutes of secular meditation instruction, followed by…",
-   "source": "Washington County Library",
-   "cost": "free"
   }
  ]
 }
