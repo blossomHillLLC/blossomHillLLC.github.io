@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T22:18-06:00",
+ "updated": "2026-12-16T13:26-06:00",
  "problems": [],
  "events": [
   {
@@ -402,6 +402,32 @@
    "town": "Woodbury",
    "category": "Book Clubs",
    "desc": "This month's selection is The Kite Runner by Khaled Hosseini. Read the book and join the group for a discussion. Everyone is welcome to join the RHS…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "American Mah Jongg",
+   "date": "2027-01-06",
+   "start": "1:00 PM",
+   "end": "4:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Games and Gaming",
+   "desc": "Join us every Wednesday (except holidays) for American Mah Jongg at Lake Elmo Library in the Rosalie E. Wahl Room. This program is intended for…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Stitches & Giggles",
+   "date": "2027-01-06",
+   "start": "5:00 PM",
+   "end": "7:00 PM",
+   "allDay": false,
+   "place": "Oakdale Library",
+   "town": "Oakdale",
+   "category": "Crafts and Hobbies",
+   "desc": "All ages and skill levels are welcome at this knitting, crocheting, and crafting group at Oakdale Library. Stitches & Giggles meets every Wednesday…",
    "source": "Washington County Library",
    "cost": "free"
   }
