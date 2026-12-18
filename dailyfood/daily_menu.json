@@ -132,8 +132,8 @@
    ]
   },
   "2026-12-21": {
-   "id": "1797557724771",
-   "sent": "2026-12-18T14:14:49.192Z",
+   "id": "1797603387402",
+   "sent": "2026-12-18T14:16:27.402Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -143,47 +143,13 @@
    "days": [
     [
      [
-      "Spinach & Cheese Omelet",
-      "Buttered Toast",
-      "Strawberries"
+      "Apple Cinnamon Oatmeal",
+      "Yogurt",
+      "Blueberries"
      ],
      [
       "Chicken Chef Salad",
       "Cottage Cheese",
-      "Apple Slices"
-     ],
-     [
-      "Meatball Alfredo Pasta",
-      "Sautéed Spinach",
-      "Peach Cup"
-     ]
-    ],
-    [
-     [
-      "Peanut Butter Oatmeal",
-      "Yogurt",
-      "Apple Slices"
-     ],
-     [
-      "Crispy Fish Sandwich",
-      "French Fries",
-      "Mandarin Orange Cup"
-     ],
-     [
-      "BBQ Chicken with Quinoa",
-      "Mixed Vegetables",
-      "Pear Cup"
-     ]
-    ],
-    [
-     [
-      "Egg & Cheese Bagel",
-      "Turkey Sausage",
-      "Orange Slices"
-     ],
-     [
-      "Beef & Rice Bowl",
-      "Seasoned Corn",
       "Apple Slices"
      ],
      [
@@ -194,8 +160,42 @@
     ],
     [
      [
-      "Cheesy Scrambled Eggs",
+      "Mushroom & Cheese Omelet",
       "English Muffin",
+      "Strawberries"
+     ],
+     [
+      "Beef & Rice Bowl",
+      "Seasoned Corn",
+      "Apple Slices"
+     ],
+     [
+      "Chicken Stir-Fry with Rice",
+      "Cucumber Slices",
+      "Pineapple Cup"
+     ]
+    ],
+    [
+     [
+      "Egg & Potato Breakfast Burrito",
+      "Cottage Cheese",
+      "Strawberries"
+     ],
+     [
+      "Crispy Fish Sandwich",
+      "French Fries",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Meatball Alfredo Pasta",
+      "Sautéed Spinach",
+      "Peach Cup"
+     ]
+    ],
+    [
+     [
+      "Cheesy Scrambled Eggs",
+      "Cereal",
       "Blueberries"
      ],
      [
@@ -204,43 +204,8 @@
       "Pineapple Cup"
      ],
      [
-      "Sloppy Joes",
-      "Seasoned Corn",
-      "Pear Cup"
-     ]
-    ],
-    [
-     [
-      "Pineapple Cup",
-      "Cereal",
-      "Egg & Potato Breakfast Burrito",
-      "Cottage Cheese"
-     ],
-     [
-      "Fish Tacos",
-      "Seasoned Corn",
-      "Apple Slices"
-     ],
-     [
-      "Chicken Fajitas",
-      "Garden Salad",
-      "Pineapple Cup"
-     ]
-    ],
-    [
-     [
-      "Apple Cinnamon Pancakes",
-      "Yogurt",
-      "Pear Cup"
-     ],
-     [
-      "Cheeseburger Macaroni",
-      "Steamed Broccoli",
-      "Mandarin Orange Cup"
-     ],
-     [
-      "Baked Salmon & Baked Potato",
-      "Steamed Broccoli",
+      "Garlic Butter Tilapia with Quinoa",
+      "Mixed Vegetables",
       "Apple Slices"
      ]
     ],
@@ -251,14 +216,48 @@
       "Apple Slices"
      ],
      [
-      "Turkey & Cream Cheese Wrap",
-      "Tomato Soup",
-      "Pineapple Cup"
+      "Cheeseburger Macaroni",
+      "Steamed Broccoli",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "BBQ Chicken with Quinoa",
+      "Mixed Vegetables",
+      "Pear Cup"
+     ]
+    ],
+    [
+     [
+      "Bagel with Cream Cheese",
+      "Yogurt",
+      "Blueberries"
+     ],
+     [
+      "Fish Tacos",
+      "Seasoned Corn",
+      "Apple Slices"
      ],
      [
       "Beef Stew with Potatoes",
       "Buttered Toast",
       "Pear Cup"
+     ]
+    ],
+    [
+     [
+      "Pancakes",
+      "Turkey Sausage",
+      "Blueberries"
+     ],
+     [
+      "Turkey & Cream Cheese Wrap",
+      "Tomato Soup",
+      "Pineapple Cup"
+     ],
+     [
+      "Baked Tilapia & Roasted Potatoes",
+      "Steamed Broccoli",
+      "Mandarin Orange Cup"
      ]
     ]
    ]
