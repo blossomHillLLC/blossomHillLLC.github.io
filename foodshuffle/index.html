@@ -34,6 +34,7 @@
   .pitem .pt i{font-style:normal;color:#5a4a78}
   .pitem .on{margin-left:auto;flex:none;font-size:12.5px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:2px 8px;align-self:center}
   .pitem.used{opacity:.72}
+  .pnote{font-size:13.5px;color:#5a4a78;margin:2px 2px 6px;line-height:1.3}
   #ghost{position:fixed;z-index:50;pointer-events:none;display:none;max-width:280px;background:#fff;border:3px solid #7b4fc4;border-radius:12px;padding:8px 12px;
     font-size:16px;font-weight:600;box-shadow:0 8px 24px rgba(60,20,120,.35);transform:translate(12px,12px) rotate(-2deg)}
   #dropHi{position:fixed;z-index:40;pointer-events:none;display:none;border:4px dashed #1f9d55;background:rgba(31,157,85,.12);border-radius:12px}
@@ -135,13 +136,13 @@
 <div id="status"></div>
 <div id="wrap">
   <aside id="pantry" aria-label="Food list to drag onto the menu">
-    <div class="phead"><b>Food list</b><span>Drag a meal onto a day</span></div>
+    <div class="phead"><b>Food list</b><span>Drag a meal onto a day, or a single food (bottom of the list) onto any food</span></div>
     <input id="psearch" type="search" placeholder="Search, e.g. chicken" aria-label="Search the food list">
     <div id="plist"></div>
   </aside>
   <div id="canvasBox"><canvas id="c" width="3840" height="2160"></canvas></div>
 </div>
-<div id="hint">Tips: drag a meal from the food list onto a day, or drag meals on the menu to move them. Click a meal to swap just that one.</div>
+<div id="hint">Tips: drag a meal from the food list onto a day, or drag meals on the menu to move them. Drag a single food (a side, or the top food) onto another food to trade places: onto the top food of the same meal to show it first. Click a meal to swap just that one.</div>
 <div id="ghost" aria-hidden="true"></div>
 <div id="dropHi" aria-hidden="true"></div>
 <img id="grocPrintPage" alt="Grocery list">
@@ -180,6 +181,7 @@ var menu = null;     // menu[dayIndex][catIndex] = index into meals[cat]
 var sides = null;    // sides[dayIndex][catIndex] = [Item 2, Item 3] picked from any row of that category (null = the row's own)
 var sideInfo = {};   // side name (lower case) -> {ing:[...], early:bool}, from rows with the category "Side"
 var hits = [];       // clickable areas
+var lineHits = [];   // one box per food line: {d, ci, li}
 var bg = new Image();
 var canvas = document.getElementById("c"), ctx = canvas.getContext("2d");
 var statusEl = document.getElementById("status");
@@ -220,7 +222,7 @@ function loadList(text){
     if (r===0 && /^categor/i.test(cells[0])) continue;           // heading row
     var cat = cells[0], lines = cells.slice(1,4).filter(Boolean);
     if (/^notes?$/i.test(cat)){ if (cells[1]) newNotes.push(cells[1]); continue; }
-    if (/^sides?$/i.test(cat)){ if (cells[1]) newSides[cells[1].toLowerCase()]={ing:(cells[5]||'').split(/[;|]/).map(function(x){return x.trim();}).filter(Boolean), early:/^\s*(✓|✔|☑|x|yes|y|true|early|use early)\s*$/i.test(cells[6]||'')}; continue; }
+    if (/^sides?$/i.test(cat)){ if (cells[1]) newSides[cells[1].toLowerCase()]={name:cells[1], ing:(cells[5]||'').split(/[;|]/).map(function(x){return x.trim();}).filter(Boolean), early:/^\s*(✓|✔|☑|x|yes|y|true|early|use early)\s*$/i.test(cells[6]||'')}; continue; }
     if (/^grocer(y|ies)$/i.test(cat)){ if (cells[1]) newGroc[cells[1].toLowerCase()]={name:cells[1], section:cells[2]||"Other", always:/^(always|yes|y|x)$/i.test(cells[3]||"")}; continue; }
     lines.protein = (cells[4]||'').toLowerCase();
     lines.ing = (cells[5]||'').split(/[;|]/).map(function(x){return x.trim();}).filter(Boolean);
@@ -422,7 +424,7 @@ function swapOne(d,ci){
     var c=cand.filter(f); if (c.length){ cand=c; return true; } return false; });
   menu[d][ci] = cand[Math.floor(Math.random()*cand.length)];
   if (sides && sides[d] && sides[d][ci]){ var nr=list[menu[d][ci]], sd=sides[d][ci];
-    if (nr.keep>=1 && nr[1]) sd[0]=nr[1]; if (nr.keep>=2) sd[1]=nr[2]||null; }
+    if (nr.keep>=1 && nr[1]) sd[0]=nr[1]; if (nr.keep>=2) sd[1]=nr[2]||null; sd.length=2; }
   saveMenu(); draw();
 }
 function saveMenu(){ store("bh_menu", JSON.stringify(menu)); saveSides(); syncDaily(); }
@@ -476,10 +478,19 @@ function mainIng(row){
 function sideEarly(name){ var i=sideInfo[String(name||"").toLowerCase()]; return !!(i&&i.early); }
 function combo(row,sd){
   if (!sd){ if (!hasSideRows()) return row; sd=[row[1]||null,row[2]||null]; }
+  var top=sd[2]; sd=[sd[0]||null,sd[1]||null];
   var out=[row[0]].concat(sd.filter(Boolean)), seen={}, ing=[];
+  if ((top===1||top===2) && sd[top-1]){ out=[sd[top-1],row[0]].concat(sd[2-top]?[sd[2-top]]:[]); }
   mainIng(row).concat.apply(mainIng(row), sd.map(function(nm){ return sideIng(nm)||(nm?[nm]:[]); })).forEach(function(x){ var k=x.toLowerCase(); if(!seen[k]){ seen[k]=1; ing.push(x); } });
   out.ing=ing; out.protein=row.protein; out.mainEarly=row.mainEarly; out.early=row.mainEarly||sd.some(sideEarly);
   return out;
+}
+function plateParts(d,ci){
+  var row=rowFor(d,ci), sd=(sides&&sides[d]&&sides[d][ci])||(hasSideRows()?[row[1]||null,row[2]||null]:null);
+  if (!sd) return ["main"];
+  var p=[], top=sd[2];
+  if ((top===1||top===2) && sd[top-1]){ p=[top-1,"main"]; if (sd[2-top]) p.push(2-top); return p; }
+  p=["main"]; if (sd[0]) p.push(0); if (sd[1]) p.push(1); return p;
 }
 function mealFor(d,ci){ return combo(rowFor(d,ci), sides&&sides[d]&&sides[d][ci]); }
 function emojiFor(s){ for (var i=0;i<EMOJI.length;i++) if (EMOJI[i][0].test(s)) return " "+EMOJI[i][1]; return ""; }
@@ -524,7 +535,8 @@ function drawDay(c,d,x,w,titleY,top,P,k,rec){
     c.font="bold "+(P.label*k)+"px "+F_FOOD; c.fillStyle=NAVY;
     y+=P.labelH*k; c.fillText(catNames[ci].toUpperCase(), x, y-P.labelH*k*0.2);
     c.fillStyle=INK; c.font=foodFont(P,k);
-    m.forEach(function(lines){
+    m.forEach(function(lines,li){
+      var l0=y;
       lines.forEach(function(t,i){
         y+=P.line*k;
         var base=y-P.line*k*0.24;
@@ -535,6 +547,7 @@ function drawDay(c,d,x,w,titleY,top,P,k,rec){
         else if (i===0){ c.beginPath(); c.arc(x+P.indent*k*0.45, base-P.food*k*0.33, P.food*k*0.13, 0, 6.3); c.fill(); }
         c.fillText(t, x+P.indent*k, base);
       });
+      if (rec) lineHits.push({x:x-6,y:l0+2,w:w+12,h:y-l0,d:d,ci:ci,li:li});
     });
     if (rec) hits.push({x:x-6,y:t0,w:w+12,h:y-t0+4,d:d,ci:ci});
     if (ci<L.meals.length-1){
@@ -559,7 +572,7 @@ function draw(){
   ctx.setTransform(S,0,0,S,0,0);
   ctx.clearRect(0,0,1920,PAGE_H);
   paintTallBackground(ctx);
-  hits=[];
+  hits=[]; lineHits=[];
   if (!menu) return;
   var list=COLS.map(function(col,d){ return {d:d,w:col.w,avail:ROWS[col.row].bottom-ROWS[col.row].top}; });
   var k=fitScale(ctx,list,STD);
@@ -666,7 +679,8 @@ function groceryData(){
   }
   for (var d=0; d<DAYS.length; d++) catNames.forEach(function(_,ci){
     var m=mealFor(d,ci);
-    if (!m.ing.length) missing.push(m[0]); else m.ing.forEach(function(n){ add(n,d,m[0]); });
+    var mn=rowFor(d,ci)[0];
+    if (!m.ing.length) missing.push(mn); else m.ing.forEach(function(n){ add(n,d,mn); });
   });
   Object.keys(grocery).forEach(function(k){ if (grocery[k].always){ add(grocery[k].name,-1); items[k].always=true; } });
   var order=[]; Object.keys(grocery).forEach(function(k){ if (order.indexOf(grocery[k].section)<0) order.push(grocery[k].section); });
@@ -825,6 +839,46 @@ document.getElementById("file").onchange=function(ev){
    A breakfast can only go in a breakfast spot (and the same for lunch and dinner).
    Dropping a meal that is already on another day swaps the two, so nothing is served twice. */
 var justDragged=false;
+function lineAt(clientX,clientY){
+  var b=canvas.getBoundingClientRect(); if (clientX<b.left||clientX>b.right||clientY<b.top||clientY>b.bottom) return null;
+  var x=(clientX-b.left)*1920/b.width, y=(clientY-b.top)*PAGE_H/b.height;
+  for (var i=0;i<lineHits.length;i++){ var h=lineHits[i]; if (x>=h.x&&x<=h.x+h.w&&y>=h.y&&y<=h.y+h.h) return h; }
+  return null;
+}
+// sides of every plate as plain arrays, so one side can be changed
+function ensureSides(){
+  if (!sides) sides=menu.map(function(day,d){ return day.map(function(_,ci){ var r=rowFor(d,ci); return [r[1]||null,r[2]||null]; }); });
+  menu.forEach(function(day,d){ day.forEach(function(_,ci){ if (!sides[d][ci]){ var r=rowFor(d,ci); sides[d][ci]=[r[1]||null,r[2]||null]; } }); });
+}
+function dName(d){ return DAYS[d].charAt(0)+DAYS[d].slice(1).toLowerCase(); }
+// Drops a single food. Returns a message, or null when nothing changed.
+function dropFood(src,h){
+  ensureSides();
+  var part=plateParts(h.d,h.ci)[h.li], sd=sides[h.d][h.ci], where=dName(h.d)+" "+catNames[h.ci].toLowerCase();
+  if (src.type==="side"){                               // from the food list
+    var nm=src.name, have=sd.slice(0,2).map(function(v){ return String(v||"").toLowerCase(); }).indexOf(nm.toLowerCase());
+    if (part==="main"){
+      if (have>=0){ if (sd[2]===have+1) return null; sd[2]=have+1; return nm+" is now shown first on "+where+"."; }
+      var slot=sd[0]?(sd[1]?0:1):0; sd[slot]=nm; sd[2]=slot+1; return nm+" was added to the top of "+where+".";
+    }
+    if (have>=0) return null;
+    var old=sd[part]; sd[part]=nm; return old?nm+" replaced "+old+" on "+where+".":nm+" was added to "+where+".";
+  }
+  // a food already on the menu (src.d, src.ci, src.part)
+  var ssd=sides[src.d][src.ci], same=src.d===h.d&&src.ci===h.ci;
+  if (same){
+    if (src.part===part) return null;
+    if (part==="main"){ sd[2]=src.part+1; return sd[src.part]+" is now shown first on "+where+"."; }
+    if (src.part==="main"){ var t=sd[2]; sd.length=2; return t?rowFor(h.d,h.ci)[0]+" is back on top on "+where+".":null; }
+    var top=sd[2], a=sd[0]; sd[0]=sd[1]; sd[1]=a; if (top) sd[2]=3-top; return "The two sides on "+where+" traded places.";
+  }
+  if (src.part==="main"||part==="main") return "To move a whole meal, drag its top food onto the top food of another day.";
+  var x=ssd[src.part], y=sd[part];
+  if (String(x||"").toLowerCase()===String(y||"").toLowerCase()) return null;
+  if (sd.slice(0,2).some(function(v){ return String(v||"").toLowerCase()===String(x||"").toLowerCase(); })) return x+" is already on "+where+".";
+  ssd[src.part]=y; sd[part]=x;
+  return x+" moved to "+where+(y?" and "+y+" moved to "+dName(src.d)+" "+catNames[src.ci].toLowerCase():"")+".";
+}
 function slotAt(clientX,clientY){
   var b=canvas.getBoundingClientRect(); if (clientX<b.left||clientX>b.right||clientY<b.top||clientY>b.bottom) return null;
   var x=(clientX-b.left)*1920/b.width, y=(clientY-b.top)*PAGE_H/b.height;
@@ -871,6 +925,17 @@ function renderPantry(){
         (where[r.i]?'<span class="on">'+where[r.i]+'</span>':'')+'</div>';
     });
   });
+  // single foods (the "Side" rows of the sheet) under dinner: drag one onto any food on the menu
+  var sk=Object.keys(sideInfo).filter(function(k){ return !q || k.indexOf(q)>=0; }).sort();
+  if (sk.length){
+    var used={}; menu.forEach(function(day,d){ day.forEach(function(_,c){ mealFor(d,c).forEach(function(nm){ var k=String(nm).toLowerCase(); if (sideInfo[k]){ used[k]=used[k]||[]; if (used[k].indexOf(dShort(d))<0) used[k].push(dShort(d)); } }); }); });
+    var sc=PCOL[catNames.length%PCOL.length];
+    html+='<div class="pcat" style="--c:'+sc+'">Sides &amp; extras</div><p class="pnote">Drag one onto any food on the menu to swap it in. Drop it on the top food of a meal to show it first.</p>';
+    sk.forEach(function(k){ var nm=sideInfo[k].name||k;
+      html+='<div class="pitem side'+(used[k]?' used':'')+'" style="--c:'+sc+'" data-side="'+escH(nm)+'" title="Drag onto a food on the menu">'+
+        '<span class="pe">'+pic(nm)+'</span><span class="pt"><b>'+escH(nm)+'</b></span>'+(used[k]?'<span class="on">'+used[k].join(", ")+'</span>':'')+'</div>';
+    });
+  }
   box.innerHTML=html||'<p style="color:#5a4a78">Nothing matches that search.</p>';
 }
 document.getElementById("psearch").oninput=renderPantry;
@@ -888,7 +953,7 @@ function dShort(d){ return DAYS[d].charAt(0)+DAYS[d].slice(1,3).toLowerCase(); }
 function moveWarnings(days,ci){
   var key=catNames[ci].toLowerCase(), out=[];
   days.forEach(function(d){
-    var m=mealFor(d,ci), k=kindOf(m);
+    var m=mealFor(d,ci), k=kindOf(rowFor(d,ci)); m=[rowFor(d,ci)[0]].concat(m.slice(1)); m.protein=rowFor(d,ci).protein;
     menu.forEach(function(day,dd){ day.forEach(function(idx,c){ if ((dd!==d||c!==ci) && kindOf(meals[catNames[c].toLowerCase()][idx])===k)
       out.push(m[0]+" makes two "+k+" mains this week ("+dShort(d)+" and "+dShort(dd)+")."); }); });
     if (ROTATE.indexOf(key)>=0){
@@ -909,22 +974,40 @@ function dragStart(src,ev){
 }
 function beginDrag(x,y){
   drag.on=true; document.body.classList.add("dragging");
-  var g=document.getElementById("ghost"), m=drag.src.type==="list"?meals[catNames[drag.src.ci].toLowerCase()][drag.src.i]:mealFor(drag.src.d,drag.src.ci);
-  g.textContent=pic(m[0])+" "+m[0]; g.style.display="block"; moveGhost(x,y);
+  var g=document.getElementById("ghost"), s=drag.src, nm;
+  if (s.type==="side") nm=s.name;
+  else if (s.type==="list") nm=meals[catNames[s.ci].toLowerCase()][s.i][0];
+  else nm=mealFor(s.d,s.ci)[s.li]||mealFor(s.d,s.ci)[0];
+  g.textContent=pic(nm)+" "+nm; g.style.display="block"; moveGhost(x,y);
 }
 function moveGhost(x,y){
   var g=document.getElementById("ghost"); g.style.left=x+"px"; g.style.top=y+"px";
-  var hi=document.getElementById("dropHi"), h=slotAt(x,y);
+  var hi=document.getElementById("dropHi"), food=foodDrag(drag.src,x,y), h=food||slotAt(x,y);
   if (!h){ hi.style.display="none"; return; }
   var b=canvas.getBoundingClientRect(), sx=b.width/1920, sy=b.height/PAGE_H;
   hi.style.left=(b.left+h.x*sx)+"px"; hi.style.top=(b.top+h.y*sy)+"px"; hi.style.width=(h.w*sx)+"px"; hi.style.height=(h.h*sy)+"px";
-  hi.className=h.ci===drag.src.ci?"":"bad"; hi.style.display="block";
+  hi.className=(drag.src.type==="side"||h.ci===drag.src.ci)?"":"bad"; hi.style.display="block";
+}
+// A single food is being dragged when it comes from "Sides & extras", or when a side on the menu is
+// dragged, or when the top food is dragged onto a food of its own meal.
+function foodDrag(src,x,y){
+  var l=lineAt(x,y); if (!l) return null;
+  if (src.type==="side") return l;
+  if (src.type==="menu" && (src.part!=="main" || (l.d===src.d&&l.ci===src.ci))) return l;
+  return null;
 }
 function endDrag(ev){
   if (!drag) return; var d0=drag; drag=null; clearTimeout(d0.timer);
   document.body.classList.remove("dragging"); document.getElementById("ghost").style.display="none"; document.getElementById("dropHi").style.display="none";
   if (!d0.on || !ev) return;
   if (d0.src.type==="menu") justDragged=true;
+  var f=foodDrag(d0.src,ev.clientX,ev.clientY);
+  if (f){
+    if (d0.src.type==="menu" && f.ci!==d0.src.ci){ var c0=catNames[d0.src.ci].toLowerCase(); say("A "+c0+" side can only go in a "+c0+". Try a "+c0+" row.",true); return; }
+    var fm=dropFood(d0.src,f); if (!fm) return;
+    saveMenu(); draw(); say(fm); return;
+  }
+  if (d0.src.type==="side"){ say("Drop it right on a food on the menu.",true); return; }
   var h=slotAt(ev.clientX,ev.clientY); if (!h) return;
   var ci=d0.src.ci, cat=catNames[ci].toLowerCase();
   if (h.ci!==ci){ say("A "+cat+" can only go in a "+cat+" spot. Try a "+cat+" row.",true); return; }
@@ -945,12 +1028,14 @@ function endDrag(ev){
 }
 document.getElementById("plist").addEventListener("pointerdown",function(ev){
   var el=ev.target.closest&&ev.target.closest(".pitem"); if (!el||ev.button>0) return;
-  dragStart({type:"list",ci:+el.getAttribute("data-ci"),i:+el.getAttribute("data-i")},ev);
+  if (el.hasAttribute("data-side")) dragStart({type:"side",name:el.getAttribute("data-side")},ev);
+  else dragStart({type:"list",ci:+el.getAttribute("data-ci"),i:+el.getAttribute("data-i")},ev);
   if (!drag.touch) ev.preventDefault();
 });
 canvas.addEventListener("pointerdown",function(ev){
   if (ev.button>0) return; var h=slotAt(ev.clientX,ev.clientY); if (!h) return;
-  dragStart({type:"menu",d:h.d,ci:h.ci},ev);
+  var l=lineAt(ev.clientX,ev.clientY), part=l&&l.d===h.d&&l.ci===h.ci?plateParts(h.d,h.ci)[l.li]:"main";
+  dragStart({type:"menu",d:h.d,ci:h.ci,li:l?l.li:0,part:part===undefined?"main":part},ev);
 });
 window.addEventListener("pointermove",function(ev){
   if (!drag||ev.pointerId!==drag.id) return;
@@ -1135,10 +1220,11 @@ function planFromDaily(w){
   if (!w || !w.days || !w.cats) return null;
   var cats=w.cats.map(function(c){ return String(c).toLowerCase(); }), sd=[], ok=true;
   var m=w.days.map(function(day,d){ sd[d]=[]; return catNames.map(function(name,ci){
-    var j=cats.indexOf(name.toLowerCase()), items=j>=0?(day[j]||[]):[], list=meals[name.toLowerCase()], i=-1;
-    for (var k=0;k<list.length;k++) if (items[0] && String(list[k][0]).toLowerCase()===String(items[0]).toLowerCase()){ i=k; break; }
-    if (i<0){ if (!items[0]) ok=false; i=Math.floor(Math.random()*list.length); }   // a meal taken off the food list is swapped for another
-    sd[d][ci]=[items[1]||null, items[2]||null]; return i; }); });
+    var j=cats.indexOf(name.toLowerCase()), items=j>=0?(day[j]||[]):[], list=meals[name.toLowerCase()], i=-1, at=0;
+    for (var a=0;a<items.length&&i<0;a++) for (var k=0;k<list.length;k++) if (items[a] && String(list[k][0]).toLowerCase()===String(items[a]).toLowerCase()){ i=k; at=a; break; }
+    if (i<0){ if (!items[0]) ok=false; i=Math.floor(Math.random()*list.length); at=0; }   // a meal taken off the food list is swapped for another
+    var rest=items.filter(function(_,n){ return n!==at; });
+    sd[d][ci]=[rest[0]||null, rest[1]||null]; if (at>0) sd[d][ci].push(1); return i; }); });
   return ok && m.length===DAYS.length ? {menu:m, sides:sd, id:w.id||String(Date.now())} : null;
 }
 function showWeek(off, quiet){
