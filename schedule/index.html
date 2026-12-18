@@ -45,7 +45,7 @@
     box-shadow: 0 calc(.3 * var(--u)) calc(.8 * var(--u)) rgba(0, 0, 0, .12); max-width: 100%; }
   .pill .av { flex: none; width: 2.1em; height: 2.1em; border-radius: 50%; background: #fff; color: var(--c); display: grid; place-items: center; font-weight: 800; }
   .pill .tx { min-width: 0; line-height: 1.15; }
-  .pill .tx small { display: block; font-weight: 600; font-size: .7em; opacity: .95; white-space: nowrap; }
+  .pill .tx small { display: block; font-weight: 600; font-size: .9em; opacity: .95; white-space: nowrap; }
   .pill .nm { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
 
   /* The week */
@@ -66,7 +66,7 @@
   .day .slot .pill { flex: 1 1 0; min-height: 0; flex-direction: column; justify-content: center; text-align: center; border-radius: calc(1.6 * var(--u));
     padding: var(--u); gap: calc(.8 * var(--u)); font-size: calc(3 * var(--u)); width: 100%; }
   .day .slot .pill .av { width: 2em; height: 2em; }
-  .day .slot .pill small { font-size: .64em; white-space: nowrap; }
+  .day .slot .pill small { font-size: .95em; white-space: nowrap; }
   .day .slot .open { flex: 1 1 0; display: grid; place-items: center; border: calc(.3 * var(--u)) dashed #ddd2e8; border-radius: calc(1.6 * var(--u)); padding: 0; }
   footer { padding: 0 calc(4 * var(--u)) calc(1.4 * var(--u)); font-size: calc(1.9 * var(--u)); color: var(--muted); display: flex; gap: calc(2 * var(--u)); }
   footer .key { display: flex; gap: calc(2 * var(--u)); flex-wrap: wrap; }
@@ -93,7 +93,7 @@
     .day .slot .pill { flex: 1 1 auto; width: 100%; font-size: calc(2.6 * var(--u)); padding-right: calc(1.2 * var(--u)); gap: calc(.9 * var(--u)); }
     .day .slot .pill .av { width: 1.7em; height: 1.7em; }
     .day .slot .pill .nm { font-size: 1.25em; line-height: 1.05; }
-    .day .slot .pill small { font-size: .62em; }
+    .day .slot .pill small { font-size: .85em; }
     .dname { width: calc(9 * var(--u)) !important; padding-right: calc(.4 * var(--u)); }
     .day .slot .open { flex: 0 1 auto; border: 0; padding-left: var(--u); }
   }
@@ -191,7 +191,7 @@
     padding: calc(.3 * var(--u)) calc(.8 * var(--u)); gap: calc(.8 * var(--u)); font-size: calc(2.6 * var(--u)); width: 100%; }
   body.strip .day .slot .pill .av { width: 1.6em; height: 1.6em; }
   body.strip .day .slot .pill .nm { font-size: 1.15em; line-height: 1.05; }
-  body.strip .day .slot .pill small { font-size: .6em; white-space: nowrap; }
+  body.strip .day .slot .pill small { font-size: .8em; white-space: nowrap; }
   body.strip .day .slot .open { font-size: calc(2 * var(--u)); }
   /* ---------- Tall, narrow screen (side panel of the TV page, phones): each day is split into
      two big boxes side by side, ☀️ DAY on the left and 🌙 NIGHT on the right, with big names ---------- */
@@ -246,10 +246,33 @@
   @keyframes fl-waveR { 0%, 54%, 84%, 100% { transform: rotate(0); } 60% { transform: rotate(-48deg); } 65% { transform: rotate(-22deg); }
     70% { transform: rotate(-48deg); } 75% { transform: rotate(-22deg); } }
   @keyframes fl-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-  .pill .av.emo.fa { font-size: 1.15em; }
-  .day .slot .pill .av.emo.fa { font-size: 1.3em; }
+  .pill .av.emo.fa { font-size: 1.5em; }
+  .day .slot .pill .av.emo.fa { font-size: 2.4em; }
   body.tall .now .pill .av.emo.fa { font-size: 1.6em; }
   body.tall .day .slot .pill .av.emo.fa { font-size: 1.45em; }
+  /* Small side panel / phone: no flowers, and each name is sized (by the script below) to fill its box */
+  body.tall .pill .av { display: none; }
+  body.tall .pill .tx { width: 100%; }
+  body.tall .pill .nm { line-height: 1; overflow: visible; text-overflow: clip; }
+  body.tall .pill .tx small { line-height: 1.15; margin-top: .15em; }
+  /* A shift with more than one person: the box splits into one block per person (the other shift stays whole).
+     The split blocks drop the flower so the names stay big. */
+  .day .slot.multi .pill .av { display: none; }
+  .day .slot.multi .pill { padding-top: calc(.4 * var(--u)); padding-bottom: calc(.4 * var(--u)); gap: calc(.2 * var(--u)); }
+  .day .slot.multi .pill .nm { font-size: 1.35em; }
+  /* On duty now: the shift time sits on the right side of the bar (big screens) */
+  .now .ntime { margin-left: auto; display: flex; align-items: center; gap: calc(1.2 * var(--u)); font-family: var(--fun); font-weight: 700;
+    font-size: calc(3.6 * var(--u)); color: var(--deep); white-space: nowrap; }
+  .now .ntime i { font-style: normal; opacity: .4; }
+  .now .ntime span:not(.ic) { font-size: .6em; text-transform: uppercase; letter-spacing: .06em; background: #ffe7b3; color: #7a4b00; border-radius: 99px; padding: .25em .8em; }
+  body:not(.tall):not(.strip) .now .pill small { display: none; }
+  body.tall .now .ntime, body.strip .now .ntime { display: none; }
+  /* Shift change: the person leaving is a little faded, an arrow points to who is arriving */
+  .now.change { border-color: #ffd27a; background: #fffaf0; }
+  .now .pill.out { opacity: .7; }
+  .now .arrow { font-size: calc(4 * var(--u)); color: var(--deep); line-height: 1; animation: nudge 1.4s ease-in-out infinite; }
+  @keyframes nudge { 50% { transform: translateX(calc(.8 * var(--u))); } }
+  body.tall .now .arrow { text-align: center; transform: rotate(90deg); animation: none; font-size: calc(3 * var(--u)); }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; } }
 
   /* Clock in the same rounded font as the rest of the page */
@@ -289,11 +312,11 @@
   // Each person's color. Add new staff here, e.g.  'Maria': '#e4572e',
   // Anyone not listed gets a color picked automatically.
   var STAFF_COLORS = {
-    'Barbara': '#2e9e5b',
-    'Jes': '#f28c28',
-    'Sandra': '#2b7bf0',
-    'Ahmed': '#16a596',
-    'Devetta': '#8e24aa'
+    'Barbara': '#6FDB00',
+    'Jes': '#FFC540',
+    'Katherine': '#C375FF',
+    'Ahmed': '#75DDFF',
+    'Skylerae': '#FF75F0'
   };
   var SPARE = ['#e4572e', '#0e9ddf', '#d1495b', '#16a596', '#c4507a', '#6c5ce7', '#b8860b', '#3a7d44'];
   var data = null;
@@ -313,7 +336,7 @@
   }
   // A flower next to each name (this is Blossom Hill!). Each person keeps the same flower every day,
   // so residents get to know them. Change or add people here; anyone not listed gets a flower that is not taken.
-  var MY_FLOWER = { jes: '🌺', barbara: '🌷', sandra: '🌸', ahmed: '🌻', devetta: '💐' };
+  var MY_FLOWER = { jes: '🌺', barbara: '🌷', Katherine: '🌸', ahmed: '🌻', Skylerae: '💐' };
   var FLOWERS = ['🌺', '🌻', '🌸', '🌷', '💐', '🌼', '🌹', '🏵️'];
   function cute(name) {
     var k = String(name || '').toLowerCase().trim();
@@ -327,9 +350,9 @@
   var FLOWER_COLORS = {
     jes:     { petal: '#ff6fa5', edge: '#d63b78', middle: '#ffd23f' },
     barbara: { petal: '#ff7a59', edge: '#d9472b', middle: '#ffe066' },
-    sandra:  { petal: '#ffc2dd', edge: '#e5779f', middle: '#ffd23f' },
+    katherine: { petal: '#ffc2dd', edge: '#e5779f', middle: '#ffd23f' },
     ahmed:   { petal: '#ffd400', edge: '#e0a100', middle: '#8a5a2b' },
-    devetta: { petal: '#fff07a', edge: '#d9b800', middle: '#ff9f43' }
+    skylerae: { petal: '#fff07a', edge: '#d9b800', middle: '#ff9f43' }
   };
   var SPARE_FLOWERS = [{ petal: '#b98cff', edge: '#7b4fd6', middle: '#ffd23f' }, { petal: '#7fd8ff', edge: '#2b9fd6', middle: '#ffd23f' },
     { petal: '#ffffff', edge: '#c9c9c9', middle: '#ffd23f' }, { petal: '#ffa94d', edge: '#e07b12', middle: '#8a5a2b' }];
@@ -401,13 +424,54 @@
     return !nw || [].every.call(nw.querySelectorAll('.pill, .pill small, .pill .nm'), function (el) { return el.getBoundingClientRect().right <= nr.right + 1 && el.scrollWidth <= el.clientWidth + 1; });
   }
 
+  /* Small side panel / phone: make each name as big as its box allows (filling the width),
+     with the shift time underneath as big as it can be too. */
+  function fitTall() {
+    if (!document.body.classList.contains('tall')) return;
+    document.querySelectorAll('.pill').forEach(function (p) {
+      var nm = p.querySelector('.nm'), sm = p.querySelector('small');
+      if (!nm) return;
+      var cs = getComputedStyle(p);
+      var W = p.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var H = p.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      if (W <= 0 || H <= 0) return;
+      // the time first: as wide as the box allows, but no more than about a third of the box height
+      var fs = 0;
+      if (sm) { sm.style.fontSize = '100px'; fs = Math.min(100 * (W * 0.92) / Math.max(1, sm.scrollWidth), H * 0.28); }
+      // then the name fills the rest: the full width, or the height that is left, whichever is smaller
+      nm.style.fontSize = '100px';
+      var f = Math.min(100 * (W * 0.94) / Math.max(1, nm.scrollWidth), (H - fs * 1.35) / 1.02);
+      nm.style.fontSize = f.toFixed(1) + 'px';
+      if (sm) sm.style.fontSize = fs.toFixed(1) + 'px';
+    });
+  }
+
   function render() {
     var main = document.getElementById('main');
     if (!data) { main.innerHTML = '<div class="now"><span class="none">The schedule could not be loaded right now. Trying again shortly.</span></div>'; return; }
     var now = nowMN();
     var onNow = data.shifts.filter(function (s) { return local(s.start) <= now && now < local(s.end); });
-    var html = '<div class="now"><h2><span class="wave">👋</span> On duty now</h2>' +
-      (onNow.length ? onNow.map(pill).join('') : '<span class="none">No one is scheduled right now</span>') + '</div>';
+    // Shift change: someone who just arrived (in the last 30 minutes) overlaps with someone about to leave (in the next 30 minutes)
+    var SC = 30 * 60 * 1000;
+    var arriving = onNow.filter(function (s) { return now - local(s.start) < SC; });
+    var leaving = onNow.filter(function (s) { return local(s.end) - now <= SC && arriving.indexOf(s) < 0; });
+    var change = arriving.length > 0 && leaving.length > 0;
+    var html;
+    if (change) {
+      var endT = leaving.map(function (s) { return local(s.end); }).sort(function (a, b) { return b - a; })[0];
+      html = '<div class="now change"><h2><span class="wave">🔄</span> Shift change</h2>' +
+        leaving.map(function (s) { return pill(s).replace('class="pill', 'class="pill out'); }).join('') +
+        '<span class="arrow" aria-label="hands over to">➜</span>' + arriving.map(pill).join('') +
+        '<div class="ntime"><span class="ic">🔄</span> ' + t(local(arriving[0].start)) + ' – ' + t(endT) + '</div></div>';
+    } else {
+      var ranges = [];
+      onNow.forEach(function (s) {
+        var r = '<span class="ic ' + (isDay(s) ? 'sun">☀️' : 'moon">🌙') + '</span> ' + t(local(s.start)) + ' – ' + t(local(s.end));
+        if (ranges.indexOf(r) < 0) ranges.push(r);
+      });
+      html = '<div class="now"><h2><span class="wave">👋</span> On duty now</h2>' +
+        (onNow.length ? onNow.map(pill).join('') + '<div class="ntime">' + ranges.join('<i>·</i>') + '</div>' : '<span class="none">No one is scheduled right now</span>') + '</div>';
+    }
 
     function weekHtml(days) {
       var w = '<div class="week" style="--days:' + days + '">';
@@ -418,8 +482,8 @@
         w += '<div class="day' + (i === 0 ? ' today' : '') + '" style="--dl:' + (0.15 + i * 0.09).toFixed(2) + 's"><div class="dname"><b>' +
           (i === 0 ? 'Today' : d.toLocaleDateString('en-US', { weekday: 'short' })) + '</b><span>' +
           d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + '</span></div>' +
-          '<div class="slot"><div class="lbl"><i>☀️</i> Day</div>' + (dayS.length ? dayS.map(pill).join('') : '<span class="open">Open</span>') + '</div>' +
-          '<div class="slot"><div class="lbl"><i>🌙</i> Night</div>' + (nightS.length ? nightS.map(pill).join('') : '<span class="open">Open</span>') + '</div></div>';
+          '<div class="slot' + (dayS.length > 1 ? ' multi' : '') + '"><div class="lbl"><i>☀️</i> Day</div>' + (dayS.length ? dayS.map(pill).join('') : '<span class="open">Open</span>') + '</div>' +
+          '<div class="slot' + (nightS.length > 1 ? ' multi' : '') + '"><div class="lbl"><i>🌙</i> Night</div>' + (nightS.length ? nightS.map(pill).join('') : '<span class="open">Open</span>') + '</div></div>';
       }
       return w + '</div>';
     }
@@ -455,6 +519,7 @@
     if (narrow) {   // spread the days out to use the whole height
       var wk = main.querySelector('.week'); wk.style.gridTemplateRows = 'repeat(' + pick.days + ', minmax(max-content, 1fr))'; wk.style.alignContent = 'stretch';
     }
+    if (pick.stack !== undefined) fitTall();
     var upd = data.updated ? new Date(data.updated) : null;
     document.getElementById('upd').textContent = upd ? 'Schedule updated ' + upd.toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit', timeZone: 'America/Chicago' }) : '';
   }
@@ -469,6 +534,7 @@
   var wait;
   addEventListener('resize', function () { clearTimeout(wait); wait = setTimeout(render, 300); });
   sprinkle();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (data) render(); });
   tick(); setInterval(tick, 10000);
   load(); setInterval(load, 10 * 60 * 1000);       // check for schedule changes every 10 minutes
   setInterval(render, 60 * 1000);                    // keep "On duty now" and "Today" current

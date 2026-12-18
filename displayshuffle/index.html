@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Blossom Hill Display Shuffle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<!--
+  BLOSSOM HILL DISPLAY SHUFFLE  (blossomhill.life/displayshuffle)
+  Rotates the TV between the Menu, the Staff Schedule and TV mode, all in one page,
+  so AbleSign only needs to show this ONE web address.
+
+  HOW LONG EACH SCREEN STAYS UP (seconds) - change the numbers below:
+-->
+<script>
+  var SCREENS = [
+    { key: "menu",     name: "Today's Menu",   icon: "🍽️", url: "/menu/?recipes=none", seconds: 10 },
+    { key: "schedule", name: "Who's Working",  icon: "🗓️", url: "/schedule/", seconds: 30 },
+    { key: "tv",       name: "TV Mode",        icon: "📺", url: "/tv/",       seconds: 60 },
+    { key: "garbage",  name: "Garbage Night",  icon: "🗑️", url: "/garbage/",  seconds: 30, show: "garbage" }
+  ];
+  /*
+    GARBAGE NIGHT: the garbage screen only joins the rotation from Tuesday at GARBAGE_START (5 PM)
+    until Wednesday at 6 AM. Change the hour below (24-hour clock: 17 = 5 PM, 19 = 7 PM).
+  */
+  var GARBAGE_START = 17;
+  /*
+    You can also change things right in the web address, no editing needed:
+      /displayshuffle/?menu=10&schedule=10&tv=99   seconds for each screen
+      /displayshuffle/?order=schedule,menu,tv       a different order
+      /displayshuffle/?order=menu,schedule,tv,activities   add the activities page too
+      /displayshuffle/?bar=0                        hide the little bar at the bottom
+      /displayshuffle/?garbage=45                   show the garbage screen longer (Tuesday nights only)
+
+    With a remote or keyboard:  Right / Down / OK = next screen,  Left / Up = previous screen,
+    Space = pause / resume (handy when someone wants to read the screen longer).
+    On a touch screen: tap the right side for next, left side for previous.
+  */
+  var EXTRA = { activities: { key: "activities", name: "Things To Do", icon: "🌳", url: "/activities/?sign", seconds: 40 } };
+</script>
+<style>
+  :root { --purple: #9529d1; --deep: #5b1782; --cream: #fffaf3; --gold: #f2a541;
+          --fun: "Fredoka", "Segoe UI Rounded", "Arial Rounded MT Bold", "Open Sans", Arial, sans-serif; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: var(--cream); cursor: none; font-family: var(--fun); }
+  .stage { position: fixed; inset: 0; }
+  .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--cream);
+                  opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s linear 1s; }
+  .stage iframe.on { opacity: 1; visibility: visible; transition: opacity 1s ease, visibility 0s; z-index: 1; }
+  body.withbar .stage { bottom: 1.1vh; }
+
+  /* thin progress bar with the three screen names */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 1.1vh; background: #eadcf5; z-index: 5; }
+  .bar .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--purple), var(--gold)); }
+  .bar.paused .fill { background: #b9a6c9; }
+
+  /* "Coming up / Now showing" bubble, shown for a few seconds at each change */
+  .toast { position: fixed; right: 2vw; bottom: 3vh; z-index: 6; display: flex; align-items: center; gap: .6em;
+           background: rgba(91,23,130,.92); color: #fff; border: .35vh solid var(--gold); border-radius: 99px;
+           padding: .5em 1.2em; font-size: 2.4vh; font-weight: 600; box-shadow: 0 1vh 3vh rgba(0,0,0,.25);
+           opacity: 0; transform: translateY(2vh); transition: opacity .5s, transform .5s; pointer-events: none; }
+  .toast.show { opacity: 1; transform: none; }
+  .toast .dots { display: flex; gap: .45em; margin-left: .4em; }
+  .toast .dots i { width: 1.1vh; height: 1.1vh; border-radius: 50%; background: rgba(255,255,255,.4); display: block; }
+  .toast .dots i.on { background: var(--gold); }
+  @media (prefers-reduced-motion: reduce) { .stage iframe, .toast { transition: none; } }
+</style>
+</head>
+<body>
+<div class="stage" id="stage"></div>
+<div class="bar" id="bar"><div class="fill" id="fill"></div></div>
+<div class="toast" id="toast" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+  var p = new URLSearchParams(location.search);
+  var all = {}; SCREENS.forEach(function (s) { all[s.key] = s; }); all.activities = EXTRA.activities;
+
+  // order and seconds from the web address (optional)
+  var list = SCREENS.slice();
+  if (p.get("order")) {
+    var wanted = p.get("order").split(",").map(function (k) { return k.trim().toLowerCase(); })
+                  .filter(function (k) { return all[k]; });
+    if (wanted.length) list = wanted.map(function (k) { return all[k]; });
+  }
+  list = list.map(function (s) {
+    var sec = parseInt(p.get(s.key), 10);
+    return Object.assign({}, s, { seconds: sec >= 5 ? sec : s.seconds });
+  });
+  var SHOW_BAR = p.get("bar") !== "0";
+  if (SHOW_BAR) document.body.classList.add("withbar"); else document.getElementById("bar").remove();
+
+  // one frame per screen, all loaded up front so switching is instant and each page keeps itself up to date
+  var stage = document.getElementById("stage");
+  var frames = list.map(function (s, i) {
+    var f = document.createElement("iframe");
+    f.title = s.name; f.src = s.url; f.setAttribute("tabindex", "-1");
+    if (i === 0) f.className = "on";
+    stage.appendChild(f);
+    return f;
+  });
+
+  function nowMN() { try { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })); } catch (e) { return new Date(); } }
+  function visible(i) {
+    var sc = list[i];
+    if (sc.show !== "garbage") return true;
+    var n = nowMN(), d = n.getDay(), h = n.getHours();
+    return (d === 2 && h >= GARBAGE_START) || (d === 3 && h < 6);   // Tuesday evening until Wednesday 6 AM
+  }
+  function nextVisible(from, step) {
+    for (var k = 1; k <= list.length; k++) { var j = ((from + step * k) % list.length + list.length) % list.length; if (visible(j)) return j; }
+    return from;
+  }
+  var fill = document.getElementById("fill"), bar = document.getElementById("bar"), toast = document.getElementById("toast");
+  var cur = 0, started = Date.now(), paused = false, pausedLeft = 0, toastTimer = null;
+
+  var SHOW_BUBBLE = false;   // the "Coming up / Now showing" bubble in the bottom right corner is turned off
+  function showToast(text, idx) {
+    if (!SHOW_BUBBLE || list.length < 2) return;
+    var dots = list.map(function (_, i) { return '<i class="' + (i === idx ? "on" : "") + '"></i>'; }).join("");
+    toast.innerHTML = "<span>" + text + '</span><span class="dots">' + dots + "</span>";
+    toast.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(function () { toast.classList.remove("show"); }, 4000);
+  }
+  function go(n, step) {
+    n = (n + list.length) % list.length;
+    if (!visible(n)) n = nextVisible(n, step || 1);
+    frames[cur].classList.remove("on");
+    cur = n;
+    frames[cur].classList.add("on");
+    started = Date.now(); paused = false; if (bar) bar.classList.remove("paused");
+    showToast(list[cur].icon + " " + list[cur].name, cur);
+  }
+  function tick() {
+    var dur = list[cur].seconds * 1000;
+    var used = paused ? dur - pausedLeft : Date.now() - started;
+    if (fill) fill.style.width = Math.min(100, used / dur * 100) + "%";
+    if ((!paused && used >= dur && list.length > 1) || !visible(cur)) go(cur + 1);
+    // "Coming up" hint 5 seconds before a change
+    if (!paused && list.length > 1 && dur - used < 5000 && dur - used > 4800) {
+      var nx = nextVisible(cur, 1);
+      if (nx !== cur) showToast("Coming up: " + list[nx].icon + " " + list[nx].name, nx);
+    }
+  }
+  function togglePause() {
+    var dur = list[cur].seconds * 1000;
+    if (!paused) { pausedLeft = Math.max(0, dur - (Date.now() - started)); paused = true; if (bar) bar.classList.add("paused"); showToast("⏸️ Paused: " + list[cur].name, cur); }
+    else { started = Date.now() - (dur - pausedLeft); paused = false; if (bar) bar.classList.remove("paused"); showToast("▶️ Playing", cur); }
+  }
+  setInterval(tick, 200);
+
+  // remote control / keyboard (Fire TV remote sends arrow keys and Enter)
+  window.addEventListener("keydown", function (e) {
+    var k = e.key;
+    if (k === "ArrowRight" || k === "ArrowDown" || k === "Enter" || k === "MediaTrackNext") { go(cur + 1); e.preventDefault(); }
+    else if (k === "ArrowLeft" || k === "ArrowUp" || k === "MediaTrackPrevious") { go(cur - 1, -1); e.preventDefault(); }
+    else if (k === " " || k === "MediaPlayPause" || k === "p") { togglePause(); e.preventDefault(); }
+  });
+  // touch screens: tap right half = next, left half = previous (taps land on this page's overlay)
+  var tap = document.createElement("div");
+  tap.style.cssText = "position:fixed;inset:0;z-index:4;background:transparent";
+  tap.addEventListener("click", function (e) { if (e.clientX > innerWidth / 2) go(cur + 1); else go(cur - 1, -1); });
+  document.body.appendChild(tap);
+  // keep keyboard focus on this page (not inside a frame) so the remote keeps working
+  setInterval(function () { if (document.activeElement && document.activeElement.tagName === "IFRAME") window.focus(); }, 2000);
+
+  // fresh start each night around 3 AM (picks up any website changes)
+  setInterval(function () {
+    var n = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" }));
+    if (n.getHours() === 3 && n.getMinutes() < 2 && performance.now() > 5 * 60 * 1000) location.reload();
+  }, 30 * 1000);
+
+  if (!visible(0)) go(1); else showToast(list[0].icon + " " + list[0].name, 0);
+})();
+</script>
+</body>
+</html>
