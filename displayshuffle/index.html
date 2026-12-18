@@ -10,14 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <!--
   BLOSSOM HILL DISPLAY SHUFFLE  (blossomhill.life/displayshuffle)
-  Rotates the TV between the Menu, the Staff Schedule and TV mode, all in one page,
+  Rotates the TV between the Staff Schedule and TV mode, all in one page,
   so AbleSign only needs to show this ONE web address.
 
   HOW LONG EACH SCREEN STAYS UP (seconds) - change the numbers below:
 -->
 <script>
   var SCREENS = [
-    { key: "menu",     name: "Today's Menu",   icon: "🍽️", url: "/menu/?recipes=none", seconds: 10 },
     { key: "schedule", name: "Who's Working",  icon: "🗓️", url: "/schedule/", seconds: 30 },
     { key: "tv",       name: "TV Mode",        icon: "📺", url: "/tv/",       seconds: 60 },
     { key: "garbage",  name: "Garbage Night",  icon: "🗑️", url: "/garbage/",  seconds: 30, show: "garbage" }
@@ -29,9 +28,10 @@
   var GARBAGE_START = 17;
   /*
     You can also change things right in the web address, no editing needed:
-      /displayshuffle/?menu=10&schedule=10&tv=99   seconds for each screen
-      /displayshuffle/?order=schedule,menu,tv       a different order
-      /displayshuffle/?order=menu,schedule,tv,activities   add the activities page too
+      /displayshuffle/?schedule=10&tv=99            seconds for each screen
+      /displayshuffle/?order=tv,schedule            a different order
+      /displayshuffle/?order=menu,schedule,tv       put the menu screen back in
+      /displayshuffle/?order=schedule,tv,activities  add the activities page too
       /displayshuffle/?bar=0                        hide the little bar at the bottom
       /displayshuffle/?garbage=45                   show the garbage screen longer (Tuesday nights only)
 
@@ -39,21 +39,27 @@
     Space = pause / resume (handy when someone wants to read the screen longer).
     On a touch screen: tap the right side for next, left side for previous.
   */
-  var EXTRA = { activities: { key: "activities", name: "Things To Do", icon: "🌳", url: "/activities/?sign", seconds: 40 } };
+  var EXTRA = {
+    menu: { key: "menu", name: "Today's Menu", icon: "🍽️", url: "/menu/?recipes=none", seconds: 10 },
+    activities: { key: "activities", name: "Things To Do", icon: "🌳", url: "/activities/?sign", seconds: 40 } };
 </script>
 <style>
   :root { --purple: #9529d1; --deep: #5b1782; --cream: #fffaf3; --gold: #f2a541;
           --fun: "Fredoka", "Segoe UI Rounded", "Arial Rounded MT Bold", "Open Sans", Arial, sans-serif; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: var(--cream); cursor: none; font-family: var(--fun); }
   .stage { position: fixed; inset: 0; }
+  /* Smooth switching on small TV boxes: no cross-fade (drawing two full pages at once is what lagged).
+     The next screen is shown underneath a moment early so it is already drawn, then brought to the front.
+     Screens that are not showing have their animations paused so the TV box is not kept busy. */
   .stage iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--cream);
-                  opacity: 0; visibility: hidden; transition: opacity 1s ease, visibility 0s linear 1s; }
-  .stage iframe.on { opacity: 1; visibility: visible; transition: opacity 1s ease, visibility 0s; z-index: 1; }
+                  visibility: hidden; z-index: 0; }
+  .stage iframe.ready { visibility: visible; z-index: 1; }
+  .stage iframe.on { visibility: visible; z-index: 2; }
   body.withbar .stage { bottom: 1.1vh; }
 
   /* thin progress bar with the three screen names */
   .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 1.1vh; background: #eadcf5; z-index: 5; }
-  .bar .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--purple), var(--gold)); }
+  .bar .fill { height: 100%; width: 100%; transform: scaleX(0); transform-origin: left center; background: linear-gradient(90deg, var(--purple), var(--gold)); }
   .bar.paused .fill { background: #b9a6c9; }
 
   /* "Coming up / Now showing" bubble, shown for a few seconds at each change */
@@ -65,7 +71,7 @@
   .toast .dots { display: flex; gap: .45em; margin-left: .4em; }
   .toast .dots i { width: 1.1vh; height: 1.1vh; border-radius: 50%; background: rgba(255,255,255,.4); display: block; }
   .toast .dots i.on { background: var(--gold); }
-  @media (prefers-reduced-motion: reduce) { .stage iframe, .toast { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .toast { transition: none; } }
 </style>
 </head>
 <body>
@@ -77,7 +83,7 @@
 (function () {
   "use strict";
   var p = new URLSearchParams(location.search);
-  var all = {}; SCREENS.forEach(function (s) { all[s.key] = s; }); all.activities = EXTRA.activities;
+  var all = {}; SCREENS.forEach(function (s) { all[s.key] = s; }); Object.keys(EXTRA).forEach(function (k) { all[k] = EXTRA[k]; });
 
   // order and seconds from the web address (optional)
   var list = SCREENS.slice();
@@ -99,9 +105,28 @@
     var f = document.createElement("iframe");
     f.title = s.name; f.src = s.url; f.setAttribute("tabindex", "-1");
     if (i === 0) f.className = "on";
+    f.addEventListener("load", function () { setTimeout(function () { sleep(f, !f.classList.contains("on") && !f.classList.contains("ready")); }, 1500); });
     stage.appendChild(f);
     return f;
   });
+
+  // Pause (or restart) the animations of a screen, and of any page shown inside it.
+  var PAUSE_CSS = "*,*::before,*::after{animation-play-state:paused!important}";
+  function sleep(frame, asleep) {
+    try {
+      var doc = frame.contentDocument; if (!doc || !doc.documentElement) return;
+      var st = doc.getElementById("bh-pause");
+      if (asleep && !st) { st = doc.createElement("style"); st.id = "bh-pause"; st.textContent = PAUSE_CSS; (doc.head || doc.documentElement).appendChild(st); }
+      if (!asleep && st) st.remove();
+      Array.prototype.forEach.call(doc.querySelectorAll("iframe"), function (inner) { sleep(inner, asleep); });
+    } catch (e) {}
+  }
+  // get the next screen drawn underneath the current one
+  function prepare(n) {
+    if (n === cur || frames[n].classList.contains("ready")) return;
+    frames.forEach(function (f, i) { if (i !== cur && i !== n && f.classList.contains("ready")) { f.classList.remove("ready"); sleep(f, true); } });
+    frames[n].classList.add("ready"); sleep(frames[n], false);
+  }
 
   function nowMN() { try { return new Date(new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })); } catch (e) { return new Date(); } }
   function visible(i) {
@@ -128,16 +153,18 @@
   function go(n, step) {
     n = (n + list.length) % list.length;
     if (!visible(n)) n = nextVisible(n, step || 1);
-    frames[cur].classList.remove("on");
+    var old = frames[cur];
+    frames[n].classList.add("on"); frames[n].classList.remove("ready"); sleep(frames[n], false);
     cur = n;
-    frames[cur].classList.add("on");
+    if (old !== frames[cur]) { old.classList.remove("on"); old.classList.remove("ready"); sleep(old, true); }
     started = Date.now(); paused = false; if (bar) bar.classList.remove("paused");
     showToast(list[cur].icon + " " + list[cur].name, cur);
   }
   function tick() {
     var dur = list[cur].seconds * 1000;
     var used = paused ? dur - pausedLeft : Date.now() - started;
-    if (fill) fill.style.width = Math.min(100, used / dur * 100) + "%";
+    if (fill) fill.style.transform = "scaleX(" + Math.min(1, used / dur).toFixed(4) + ")";
+    if (!paused && list.length > 1 && dur - used < 2500) prepare(nextVisible(cur, 1));   // draw the next screen early
     if ((!paused && used >= dur && list.length > 1) || !visible(cur)) go(cur + 1);
     // "Coming up" hint 5 seconds before a change
     if (!paused && list.length > 1 && dur - used < 5000 && dur - used > 4800) {
@@ -151,6 +178,8 @@
     else { started = Date.now() - (dur - pausedLeft); paused = false; if (bar) bar.classList.remove("paused"); showToast("▶️ Playing", cur); }
   }
   setInterval(tick, 200);
+  // keep the screens that are not showing asleep (their own pages can load new parts later)
+  setInterval(function () { frames.forEach(function (f, i) { if (i !== cur && !f.classList.contains("ready")) sleep(f, true); }); }, 10000);
 
   // remote control / keyboard (Fire TV remote sends arrow keys and Enter)
   window.addEventListener("keydown", function (e) {
