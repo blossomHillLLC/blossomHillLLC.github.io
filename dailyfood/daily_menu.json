@@ -2,7 +2,7 @@
  "weeks": {
   "2026-12-14": {
    "id": "1797603415459",
-   "sent": "2026-12-18T14:20:03.855Z",
+   "sent": "2026-12-18T14:20:44.792Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -98,8 +98,8 @@
     [
      [
       "Cheesy Scrambled Eggs",
-      "Cereal",
-      "Blueberries"
+      "Blueberries",
+      "English Muffin"
      ],
      [
       "Beef & Rice Bowl",
@@ -132,8 +132,8 @@
    ]
   },
   "2026-12-21": {
-   "id": "1797603413879",
-   "sent": "2026-12-18T14:19:03.386Z",
+   "id": "1797603635823",
+   "sent": "2026-12-18T14:20:35.823Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -143,9 +143,9 @@
    "days": [
     [
      [
-      "Apple Cinnamon Pancakes",
-      "Yogurt",
-      "Pear Cup"
+      "Egg & Potato Breakfast Burrito",
+      "Cottage Cheese",
+      "Strawberries"
      ],
      [
       "Chicken Chef Salad",
@@ -160,14 +160,65 @@
     ],
     [
      [
-      "Spinach & Cheese Omelet",
-      "Cereal",
+      "Scrambled Eggs",
+      "Toast with Jam",
       "Strawberries"
      ],
      [
-      "Tuna Melt Sandwich",
-      "Tomato Soup",
-      "Orange Slices"
+      "Crispy Fish Sandwich",
+      "French Fries",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Garlic Butter Chicken & Roasted Potatoes",
+      "Roasted Carrots",
+      "Apple Slices"
+     ]
+    ],
+    [
+     [
+      "Mushroom & Cheese Omelet",
+      "English Muffin",
+      "Strawberries"
+     ],
+     [
+      "Cheeseburger Macaroni",
+      "Steamed Broccoli",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Baked Salmon with Rice",
+      "Cucumber Salad",
+      "Peach Cup"
+     ]
+    ],
+    [
+     [
+      "French Toast",
+      "Turkey Sausage",
+      "Blueberries"
+     ],
+     [
+      "Chicken Quesadilla",
+      "Seasoned Corn",
+      "Pineapple Cup"
+     ],
+     [
+      "Pasta & Meatballs",
+      "Steamed Broccoli",
+      "Garlic Toast"
+     ]
+    ],
+    [
+     [
+      "Pancakes",
+      "Turkey Sausage",
+      "Blueberries"
+     ],
+     [
+      "Fish Tacos",
+      "Seasoned Corn",
+      "Apple Slices"
      ],
      [
       "Chicken Stir-Fry with Rice",
@@ -177,9 +228,9 @@
     ],
     [
      [
-      "Scrambled Eggs",
-      "Toast with Jam",
-      "Strawberries"
+      "Apple Cinnamon Oatmeal",
+      "Yogurt",
+      "Blueberries"
      ],
      [
       "Beef & Rice Bowl",
@@ -194,59 +245,8 @@
     ],
     [
      [
-      "Peanut Butter Oatmeal",
+      "Turkey Sausage & Potato Skillet",
       "Yogurt",
-      "Apple Slices"
-     ],
-     [
-      "Chicken Quesadilla",
-      "Seasoned Corn",
-      "Pineapple Cup"
-     ],
-     [
-      "Beef Stew with Potatoes",
-      "Buttered Toast",
-      "Pear Cup"
-     ]
-    ],
-    [
-     [
-      "Cereal",
-      "Pineapple Cup",
-      "Yogurt"
-     ],
-     [
-      "Fish Tacos",
-      "Seasoned Corn",
-      "Apple Slices"
-     ],
-     [
-      "Chicken Fajitas",
-      "Garden Salad",
-      "Mixed Fruit Cup"
-     ]
-    ],
-    [
-     [
-      "Bagel with Cream Cheese",
-      "Yogurt",
-      "Blueberries"
-     ],
-     [
-      "Cheeseburger Macaroni",
-      "Steamed Broccoli",
-      "Mandarin Orange Cup"
-     ],
-     [
-      "Garlic Butter Tilapia with Quinoa",
-      "Mixed Vegetables",
-      "Apple Slices"
-     ]
-    ],
-    [
-     [
-      "Cheesy Scrambled Eggs",
-      "Cereal",
       "Blueberries"
      ],
      [
