@@ -2,7 +2,7 @@
  "weeks": {
   "2026-12-14": {
    "id": "1797603415459",
-   "sent": "2026-12-18T14:21:29.217Z",
+   "sent": "2026-12-18T17:05:01.066Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -133,7 +133,7 @@
   },
   "2026-12-21": {
    "id": "1797603635823",
-   "sent": "2026-12-18T14:20:35.823Z",
+   "sent": "2026-12-18T17:07:36.818Z",
    "cats": [
     "Breakfast",
     "Lunch",
@@ -143,9 +143,9 @@
    "days": [
     [
      [
-      "Egg & Potato Breakfast Burrito",
-      "Cottage Cheese",
-      "Strawberries"
+      "Apple Cinnamon Pancakes",
+      "Yogurt",
+      "Pear Cup"
      ],
      [
       "Chicken Chef Salad",
@@ -160,9 +160,9 @@
     ],
     [
      [
-      "Scrambled Eggs",
-      "Toast with Jam",
-      "Strawberries"
+      "Turkey Sausage & Potato Skillet",
+      "Yogurt",
+      "Blueberries"
      ],
      [
       "Crispy Fish Sandwich",
@@ -178,7 +178,7 @@
     [
      [
       "Mushroom & Cheese Omelet",
-      "English Muffin",
+      "Turkey Sausage",
       "Strawberries"
      ],
      [
@@ -194,9 +194,9 @@
     ],
     [
      [
-      "French Toast",
+      "Egg & Cheese Bagel",
       "Turkey Sausage",
-      "Blueberries"
+      "Orange Slices"
      ],
      [
       "Chicken Quesadilla",
@@ -228,9 +228,9 @@
     ],
     [
      [
-      "Apple Cinnamon Oatmeal",
+      "Peanut Butter Oatmeal",
       "Yogurt",
-      "Blueberries"
+      "Apple Slices"
      ],
      [
       "Beef & Rice Bowl",
@@ -245,8 +245,8 @@
     ],
     [
      [
-      "Turkey Sausage & Potato Skillet",
-      "Yogurt",
+      "French Toast",
+      "Turkey Sausage",
       "Blueberries"
      ],
      [
