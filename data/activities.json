@@ -1,46 +1,7 @@
 {
- "updated": "2026-12-17T09:48-06:00",
+ "updated": "2026-12-18T09:45-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "Bridge Lessons",
-   "date": "2026-12-17",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Lifelong Learning",
-   "desc": "Join us at the Lake Elmo Library for Bridge Lessons! Marilyn, a Bridge instructor, will be teaching the card-game to beginners and intermediates…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Fiber Arts Club",
-   "date": "2026-12-17",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "R.H. Stafford Library",
-   "town": "Woodbury",
-   "category": "Crafts and Hobbies",
-   "desc": "Join the Fiber Arts Club for knitting, crocheting, embroidery, and more. Each month, we will focus on a different project. Supplies will be available…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Knitting Group",
-   "date": "2026-12-17",
-   "start": "6:00 PM",
-   "end": "8:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Crafts and Hobbies",
-   "desc": "Lake Elmo Library hosts a weekly knitting group every Thursday from 6 to 8 p.m. in the Rosalie E. Wahl Community Room. Bring your current project to…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "On Our Quilt Time at Cottage Grove Service Center",
    "date": "2026-12-18",
@@ -289,19 +250,6 @@
    "cost": "free"
   },
   {
-   "title": "Bridge Lessons",
-   "date": "2026-12-31",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Lifelong Learning",
-   "desc": "Join us at the Lake Elmo Library for Bridge Lessons! Marilyn, a Bridge instructor, will be teaching the card-game to beginners and intermediates…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
    "title": "500 Cards",
    "date": "2027-01-02",
    "start": "10:30 AM",
@@ -416,6 +364,45 @@
    "category": "Crafts and Hobbies",
    "desc": "Join our knitting group at Lake Elmo Library! Bring your current project to work on, share your expertise with others, or simply come to get inspired…",
    "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "On Our Quilt Time at Cottage Grove Service Center",
+   "date": "2027-01-08",
+   "start": "10:00 AM",
+   "end": "2:00 PM",
+   "allDay": false,
+   "place": "Cottage Grove Service Center",
+   "town": "Cottage Grove",
+   "category": "Crafts and Hobbies",
+   "desc": "Are you working on a quilting project? Meet fellow quilters from 10 a.m. to 2 p.m. every Friday at Cottage Grove Service Center, 13000 Ravine Parkway…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "R.H. Stafford Friday Morning Senior Book Club",
+   "date": "2027-01-08",
+   "start": "10:30 AM",
+   "end": "12:00 PM",
+   "allDay": false,
+   "place": "R.H. Stafford Library",
+   "town": "Woodbury",
+   "category": "Book Clubs",
+   "desc": "This month's selection is Remarkably Bright Creatures by Shelby Van Pelt. Read the book and join the group for a discussion. The Friday Morning…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Winter Clothing Swap",
+   "date": "2027-01-08",
+   "start": "11:00 AM",
+   "end": "2:00 PM",
+   "allDay": false,
+   "place": "Historic Courthouse",
+   "town": "Washington County",
+   "category": "Community",
+   "desc": "Stop by to shop for free, gently used winter apparel and accessories. Donations are not required to participate. Unclaimed clothing will be donated.",
+   "source": "Washington County",
    "cost": "free"
   }
  ]
