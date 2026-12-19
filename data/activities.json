@@ -1,59 +1,7 @@
 {
- "updated": "2026-12-18T09:45-06:00",
+ "updated": "2026-12-19T08:58-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "On Our Quilt Time at Cottage Grove Service Center",
-   "date": "2026-12-18",
-   "start": "10:00 AM",
-   "end": "2:00 PM",
-   "allDay": false,
-   "place": "Cottage Grove Service Center",
-   "town": "Cottage Grove",
-   "category": "Crafts and Hobbies",
-   "desc": "Are you working on a quilting project? Meet fellow quilters from 10 a.m. to 2 p.m. every Friday at Cottage Grove Service Center, 13000 Ravine Parkway…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "1:1 Genealogy Help",
-   "date": "2026-12-18",
-   "start": "2:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "R.H. Stafford Library",
-   "town": "Woodbury",
-   "category": "Lifelong Learning",
-   "desc": "Have you hit a roadblock in your genealogy (family history) research, or are you not sure where to begin? Sign up for a one-hour, one-on-one session…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Family Art Cart",
-   "date": "2026-12-18",
-   "start": "3:00 PM",
-   "end": "4:30 PM",
-   "allDay": false,
-   "place": "R.H. Stafford Library",
-   "town": "Woodbury",
-   "category": "Crafts and Hobbies",
-   "desc": "Drop by R.H. Stafford Library in Woodbury on Friday afternoons to create something with our Art Cart. Each week features a different craft to…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Solstice Under the Stars",
-   "date": "2026-12-18",
-   "start": "6:00 PM",
-   "end": "8:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Park Reserve > Nordic Center",
-   "town": "Washington County",
-   "category": "Community",
-   "desc": "",
-   "source": "Washington County",
-   "cost": ""
-  },
   {
    "title": "Winter Wonderland",
    "date": "2026-12-19",
@@ -403,6 +351,71 @@
    "category": "Community",
    "desc": "Stop by to shop for free, gently used winter apparel and accessories. Donations are not required to participate. Unclaimed clothing will be donated.",
    "source": "Washington County",
+   "cost": "free"
+  },
+  {
+   "title": "Bird Hike at Lake Elmo Park Reserve",
+   "date": "2027-01-09",
+   "start": "9:00 AM",
+   "end": "10:30 AM",
+   "allDay": false,
+   "place": "Lake Elmo Park Reserve > Nordic Center",
+   "town": "Washington County",
+   "category": "Community",
+   "desc": "Meet at Trailhead Kiosk.",
+   "source": "Washington County",
+   "cost": ""
+  },
+  {
+   "title": "Indoor Market",
+   "date": "2027-01-09",
+   "start": "9:00 AM",
+   "end": "1:00 PM",
+   "allDay": false,
+   "place": "Discovery Center",
+   "town": "Oakdale",
+   "category": "Community",
+   "desc": "",
+   "source": "Oakdale",
+   "cost": ""
+  },
+  {
+   "title": "500 Cards",
+   "date": "2027-01-09",
+   "start": "10:30 AM",
+   "end": "1:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Games and Gaming",
+   "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Winter Clothing Swap",
+   "date": "2027-01-09",
+   "start": "11:00 AM",
+   "end": "2:00 PM",
+   "allDay": false,
+   "place": "Historic Courthouse",
+   "town": "Washington County",
+   "category": "Community",
+   "desc": "Stop by to shop for free, gently used winter apparel and accessories. Donations are not required to participate. Unclaimed clothing will be donated.",
+   "source": "Washington County",
+   "cost": "free"
+  },
+  {
+   "title": "Let's Make Stuff: Paint and Pass",
+   "date": "2027-01-09",
+   "start": "2:00 PM",
+   "end": "4:00 PM",
+   "allDay": false,
+   "place": "Oakdale Library",
+   "town": "Oakdale",
+   "category": "Crafts and Hobbies",
+   "desc": "Join us for Let's Make Stuff! to get crafty and learn something new. In this class, each participant will create amazing works of group art with the…",
+   "source": "Washington County Library",
    "cost": "free"
   }
  ]
