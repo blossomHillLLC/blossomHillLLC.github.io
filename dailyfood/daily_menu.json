@@ -1,267 +1,5 @@
 {
  "weeks": {
-  "2026-12-14": {
-   "id": "1797603415459",
-   "sent": "2026-12-18T17:05:01.066Z",
-   "cats": [
-    "Breakfast",
-    "Lunch",
-    "Dinner"
-   ],
-   "servings": 2,
-   "days": [
-    [
-     [
-      "Egg & Potato Breakfast Burrito",
-      "Cottage Cheese",
-      "Strawberries"
-     ],
-     [
-      "Chicken Chef Salad",
-      "Cottage Cheese",
-      "Apple Slices"
-     ],
-     [
-      "Meatball Alfredo Pasta",
-      "Sautéed Spinach",
-      "Peach Cup"
-     ]
-    ],
-    [
-     [
-      "Spinach & Cheese Omelet",
-      "Cereal",
-      "Strawberries"
-     ],
-     [
-      "Tuna Melt Sandwich",
-      "Tomato Soup",
-      "Orange Slices"
-     ],
-     [
-      "Garlic Butter Chicken & Roasted Potatoes",
-      "Roasted Carrots",
-      "Apple Slices"
-     ]
-    ],
-    [
-     [
-      "Bagel with Cream Cheese",
-      "Yogurt",
-      "Blueberries"
-     ],
-     [
-      "Cheeseburger Macaroni",
-      "Steamed Broccoli",
-      "Mandarin Orange Cup"
-     ],
-     [
-      "Baked Salmon with Rice",
-      "Cucumber Salad",
-      "Peach Cup"
-     ]
-    ],
-    [
-     [
-      "Pancakes",
-      "Turkey Sausage",
-      "Blueberries"
-     ],
-     [
-      "Turkey & Cream Cheese Wrap",
-      "Tomato Soup",
-      "Pineapple Cup"
-     ],
-     [
-      "Sloppy Joes",
-      "Seasoned Corn",
-      "Pear Cup"
-     ]
-    ],
-    [
-     [
-      "Cereal",
-      "Pineapple Cup",
-      "Yogurt"
-     ],
-     [
-      "Fish Tacos",
-      "Seasoned Corn",
-      "Apple Slices"
-     ],
-     [
-      "BBQ Chicken with Quinoa",
-      "Mixed Vegetables",
-      "Pear Cup"
-     ]
-    ],
-    [
-     [
-      "Cheesy Scrambled Eggs",
-      "Blueberries",
-      "English Muffin"
-     ],
-     [
-      "Beef & Rice Bowl",
-      "Seasoned Corn",
-      "Apple Slices"
-     ],
-     [
-      "Baked Salmon & Baked Potato",
-      "Steamed Broccoli",
-      "Apple Slices"
-     ]
-    ],
-    [
-     [
-      "Apple Cinnamon Oatmeal",
-      "Cottage Cheese",
-      "Blueberries"
-     ],
-     [
-      "Chicken Quesadilla",
-      "Seasoned Corn",
-      "Pineapple Cup"
-     ],
-     [
-      "Pasta & Meatballs",
-      "Steamed Broccoli",
-      "Garlic Toast"
-     ]
-    ]
-   ]
-  },
-  "2026-12-21": {
-   "id": "1797603635823",
-   "sent": "2026-12-18T17:36:10.642Z",
-   "cats": [
-    "Breakfast",
-    "Lunch",
-    "Dinner"
-   ],
-   "servings": 2,
-   "days": [
-    [
-     [
-      "Apple Cinnamon Pancakes",
-      "Yogurt",
-      "Pear Cup"
-     ],
-     [
-      "Chicken Chef Salad",
-      "Cottage Cheese",
-      "Apple Slices"
-     ],
-     [
-      "Meatball Alfredo Pasta",
-      "Sautéed Spinach",
-      "Peach Cup"
-     ]
-    ],
-    [
-     [
-      "Egg & Cheese Bagel",
-      "Turkey Sausage",
-      "Orange Slices"
-     ],
-     [
-      "Crispy Fish Sandwich",
-      "French Fries",
-      "Mandarin Orange Cup"
-     ],
-     [
-      "Garlic Butter Chicken & Roasted Potatoes",
-      "Roasted Carrots",
-      "Apple Slices"
-     ]
-    ],
-    [
-     [
-      "Turkey Sausage & Potato Skillet",
-      "Yogurt",
-      "Blueberries"
-     ],
-     [
-      "Turkey & Cheese Sandwich",
-      "Carrot Sticks",
-      "Orange Slices"
-     ],
-     [
-      "Baked Salmon with Rice",
-      "Cucumber Salad",
-      "Peach Cup"
-     ]
-    ],
-    [
-     [
-      "Mushroom & Cheese Omelet",
-      "Turkey Sausage",
-      "Strawberries"
-     ],
-     [
-      "Chicken Quesadilla",
-      "Seasoned Corn",
-      "Pineapple Cup"
-     ],
-     [
-      "Pasta & Meatballs",
-      "Steamed Broccoli",
-      "Garlic Toast"
-     ]
-    ],
-    [
-     [
-      "Bagel with Cream Cheese",
-      "Yogurt",
-      "Blueberries"
-     ],
-     [
-      "Tuna Melt Sandwich",
-      "Tomato Soup",
-      "Orange Slices"
-     ],
-     [
-      "Chicken Stir-Fry with Rice",
-      "Cucumber Slices",
-      "Pineapple Cup"
-     ]
-    ],
-    [
-     [
-      "Peanut Butter Oatmeal",
-      "Yogurt",
-      "Apple Slices"
-     ],
-     [
-      "Beef & Rice Bowl",
-      "Seasoned Corn",
-      "Apple Slices"
-     ],
-     [
-      "Baked Tilapia & Roasted Potatoes",
-      "Steamed Broccoli",
-      "Mandarin Orange Cup"
-     ]
-    ],
-    [
-     [
-      "French Toast",
-      "Turkey Sausage",
-      "Blueberries"
-     ],
-     [
-      "Chicken Ranch Wrap",
-      "Cucumber Slices",
-      "Cottage Cheese"
-     ],
-     [
-      "Sloppy Joes",
-      "Seasoned Corn",
-      "Pear Cup"
-     ]
-    ]
-   ]
-  },
   "2026-11-30": {
    "id": "1796017356722",
    "sent": "2026-11-30T06:25:45.815Z",
@@ -542,6 +280,268 @@
       "Fish & Chips",
       "Coleslaw",
       "Apple Slices"
+     ]
+    ]
+   ]
+  },
+  "2026-12-14": {
+   "id": "1796873536921",
+   "sent": "2026-12-18T01:42:51.932Z",
+   "cats": [
+    "Breakfast",
+    "Lunch",
+    "Dinner"
+   ],
+   "servings": 4,
+   "days": [
+    [
+     [
+      "Egg & Potato Breakfast Burrito",
+      "Cottage Cheese",
+      "Strawberries"
+     ],
+     [
+      "Chicken Chef Salad",
+      "Cottage Cheese",
+      "Apple Slices"
+     ],
+     [
+      "Meatball Alfredo Pasta",
+      "Sautéed Spinach",
+      "Peach Cup"
+     ]
+    ],
+    [
+     [
+      "Spinach & Cheese Omelet",
+      "Cereal",
+      "Strawberries"
+     ],
+     [
+      "Tuna Melt Sandwich",
+      "Tomato Soup",
+      "Orange Slices"
+     ],
+     [
+      "Garlic Butter Chicken & Roasted Potatoes",
+      "Roasted Carrots",
+      "Apple Slices"
+     ]
+    ],
+    [
+     [
+      "Bagel with Cream Cheese",
+      "Yogurt",
+      "Blueberries"
+     ],
+     [
+      "Cheeseburger Macaroni",
+      "Steamed Broccoli",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Baked Salmon with Rice",
+      "Cucumber Salad",
+      "Peach Cup"
+     ]
+    ],
+    [
+     [
+      "Pancakes",
+      "Turkey Sausage",
+      "Blueberries"
+     ],
+     [
+      "Turkey & Cream Cheese Wrap",
+      "Tomato Soup",
+      "Pineapple Cup"
+     ],
+     [
+      "Sloppy Joes",
+      "Seasoned Corn",
+      "Pear Cup"
+     ]
+    ],
+    [
+     [
+      "Cereal",
+      "Pineapple Cup",
+      "Yogurt"
+     ],
+     [
+      "Fish Tacos",
+      "Seasoned Corn",
+      "Apple Slices"
+     ],
+     [
+      "BBQ Chicken with Quinoa",
+      "Mixed Vegetables",
+      "Pear Cup"
+     ]
+    ],
+    [
+     [
+      "Cheesy Scrambled Eggs",
+      "Blueberries",
+      "English Muffin"
+     ],
+     [
+      "Beef & Rice Bowl",
+      "Seasoned Corn",
+      "Apple Slices"
+     ],
+     [
+      "Baked Salmon & Baked Potato",
+      "Steamed Broccoli",
+      "Apple Slices"
+     ]
+    ],
+    [
+     [
+      "Egg & Cheese Bagel",
+      "Turkey Sausage",
+      "Orange Slices"
+     ],
+     [
+      "Chicken Chef Salad",
+      "Carrot Sticks",
+      "Peach Cup"
+     ],
+     [
+      "BBQ Chicken with Quinoa",
+      "Roasted Carrots",
+      "Orange Slices"
+     ]
+    ]
+   ]
+  },
+  "2026-12-21": {
+   "id": "1797557724771",
+   "sent": "2026-12-20T06:10:25.309Z",
+   "cats": [
+    "Breakfast",
+    "Lunch",
+    "Dinner"
+   ],
+   "servings": 4,
+   "days": [
+    [
+     [
+      "Egg & Potato Breakfast Burrito",
+      "Cottage Cheese",
+      "Strawberries"
+     ],
+     [
+      "Chicken Chef Salad",
+      "Cottage Cheese",
+      "Apple Slices"
+     ],
+     [
+      "Meatball Alfredo Pasta",
+      "Sautéed Spinach",
+      "Peach Cup"
+     ]
+    ],
+    [
+     [
+      "French Toast",
+      "Turkey Sausage",
+      "Blueberries"
+     ],
+     [
+      "Crispy Fish Sandwich",
+      "French Fries",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "BBQ Chicken with Quinoa",
+      "Mixed Vegetables",
+      "Pear Cup"
+     ]
+    ],
+    [
+     [
+      "Egg & Cheese Bagel",
+      "Turkey Sausage",
+      "Orange Slices"
+     ],
+     [
+      "Beef & Rice Bowl",
+      "Seasoned Corn",
+      "Apple Slices"
+     ],
+     [
+      "Baked Salmon with Rice",
+      "Cucumber Salad",
+      "Peach Cup"
+     ]
+    ],
+    [
+     [
+      "Cheesy Scrambled Eggs",
+      "English Muffin",
+      "Blueberries"
+     ],
+     [
+      "Chicken Quesadilla",
+      "Seasoned Corn",
+      "Pineapple Cup"
+     ],
+     [
+      "Sloppy Joes",
+      "Seasoned Corn",
+      "Pear Cup"
+     ]
+    ],
+    [
+     [
+      "Peanut Butter Oatmeal",
+      "Yogurt",
+      "Apple Slices"
+     ],
+     [
+      "Fish Tacos",
+      "Seasoned Corn",
+      "Apple Slices"
+     ],
+     [
+      "Chicken Fajitas",
+      "Garden Salad",
+      "Pineapple Cup"
+     ]
+    ],
+    [
+     [
+      "Pancakes",
+      "Turkey Sausage",
+      "Blueberries"
+     ],
+     [
+      "Cheeseburger Macaroni",
+      "Steamed Broccoli",
+      "Mandarin Orange Cup"
+     ],
+     [
+      "Baked Salmon & Baked Potato",
+      "Steamed Broccoli",
+      "Apple Slices"
+     ]
+    ],
+    [
+     [
+      "Egg & Cheese English Muffin",
+      "Turkey Sausage",
+      "Apple Slices"
+     ],
+     [
+      "Turkey & Cream Cheese Wrap",
+      "Tomato Soup",
+      "Pineapple Cup"
+     ],
+     [
+      "Beef Stew with Potatoes",
+      "Buttered Toast",
+      "Pear Cup"
      ]
     ]
    ]
