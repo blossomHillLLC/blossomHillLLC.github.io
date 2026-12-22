@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21T12:54-06:00",
+ "updated": "2026-12-22T10:43-06:00",
  "problems": [],
  "events": [
   {
@@ -77,6 +77,19 @@
    "town": "Lake Elmo",
    "category": "Games and Gaming",
    "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Meditation Monday",
+   "date": "2026-12-28",
+   "start": "1:00 PM",
+   "end": "1:45 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Health and Wellness",
+   "desc": "Consider joining us for Meditation Monday at Lake Elmo Library. This session includes about 10 minutes of secular meditation instruction, followed by…",
    "source": "Washington County Library",
    "cost": "free"
   },
@@ -389,6 +402,32 @@
    "town": "Cottage Grove",
    "category": "Crafts and Hobbies",
    "desc": "Do you have a project you are working on that uses needles — knitting, crocheting, embroidery? Join fellow enthusiasts at the Cottage Grove Service…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Blazing Needles at Cottage Grove Service Center",
+   "date": "2027-01-12",
+   "start": "10:00 AM",
+   "end": "12:00 PM",
+   "allDay": false,
+   "place": "Cottage Grove Service Center",
+   "town": "Cottage Grove",
+   "category": "Crafts and Hobbies",
+   "desc": "Do you have a needlework project you are working on? Join fellow enthusiasts for camaraderie, inspiration, and ideas on Tuesday mornings from 10 a.m…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Memory Café hosted by FamilyMeans",
+   "date": "2027-01-12",
+   "start": "1:00 PM",
+   "end": "2:00 PM",
+   "allDay": false,
+   "place": "R.H. Stafford Library",
+   "town": "Woodbury",
+   "category": "Lifelong Learning",
+   "desc": "Memory Café is a welcoming gathering place for people experiencing memory loss, such as Alzheimer's disease and other forms of dementia, and for…",
    "source": "Washington County Library",
    "cost": "free"
   }
