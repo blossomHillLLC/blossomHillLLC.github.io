@@ -651,8 +651,8 @@ function drawCards(){
     var lh=70, lw=lh*logoImg.naturalWidth/logoImg.naturalHeight;
     c.fillStyle="#fff"; rrect(c,tx,11,lw+20,lh+14,12); c.fill(); c.drawImage(logoImg,tx+10,18,lw,lh); tx+=lw+46;
   }
-  c.fillStyle="#fff"; c.font="700 50px "+F_FUN; c.fillText("Blossom Hill Menu",tx,56);
-  c.font="600 28px "+F_FUN; c.fillText("Week of "+dLabel(weekOffset(menuWeek()||defaultWeek())===1?1:0),tx,91);
+  c.fillStyle="#fff"; c.font="700 50px "+F_FUN; c.fillText("Blossom Hill Menu",tx,51);
+  c.font="600 28px "+F_FUN; c.fillText("Week of "+dLabel(weekOffset(menuWeek()||defaultWeek())===1?1:0),tx,83);
   if (notes.length){
     var size=29, L;
     for (;;){ c.font="600 "+size+"px "+F_FUN; L=wrap(c,notes[0],900); if (L.length<=2||size<=20) break; size-=1; }
@@ -675,8 +675,8 @@ function drawCards(){
     if (now){                                     // gold frame and a TODAY tag
       c.fillStyle="#ffe3a8"; rrect(c,x-8,P.dayY-8,w+16,P.bottom-P.dayY+20,28); c.fill();
       c.strokeStyle="#f2a541"; c.lineWidth=6; c.stroke();
-      c.fillStyle="#f2a541"; rrect(c,x+w/2-62,P.dayY-34,124,40,14); c.fill();
-      c.fillStyle="#3a1a00"; c.textAlign="center"; c.font="700 23px "+F_FUN; c.fillText("TODAY",x+w/2,P.dayY-9);
+      c.fillStyle="#f2a541"; rrect(c,x+w/2-62,P.dayY-27,124,33,12); c.fill();
+      c.fillStyle="#3a1a00"; c.textAlign="center"; c.font="700 21px "+F_FUN; c.fillText("TODAY",x+w/2,P.dayY-7);
     }
     c.fillStyle=now?"#f2a541":"#5b1782"; rrect(c,x,P.dayY,w,P.dayH,23); c.fill();
     c.fillStyle=now?"#3a1a00":"#fff"; c.textAlign="center"; c.font="700 30px "+F_FUN; c.fillText(name,x+w/2,P.dayY+34);
