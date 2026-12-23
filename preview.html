@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Holiday and weather preview | Blossom Hill</title>
+<!-- For Blossom Hill staff only: click a button to see the home page with that holiday or weather. Nothing here changes the real website. -->
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{display:flex;flex-direction:column;font-family:"Open Sans","Segoe UI",Arial,sans-serif;background:#f6effc;color:#2b1440}
+header{padding:10px 14px;border-bottom:3px solid #9529d1;background:#fff}.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}.row b{width:80px;font-size:16px}
+button{font:600 15px/1.2 inherit;font-family:inherit;padding:8px 12px;border:2px solid #c9a8ee;border-radius:99px;background:#fff;color:#4b1a78;cursor:pointer}button:hover{background:#f1e4fc}button.on{background:#9529d1;border-color:#9529d1;color:#fff}
+iframe{flex:1;width:100%;border:0;background:#fff}
+</style></head><body>
+<header><div class="row"><b>Holiday</b><button data-holiday="christmas" class=on><span>🎄</span> Christmas</button><button data-holiday="newyear"><span>🎉</span> New Year</button><button data-holiday="mlk"><span>🕊️</span> Martin Luther King Jr. Day</button><button data-holiday="valentines"><span>❤️</span> Valentine's Day</button><button data-holiday="stpatrick"><span>🍀</span> St. Patrick's Day</button><button data-holiday="easter"><span>🐣</span> Easter</button><button data-holiday="eidfitr"><span>🌙</span> Eid al-Fitr</button><button data-holiday="eidadha"><span>🐑</span> Eid al-Adha</button><button data-holiday="mothersday"><span>💐</span> Mother's Day</button><button data-holiday="memorial"><span>🌹</span> Memorial Day</button><button data-holiday="juneteenth"><span>⭐</span> Juneteenth</button><button data-holiday="fathersday"><span>💙</span> Father's Day</button><button data-holiday="july4"><span>🎆</span> 4th of July</button><button data-holiday="laborday"><span>⭐</span> Labor Day</button><button data-holiday="halloween"><span>🎃</span> Halloween</button><button data-holiday="veterans"><span>⭐</span> Veterans Day</button><button data-holiday="thanksgiving"><span>🦃</span> Thanksgiving</button><button data-holiday="hanukkah"><span>🕎</span> Hanukkah</button><button data-holiday="none"><span>🌸</span> No holiday</button></div><div class="row"><b>Weather</b><button data-weather="petals" class=on><span>🌸</span> Petals (normal)</button><button data-weather="windy"><span>🍃</span> Windy</button><button data-weather="snow"><span>❄️</span> Snow</button><button data-weather="rain"><span>🌧️</span> Rain</button><button data-weather="storm"><span>⛈️</span> Storm</button><button data-weather="sleet"><span>🌨️</span> Sleet</button><button data-weather="fog"><span>🌫️</span> Fog</button><button data-weather="cloudy"><span>☁️</span> Cloudy</button></div><div class="row"><b>Day</b><button data-day="of" class=on><span>📅</span> The holiday itself</button><button data-day="before"><span>🗓️</span> Days before</button></div></header>
+<iframe id="page" title="Home page preview"></iframe>
+<script>
+var now={holiday:"christmas",weather:"petals",day:"of"},page=document.getElementById("page");
+function show(){page.src=(location.protocol==="file:"?"index.html":"/")+"?holiday="+now.holiday+"&weather="+now.weather+"&day="+now.day;}
+document.querySelector("header").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var g=b.dataset.holiday?"holiday":b.dataset.weather?"weather":"day";now[g]=b.dataset[g];
+document.querySelectorAll("button[data-"+g+"]").forEach(function(x){x.classList.toggle("on",x===b);});show();});
+show();
+</script></body></html>
