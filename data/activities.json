@@ -1,46 +1,7 @@
 {
- "updated": "2026-12-23T10:35-06:00",
+ "updated": "2026-12-24T10:28-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "American Mah Jongg",
-   "date": "2026-12-23",
-   "start": "1:00 PM",
-   "end": "4:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Games and Gaming",
-   "desc": "Join us every Wednesday (except holidays) for American Mah Jongg at Lake Elmo Library in the Rosalie E. Wahl Room. This program is intended for…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Adult Cards",
-   "date": "2026-12-23",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "Discovery Center",
-   "town": "Oakdale",
-   "category": "Community",
-   "desc": "",
-   "source": "Oakdale",
-   "cost": ""
-  },
-  {
-   "title": "Stitches & Giggles",
-   "date": "2026-12-23",
-   "start": "5:00 PM",
-   "end": "7:00 PM",
-   "allDay": false,
-   "place": "Oakdale Library",
-   "town": "Oakdale",
-   "category": "Crafts and Hobbies",
-   "desc": "All ages and skill levels are welcome at this knitting, crocheting, and crafting group, which meets every Wednesday at Oakdale Library. Some supplies…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "500 Cards",
    "date": "2026-12-26",
@@ -428,6 +389,32 @@
    "town": "Oakdale",
    "category": "Crafts and Hobbies",
    "desc": "All ages and skill levels are welcome at this knitting, crocheting, and crafting group at Oakdale Library. Stitches & Giggles meets every Wednesday…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Bridge Lessons",
+   "date": "2027-01-14",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Lifelong Learning",
+   "desc": "Join us at the Lake Elmo Library for Bridge Lessons! Marilyn, a Bridge instructor, will introduce beginners and intermediate players to the card game…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Knitting Group",
+   "date": "2027-01-14",
+   "start": "6:00 PM",
+   "end": "8:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Crafts and Hobbies",
+   "desc": "Join our knitting group at Lake Elmo Library! Bring your current project to work on, share your expertise with others, or simply come to get inspired…",
    "source": "Washington County Library",
    "cost": "free"
   }
