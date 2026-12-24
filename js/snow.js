@@ -18,6 +18,7 @@
     var FLAKES = 1;            // how much falls: 0.5 = half, 2 = double
     var PILE = 1;              // how deep the snow piles are: 0.5 = thin, 1.5 = thick
     var GROW_SECONDS = 9;      // how long the piles take to build up
+    var BUILD_SECONDS = 150;   // snow starts light and reaches its heaviest after this many seconds
     var BRUSH = 24;            // how wide the mouse brushes the piles, in pixels (0 = the mouse does nothing to them)
     var REFILL_SECONDS = 7;    // how long a brushed spot takes to fill back in
     var STATIONS = ["KSTP", "K21D", "KMSP"];   // weather stations, tried in order: St. Paul, Lake Elmo and Minneapolis-St. Paul airports
@@ -272,6 +273,18 @@
     function glow(q, x, y, r, stops) { var a = q.createRadialGradient(x, y, 0, x, y, r); stops.forEach(function (s) { a.addColorStop(s[0], s[1]); }); q.fillStyle = a; q.beginPath(); q.arc(x, y, r, 0, 6.3); q.fill(); }
     var PIC = {
         flake: picture(32, 32, function (q) { glow(q, 16, 16, 16, [[0, "#fff"], [0.35, "#f4f8ff"], [0.62, "rgba(196,212,243,.95)"], [1, "rgba(176,196,236,0)"]]); }),
+        dot: picture(48, 48, function (q) { glow(q, 24, 24, 24, [[0, "#fff"], [0.56, "#fff"], [0.74, "rgba(150,172,220,.85)"], [0.88, "rgba(120,145,200,.3)"], [1, "rgba(120,145,200,0)"]]); }),
+        crystal: picture(96, 96, function (q) {   // a six-pointed snowflake: white, with a soft blue edge so it shows on light backgrounds
+            q.translate(48, 48); q.lineCap = "round"; q.lineJoin = "round";
+            [["rgba(104,130,188,.62)", 13], ["#ffffff", 6.4]].forEach(function (pen) {
+                q.strokeStyle = pen[0]; q.lineWidth = pen[1]; q.beginPath();
+                for (var i = 0; i < 6; i++) {
+                    var a = i * Math.PI / 3, at = function (d, side) { return [Math.sin(a) * d + Math.cos(a) * side, -Math.cos(a) * d + Math.sin(a) * side]; }, p = at(38, 0), m = at(20, 0), l = at(30, -10), n = at(30, 10);
+                    q.moveTo(0, 0); q.lineTo(p[0], p[1]); q.moveTo(l[0], l[1]); q.lineTo(m[0], m[1]); q.lineTo(n[0], n[1]);
+                }
+                q.stroke();
+            });
+        }),
         cloud: picture(520, 220, function (q) {
             [[110, 140, 70], [190, 100, 88], [285, 88, 86], [370, 118, 80], [430, 146, 58], [250, 146, 72], [330, 150, 66], [170, 152, 60]].forEach(function (b) { glow(q, b[0], b[1] + 8, b[2], [[0, "rgba(176,190,214,.5)"], [0.6, "rgba(186,199,221,.3)"], [1, "rgba(186,199,221,0)"]]); });
             [[110, 132, 62], [190, 92, 80], [285, 80, 78], [370, 110, 72], [428, 138, 50], [250, 136, 64], [330, 140, 58]].forEach(function (b) { glow(q, b[0], b[1], b[2], [[0, "rgba(255,255,255,.95)"], [0.55, "rgba(255,255,255,.7)"], [1, "rgba(255,255,255,0)"]]); });
@@ -288,7 +301,7 @@
 
     function sky() {
         var c = document.createElement("canvas"), g = c.getContext("2d"), back = document.createElement("canvas"), k = back.getContext("2d"), BW = 0, BH = 0, W, H, R, last = 0, going = false, t = 0;
-        var flakes = [], drops = [], clouds = [], mists = [], petals = [], fade = { fog: 0, clouds: 0 }, tops = [], topsAt = 0;
+        var flakes = [], drops = [], clouds = [], mists = [], petals = [], snowed = 0, fade = { fog: 0, clouds: 0 }, tops = [], topsAt = 0;
         c.id = "bh-snowfall"; c.setAttribute("aria-hidden", "true"); document.body.appendChild(c);
         back.id = "bh-sky"; back.setAttribute("aria-hidden", "true");
         // clouds and mist go inside the big photo at the top, behind the words, so nothing gets hard to read
@@ -299,13 +312,18 @@
             var after = photo.closest("picture") || photo; if (after.nextElementSibling !== back) { if (getComputedStyle(home).position === "static") home.style.position = "relative"; after.after(back); }
             var w = home.offsetWidth, h = photo.offsetHeight; if (w !== BW || h !== BH) { var fresh = Math.abs(w - BW) > 40 || !BH; BW = w; BH = h; back.width = w * R; back.height = h * R; back.style.width = w + "px"; back.style.height = h + "px"; if (fresh) scenery(); }
         }
-        function flake(any) { var z = Math.random(); return { x: rnd(-100, W + 100), y: any ? rnd(-H, 0) : -8, r: 1.6 + z * z * 3.2, v: 22 + z * 38, s: rnd(6, 22), p: rnd(0, 6.3), vx: 0, vy: 0, o: 0.55 + z * 0.45 }; }
+        // small soft dots and slowly spinning snowflakes, drifting down gently; bigger ones fall a little faster
+        function flake(any) {
+            var six = Math.random() < 0.24, z = Math.pow(Math.random(), 1.5), d = six ? rnd(13, 17) : 2.4 + z * 5.6;
+            return { x: rnd(-60, W + 60), y: any ? rnd(-20, H) : rnd(-60, -14), d: d, six: six, v: six ? rnd(46, 68) : 19 + z * 48, s: rnd(8, 30), w: Math.PI / rnd(1.6, 5), p: rnd(0, 6.3), drift: rnd(-2, 4), a: rnd(0, 6.3), turn: (Math.random() < 0.5 ? -1 : 1) * 6.283 / rnd(6.5, 18), vx: 0, vy: 0, o: six ? rnd(0.82, 1) : 0.55 + z * 0.45, seen: any ? 0 : 1 };
+        }
         function drop(any) { var z = Math.random(), lean = Math.abs(now.wind) * H * 0.35; return { x: rnd(-lean, W + lean), y: any ? rnd(-H, 0) : rnd(-60, -10), v: 620 + z * 380, l: 13 + z * 13, near: z > 0.4 }; }
         function petal() { return { x: (now.wind < 0 ? W + 20 : -20) - (now.wind < 0 ? -1 : 1) * rnd(0, W * 0.6), y: rnd(-0.1, 0.8) * H, v: rnd(90, 190), a: rnd(0, 6.3), s: rnd(0.4, 0.8), p: rnd(0, 6.3), pic: HOLPICS.length && Math.random() < (W < 700 ? 0.35 : 0.5) ? HOLPICS[Math.floor(Math.random() * HOLPICS.length)] : null }; }
         function base() { return Math.min(110, Math.max(28, W * H / 15000)) * FLAKES; }
         function wants() {
-            var k = now.kind, b = base() * now.n;
-            return { flakes: Math.min(260, Math.round(k === "snow" ? b : k === "sleet" ? b * 0.6 : 0)), drops: Math.min(420, Math.round(k === "rain" ? b * 2.2 : k === "sleet" ? b * 0.9 : 0)), petals: now.petals ? (W < 700 ? 7 : 14) : 0 };
+            var k = now.kind, b = base() * now.n, area = Math.min(1.5, Math.max(0.36, W * H / 1000000)) * FLAKES * now.n;
+            var storm = Math.min(1, snowed / BUILD_SECONDS);   // snow starts light and slowly gets heavier
+            return { flakes: Math.min(340, Math.round(k === "snow" ? area * (110 + 115 * storm) : k === "sleet" ? area * 60 : 0)), drops: Math.min(420, Math.round(k === "rain" ? b * 2.2 : k === "sleet" ? b * 0.9 : 0)), petals: now.petals ? (W < 700 ? 7 : 14) : 0 };
         }
         function size() { W = innerWidth; H = innerHeight; R = Math.min(2, devicePixelRatio || 1); c.width = W * R; c.height = H * R; }
         function scenery() {   // things that sit still or drift slowly
@@ -363,7 +381,7 @@
 
         function step(time) {
             if (paused || document.hidden) { going = false; return; }
-            var dt = Math.min(0.05, (time - last) / 1000 || 0), want = wants(), up = window.pageYOffset || 0, i; last = time; t += dt;
+            var dt = Math.min(0.05, (time - last) / 1000 || 0), want = wants(), up = window.pageYOffset || 0, i; last = time; t += dt; snowed = now.kind === "snow" ? snowed + dt : 0;
             g.setTransform(R, 0, 0, R, 0, 0); g.clearRect(0, 0, W, H);
             fade.fog += ((now.kind === "fog" ? 1 : 0) - fade.fog) * Math.min(1, dt * 1.2);
             fade.clouds += ((now.clouds ? 1 : 0) - fade.clouds) * Math.min(1, dt * 1.2);
@@ -372,7 +390,7 @@
             if (BW && BH) { k.setTransform(R, 0, 0, R, 0, 0); k.clearRect(0, 0, BW, BH); if (up < BH + 150) { scene(dt); if (HOL && HOL.fireworks) fireworks(dt); } }
 
             // snow
-            while (flakes.length < want.flakes) flakes.push(flake(true));
+            for (i = 0; i < 6 && flakes.length < want.flakes; i++) flakes.push(flake(true));   // they fade in, spread over the screen
             var gust = time - mouse.at < 120, slow = Math.pow(0.12, dt), REACH = 110;
             flakes = flakes.filter(function (f) {
                 var x = f.x + Math.sin(f.p) * f.s;
@@ -381,9 +399,12 @@
                     if (n > 0) { var sp = Math.min(1, Math.hypot(mouse.vx, mouse.vy) / 500); f.vx += (mouse.vx * 2.2 + dx / d * 1100 * sp) * n * dt; f.vy += (mouse.vy * 2.2 + dy / d * 1100 * sp) * n * dt; }
                 }
                 f.vx = Math.max(-420, Math.min(420, f.vx * slow)); f.vy = Math.max(-420, Math.min(420, f.vy * slow));
-                f.x += (f.vx + now.wind * 45) * dt; f.y += (f.v + f.vy) * dt; f.p += dt * 0.9; x = f.x + Math.sin(f.p) * f.s;
+                f.x += (f.vx + f.drift + now.wind * 34) * dt; f.y += (f.v + f.vy) * dt; f.p += dt * f.w; f.a += dt * f.turn; f.seen = Math.min(1, f.seen + dt / 3); x = f.x + Math.sin(f.p) * f.s;
                 if (f.y > H + 8 || x < -140 || x > W + 140) { if (flakes.length > want.flakes) { want.flakes++; return false; } var q = flake(false); for (var k in q) f[k] = q[k]; return true; }
-                g.globalAlpha = f.o; g.drawImage(PIC.flake, x - f.r * 1.5, f.y - f.r * 1.5, f.r * 3, f.r * 3); return true;
+                g.globalAlpha = f.o * f.seen * f.seen;
+                if (f.six) { var c6 = Math.cos(f.a) * R, s6 = Math.sin(f.a) * R, h6 = f.d * 0.6; g.setTransform(c6, s6, -s6, c6, x * R, f.y * R); g.drawImage(PIC.crystal, -h6, -h6, h6 * 2, h6 * 2); g.setTransform(R, 0, 0, R, 0, 0); }
+                else { var hd = f.d * 0.68; g.drawImage(PIC.dot, x - hd, f.y - hd, hd * 2, hd * 2); }
+                return true;
             });
 
             // rain
