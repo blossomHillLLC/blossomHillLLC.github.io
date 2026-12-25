@@ -1,20 +1,7 @@
 {
- "updated": "2026-12-24T10:28-06:00",
+ "updated": "2026-12-25T10:33-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "500 Cards",
-   "date": "2026-12-26",
-   "start": "10:30 AM",
-   "end": "1:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Games and Gaming",
-   "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "Meditation Monday",
    "date": "2026-12-28",
@@ -415,6 +402,32 @@
    "town": "Lake Elmo",
    "category": "Crafts and Hobbies",
    "desc": "Join our knitting group at Lake Elmo Library! Bring your current project to work on, share your expertise with others, or simply come to get inspired…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "On Our Quilt Time at Cottage Grove Service Center",
+   "date": "2027-01-15",
+   "start": "10:00 AM",
+   "end": "2:00 PM",
+   "allDay": false,
+   "place": "Cottage Grove Service Center",
+   "town": "Cottage Grove",
+   "category": "Crafts and Hobbies",
+   "desc": "Are you working on a quilting project? Meet fellow quilters from 10 a.m. to 2 p.m. every Friday at Cottage Grove Service Center, 13000 Ravine Parkway…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "1:1 Genealogy Help",
+   "date": "2027-01-15",
+   "start": "2:00 PM",
+   "end": "3:00 PM",
+   "allDay": false,
+   "place": "R.H. Stafford Library",
+   "town": "Woodbury",
+   "category": "Lifelong Learning",
+   "desc": "Have you hit a roadblock in your genealogy (family history) research, or are you not sure where to begin? Sign up for a one-hour, one-on-one session…",
    "source": "Washington County Library",
    "cost": "free"
   }
