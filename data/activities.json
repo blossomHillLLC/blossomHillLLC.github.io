@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T10:33-06:00",
+ "updated": "2026-12-26T09:40-06:00",
  "problems": [],
  "events": [
   {
@@ -428,6 +428,32 @@
    "town": "Woodbury",
    "category": "Lifelong Learning",
    "desc": "Have you hit a roadblock in your genealogy (family history) research, or are you not sure where to begin? Sign up for a one-hour, one-on-one session…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "500 Cards",
+   "date": "2027-01-16",
+   "start": "10:30 AM",
+   "end": "1:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Games and Gaming",
+   "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Repujado with Gustavo Boada",
+   "date": "2027-01-16",
+   "start": "11:00 AM",
+   "end": "1:00 PM",
+   "allDay": false,
+   "place": "R.H. Stafford Library",
+   "town": "Woodbury",
+   "category": "Crafts and Hobbies",
+   "desc": "Introduced to Mexico, Central America and South America by the Spanish, repoussé (or repujado in Spanish) is a traditional metalworking technique…",
    "source": "Washington County Library",
    "cost": "free"
   }
