@@ -1,20 +1,7 @@
 {
- "updated": "2026-12-27T10:08-06:00",
+ "updated": "2026-12-28T13:59-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "Meditation Monday",
-   "date": "2026-12-28",
-   "start": "1:00 PM",
-   "end": "1:45 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Health and Wellness",
-   "desc": "Consider joining us for Meditation Monday at Lake Elmo Library. This session includes about 10 minutes of secular meditation instruction, followed by…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "Crafty Needles at Cottage Grove Service Center",
    "date": "2026-12-28",
@@ -198,6 +185,19 @@
    "cost": "free"
   },
   {
+   "title": "Fiber Arts Club",
+   "date": "2027-01-07",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "allDay": false,
+   "place": "R.H. Stafford Library",
+   "town": "Woodbury",
+   "category": "Crafts and Hobbies",
+   "desc": "Join the Fiber Arts Club at R.H. Stafford Library in Woodbury for knitting, crocheting, embroidery, and more. Each month, we will focus on a…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
    "title": "Knitting Group",
    "date": "2027-01-07",
    "start": "6:00 PM",
@@ -367,6 +367,19 @@
    "cost": "free"
   },
   {
+   "title": "Let's Make Stuff: Intro to Weaving",
+   "date": "2027-01-13",
+   "start": "4:00 PM",
+   "end": "6:00 PM",
+   "allDay": false,
+   "place": "R.H. Stafford Library",
+   "town": "Woodbury",
+   "category": "Crafts and Hobbies",
+   "desc": "Join us for Let's Make Stuff! to get crafty and learn something new. In this class, each participant will learn how to weave by using their choice of…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
    "title": "Stitches & Giggles",
    "date": "2027-01-13",
    "start": "5:00 PM",
@@ -389,6 +402,19 @@
    "town": "Lake Elmo",
    "category": "Lifelong Learning",
    "desc": "Join us at the Lake Elmo Library for Bridge Lessons! Marilyn, a Bridge instructor, will introduce beginners and intermediate players to the card game…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Fiber Arts Club",
+   "date": "2027-01-14",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "allDay": false,
+   "place": "R.H. Stafford Library",
+   "town": "Woodbury",
+   "category": "Crafts and Hobbies",
+   "desc": "Join the Fiber Arts Club at R.H. Stafford Library in Woodbury for knitting, crocheting, embroidery, and more. Each month, we will focus on a…",
    "source": "Washington County Library",
    "cost": "free"
   },
