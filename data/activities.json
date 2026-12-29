@@ -1,20 +1,7 @@
 {
- "updated": "2026-12-28T13:59-06:00",
+ "updated": "2026-12-29T11:14-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "Crafty Needles at Cottage Grove Service Center",
-   "date": "2026-12-28",
-   "start": "5:00 PM",
-   "end": "7:00 PM",
-   "allDay": false,
-   "place": "Cottage Grove Service Center",
-   "town": "Cottage Grove",
-   "category": "Crafts and Hobbies",
-   "desc": "Do you have a project you are working on that uses needles — knitting, crocheting, embroidery? Join fellow enthusiasts at the Cottage Grove Service…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
   {
    "title": "Blazing Needles at Cottage Grove Service Center",
    "date": "2026-12-29",
@@ -480,6 +467,19 @@
    "town": "Woodbury",
    "category": "Crafts and Hobbies",
    "desc": "Introduced to Mexico, Central America and South America by the Spanish, repoussé (or repujado in Spanish) is a traditional metalworking technique…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Blazing Needles at Cottage Grove Service Center",
+   "date": "2027-01-19",
+   "start": "10:00 AM",
+   "end": "12:00 PM",
+   "allDay": false,
+   "place": "Cottage Grove Service Center",
+   "town": "Cottage Grove",
+   "category": "Crafts and Hobbies",
+   "desc": "Do you have a needlework project you are working on? Join fellow enthusiasts for camaraderie, inspiration, and ideas on Tuesday mornings from 10 a.m…",
    "source": "Washington County Library",
    "cost": "free"
   }
