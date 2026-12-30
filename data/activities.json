@@ -1,33 +1,7 @@
 {
- "updated": "2026-12-29T11:14-06:00",
+ "updated": "2026-12-30T10:58-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "Blazing Needles at Cottage Grove Service Center",
-   "date": "2026-12-29",
-   "start": "10:00 AM",
-   "end": "12:00 PM",
-   "allDay": false,
-   "place": "Cottage Grove Service Center",
-   "town": "Cottage Grove",
-   "category": "Crafts and Hobbies",
-   "desc": "Do you have a needlework project you are working on? Join fellow enthusiasts for camaraderie, inspiration, and ideas on Tuesday mornings from 10 a.m…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Winter Camp",
-   "date": "2026-12-29",
-   "start": "1:00 PM",
-   "end": "4:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Park Reserve > Nordic Center",
-   "town": "Washington County",
-   "category": "Community",
-   "desc": "",
-   "source": "Washington County",
-   "cost": ""
-  },
   {
    "title": "American Mah Jongg",
    "date": "2026-12-30",
@@ -263,6 +237,19 @@
    "cost": ""
   },
   {
+   "title": "Fix-it Clinic",
+   "date": "2027-01-09",
+   "start": "10:00 AM",
+   "end": "2:00 PM",
+   "allDay": false,
+   "place": "Bayport Library",
+   "town": "Washington County",
+   "category": "Community",
+   "desc": "",
+   "source": "Washington County",
+   "cost": ""
+  },
+  {
    "title": "500 Cards",
    "date": "2027-01-09",
    "start": "10:30 AM",
@@ -480,6 +467,32 @@
    "town": "Cottage Grove",
    "category": "Crafts and Hobbies",
    "desc": "Do you have a needlework project you are working on? Join fellow enthusiasts for camaraderie, inspiration, and ideas on Tuesday mornings from 10 a.m…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "American Mah Jongg",
+   "date": "2027-01-20",
+   "start": "1:00 PM",
+   "end": "4:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Games and Gaming",
+   "desc": "Join us every Wednesday (except holidays) for American Mah Jongg at Lake Elmo Library in the Rosalie E. Wahl Room. This program is intended for…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Stitches & Giggles",
+   "date": "2027-01-20",
+   "start": "5:00 PM",
+   "end": "7:00 PM",
+   "allDay": false,
+   "place": "Oakdale Library",
+   "town": "Oakdale",
+   "category": "Crafts and Hobbies",
+   "desc": "All ages and skill levels are welcome at this knitting, crocheting, and crafting group at Oakdale Library. Stitches & Giggles meets every Wednesday…",
    "source": "Washington County Library",
    "cost": "free"
   }
