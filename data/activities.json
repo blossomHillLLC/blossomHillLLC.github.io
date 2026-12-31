@@ -1,72 +1,7 @@
 {
- "updated": "2026-12-30T10:58-06:00",
+ "updated": "2026-12-31T11:09-06:00",
  "problems": [],
  "events": [
-  {
-   "title": "American Mah Jongg",
-   "date": "2026-12-30",
-   "start": "1:00 PM",
-   "end": "4:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Games and Gaming",
-   "desc": "Join us every Wednesday (except holidays) for American Mah Jongg at Lake Elmo Library in the Rosalie E. Wahl Room. This program is intended for…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Adult Cards",
-   "date": "2026-12-30",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "Discovery Center",
-   "town": "Oakdale",
-   "category": "Community",
-   "desc": "",
-   "source": "Oakdale",
-   "cost": ""
-  },
-  {
-   "title": "Stitches & Giggles",
-   "date": "2026-12-30",
-   "start": "5:00 PM",
-   "end": "7:00 PM",
-   "allDay": false,
-   "place": "Oakdale Library",
-   "town": "Oakdale",
-   "category": "Crafts and Hobbies",
-   "desc": "All ages and skill levels are welcome at this knitting, crocheting, and crafting group, which meets every Wednesday at Oakdale Library. Some supplies…",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "500 Cards",
-   "date": "2027-01-02",
-   "start": "10:30 AM",
-   "end": "1:00 PM",
-   "allDay": false,
-   "place": "Lake Elmo Library",
-   "town": "Lake Elmo",
-   "category": "Games and Gaming",
-   "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
-   "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Holiday Game Days",
-   "date": "2027-01-02",
-   "start": "1:00 PM",
-   "end": "3:00 PM",
-   "allDay": false,
-   "place": "Historic Courthouse",
-   "town": "Washington County",
-   "category": "Community",
-   "desc": "",
-   "source": "Washington County",
-   "cost": ""
-  },
   {
    "title": "Blazing Needles at Cottage Grove Service Center",
    "date": "2027-01-05",
@@ -198,58 +133,6 @@
    "cost": "free"
   },
   {
-   "title": "Winter Clothing Swap",
-   "date": "2027-01-08",
-   "start": "11:00 AM",
-   "end": "2:00 PM",
-   "allDay": false,
-   "place": "Historic Courthouse",
-   "town": "Washington County",
-   "category": "Community",
-   "desc": "Stop by to shop for free, gently used winter apparel and accessories. Donations are not required to participate. Unclaimed clothing will be donated.",
-   "source": "Washington County",
-   "cost": "free"
-  },
-  {
-   "title": "Bird Hike at Lake Elmo Park Reserve",
-   "date": "2027-01-09",
-   "start": "9:00 AM",
-   "end": "10:30 AM",
-   "allDay": false,
-   "place": "Lake Elmo Park Reserve > Nordic Center",
-   "town": "Washington County",
-   "category": "Community",
-   "desc": "Meet at Trailhead Kiosk.",
-   "source": "Washington County",
-   "cost": ""
-  },
-  {
-   "title": "Indoor Market",
-   "date": "2027-01-09",
-   "start": "9:00 AM",
-   "end": "1:00 PM",
-   "allDay": false,
-   "place": "Discovery Center",
-   "town": "Oakdale",
-   "category": "Community",
-   "desc": "",
-   "source": "Oakdale",
-   "cost": ""
-  },
-  {
-   "title": "Fix-it Clinic",
-   "date": "2027-01-09",
-   "start": "10:00 AM",
-   "end": "2:00 PM",
-   "allDay": false,
-   "place": "Bayport Library",
-   "town": "Washington County",
-   "category": "Community",
-   "desc": "",
-   "source": "Washington County",
-   "cost": ""
-  },
-  {
    "title": "500 Cards",
    "date": "2027-01-09",
    "start": "10:30 AM",
@@ -260,19 +143,6 @@
    "category": "Games and Gaming",
    "desc": "Join us for a weekly card game in Meeting Room A+B at the Lake Elmo Library. This program is intended for adults. Registration is not required.",
    "source": "Washington County Library",
-   "cost": "free"
-  },
-  {
-   "title": "Winter Clothing Swap",
-   "date": "2027-01-09",
-   "start": "11:00 AM",
-   "end": "2:00 PM",
-   "allDay": false,
-   "place": "Historic Courthouse",
-   "town": "Washington County",
-   "category": "Community",
-   "desc": "Stop by to shop for free, gently used winter apparel and accessories. Donations are not required to participate. Unclaimed clothing will be donated.",
-   "source": "Washington County",
    "cost": "free"
   },
   {
@@ -493,6 +363,45 @@
    "town": "Oakdale",
    "category": "Crafts and Hobbies",
    "desc": "All ages and skill levels are welcome at this knitting, crocheting, and crafting group at Oakdale Library. Stitches & Giggles meets every Wednesday…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Bridge Lessons",
+   "date": "2027-01-21",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Lifelong Learning",
+   "desc": "Join us at the Lake Elmo Library for Bridge Lessons! Marilyn, a Bridge instructor, will introduce beginners and intermediate players to the card game…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Fiber Arts Club",
+   "date": "2027-01-21",
+   "start": "1:00 PM",
+   "end": "3:00 PM",
+   "allDay": false,
+   "place": "R.H. Stafford Library",
+   "town": "Woodbury",
+   "category": "Crafts and Hobbies",
+   "desc": "Join the Fiber Arts Club at R.H. Stafford Library in Woodbury for knitting, crocheting, embroidery, and more. Each month, we will focus on a…",
+   "source": "Washington County Library",
+   "cost": "free"
+  },
+  {
+   "title": "Knitting Group",
+   "date": "2027-01-21",
+   "start": "6:00 PM",
+   "end": "8:00 PM",
+   "allDay": false,
+   "place": "Lake Elmo Library",
+   "town": "Lake Elmo",
+   "category": "Crafts and Hobbies",
+   "desc": "Join our knitting group at Lake Elmo Library! Bring your current project to work on, share your expertise with others, or simply come to get inspired…",
    "source": "Washington County Library",
    "cost": "free"
   }
